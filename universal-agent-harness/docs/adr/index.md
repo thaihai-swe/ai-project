@@ -22,6 +22,7 @@ This directory contains the formal record of all significant architectural, tech
 | **[ADR 0015](./0015-paired-comparative-evals-harness.md)** | Paired Comparative Behavioral Evaluation Harness | Accepted | 2025-09-30 | Evals / Benchmarking | pi-evals / vitest-evals |
 | **[ADR 0016](./0016-session-auto-delta-and-budget-partitioning.md)** | SHA-256 Session Auto-Delta & Must/Should Budget Partitioning | Accepted | 2025-09-30 | Context / Efficiency | open-coding-agent |
 | **[ADR 0017](./0017-structured-clarification-deliverables-and-pruner.md)** | Structured Clarification, Deliverable Presentation & Tool Result Pruning | Accepted | 2025-09-30 | UX / Context Pruning | deepseek-harness (`ask-user`, `present`, `pruner`) |
+| **[ADR 0018](./0018-interactive-approval-broker-and-provider-wire-adapters.md)** | Interactive Approval Broker & Provider Wire Protocol Adapters | Accepted | 2025-09-30 | Governance / Architecture | deepseek-harness / Anthropic / OpenAI |
 
 ---
 *(Registry maintained in accordance with ADR 0000)*
