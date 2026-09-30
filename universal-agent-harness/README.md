@@ -144,7 +144,7 @@ Subtask Finishes -> finish_turn evicts Tier-2 tools back to baseline!
 ```mermaid
 flowchart TD
     User([User / Caller / UI]) <-->|AgentEvent Stream| Loop[Stateful Agent Coroutine Loop]
-    
+
     subgraph Agent Loop Pipeline
         Loop --> CtxPrune[1. transformContext & Auto-Delta SHA-256]
         CtxPrune --> HookPrep[2. prepareRequest Hook]
@@ -324,11 +324,12 @@ universal-agent-harness/
 
 | Document | Purpose & Scope | Target Audience |
 | :--- | :--- | :--- |
-| **[README.md](README.md)** | Repository entry point, architecture overview, quickstart guides | All Developers & Integrators |
-| **[PRD v1.2.0](UNIVERSAL_AGENT_HARNESS_PRD.md)** | Product vision, functional/non-functional requirements, event specs, SLAs | Product Managers, Architects |
-| **[Architecture v1.2.0](UNIVERSAL_AGENT_HARNESS_ARCHITECTURE.md)** | Subsystem architecture, sequence diagrams, state machines, threat models | System Architects, Core Engineers |
-| **[System Design v1.2.0](UNIVERSAL_AGENT_HARNESS_SYSTEM_DESIGN.md)** | Detailed Python classes, method signatures, JSON schemas, algorithms | Implementers, Test Engineers |
-| **[ADR Index](docs/adr/index.md)** | 18 architectural decisions detailing context, options, and consequences | Technical Reviewers |
+| **[README.md](README.md)** | Repository entry point, architecture overview, quickstart guides | All Developers & Learners |
+| **[SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md)** | **System Architecture**: High-level topology, component boundaries, 5 pillars, and data flows | System Architects & Learners |
+| **[SYSTEM_DESIGN.md](SYSTEM_DESIGN.md)** | **System Design**: State machines, turn protocols, steering, approval broker, and error modes | Core Engineers & Learners |
+
+| **[PRD v1.2.0](UNIVERSAL_AGENT_HARNESS_PRD.md)** | Product Requirements Document: Functional & non-functional SLAs, event stream spec | Product Managers, Architects |
+| **[ADR Index](docs/adr/index.md)** | 19 architectural decision records detailing the context and rationale for each pattern | Technical Reviewers |
 
 ---
 
