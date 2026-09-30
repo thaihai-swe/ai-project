@@ -329,6 +329,7 @@ universal-agent-harness/
 | **[SYSTEM_DESIGN.md](SYSTEM_DESIGN.md)** | **System Design**: State machines, turn protocols, steering, approval broker, and error modes | Core Engineers & Learners |
 
 | **[PRD v1.2.0](UNIVERSAL_AGENT_HARNESS_PRD.md)** | Product Requirements Document: Functional & non-functional SLAs, event stream spec | Product Managers, Architects |
+| **[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)** | **Master Feature Implementation Plan**: Greenfield (0) to v1.0.0 Release breakdown across 13 phases | Core Engineers & Tech Leads |
 | **[ADR Index](docs/adr/index.md)** | 19 architectural decision records detailing the context and rationale for each pattern | Technical Reviewers |
 
 ---
