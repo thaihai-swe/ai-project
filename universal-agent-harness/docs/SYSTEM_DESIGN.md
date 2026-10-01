@@ -6,7 +6,9 @@
 **Objective:** Define the behavioral dynamics, state machines, operational protocols, and error-handling workflows for a standard, model-agnostic agent harness.  
 **Companion Documents:**
 - `SYSTEM_ARCHITECTURE.md` (High-Level Topology, Boundaries, and Components)
-- `TECHNICAL_DESIGN.md` (Concrete Python Class Interfaces, Schemas, and Algorithms)
+- `UNIVERSAL_AGENT_HARNESS_PRD.md` (Product Requirements Document v1.2.0)
+- `IMPLEMENTATION_PLAN.md` (Feature Implementation Plan: 0 to Release)
+- `adr/index.md` (19 Architecture Decision Records)
 
 ---
 

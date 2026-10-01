@@ -2,9 +2,9 @@
 
 [![Python Version](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
-[![Architecture Status](https://img.shields.io/badge/architecture-approved%20v1.2.0-brightgreen.svg)](UNIVERSAL_AGENT_HARNESS_ARCHITECTURE.md)
-[![ADRs](https://img.shields.io/badge/ADRs-18%20Accepted-blueviolet.svg)](docs/adr/index.md)
-[![Test Coverage](https://img.shields.io/badge/coverage-100%25%20TDD%20Mock-success.svg)](UNIVERSAL_AGENT_HARNESS_SYSTEM_DESIGN.md)
+[![Architecture Status](https://img.shields.io/badge/architecture-approved%20v1.2.0-brightgreen.svg)](docs/SYSTEM_ARCHITECTURE.md)
+[![ADRs](https://img.shields.io/badge/ADRs-19%20Accepted-blueviolet.svg)](docs/adr/index.md)
+[![Test Coverage](https://img.shields.io/badge/coverage-100%25%20TDD%20Mock-success.svg)](docs/SYSTEM_DESIGN.md)
 
 A high-performance, model-agnostic, and secure in-process execution harness for autonomous AI agents.
 
@@ -284,16 +284,17 @@ Modeled on the proven DeepSeek Harness specification:
 
 ```
 universal-agent-harness/
-├── pyproject.toml                         # Poetry / Hatch packaging specification
-├── README.md                              # Master overview and usage documentation
-├── UNIVERSAL_AGENT_HARNESS_PRD.md         # Product Requirements Document (PRD v1.2.0)
-├── UNIVERSAL_AGENT_HARNESS_ARCHITECTURE.md# System Architecture & Technical Design (TAD v1.2.0)
-├── UNIVERSAL_AGENT_HARNESS_SYSTEM_DESIGN.md# Detailed System Design Document (SDD v1.2.0)
-├── docs/
-│   └── adr/                               # 18 Architecture Decision Records
+├── pyproject.toml                         # Packaging specification
+├── README.md                              # Master overview and repository entry point
+├── docs/                                  # Complete Technical Documentation & Specifications
+│   ├── README.md                          # Master documentation catalog
+│   ├── UNIVERSAL_AGENT_HARNESS_PRD.md     # Product Requirements Document (PRD v1.2.0)
+│   ├── SYSTEM_ARCHITECTURE.md             # System Architecture Document (SAD v1.0.0)
+│   ├── SYSTEM_DESIGN.md                   # Behavioral Design, Protocols & State Machines (SDD v1.0.0)
+│   ├── IMPLEMENTATION_PLAN.md             # Master Feature Implementation Plan (0 to Release v1.0.0)
+│   └── adr/                               # 19 Architecture Decision Records
 │       ├── 0000-use-architecture-decision-records.md
 │       ├── ...
-│       ├── 0017-structured-clarification-deliverables-and-pruner.md
 │       ├── 0018-interactive-approval-broker-and-provider-wire-adapters.md
 │       └── index.md
 ├── src/
@@ -325,11 +326,11 @@ universal-agent-harness/
 | Document | Purpose & Scope | Target Audience |
 | :--- | :--- | :--- |
 | **[README.md](README.md)** | Repository entry point, architecture overview, quickstart guides | All Developers & Learners |
-| **[SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md)** | **System Architecture**: High-level topology, component boundaries, 5 pillars, and data flows | System Architects & Learners |
-| **[SYSTEM_DESIGN.md](SYSTEM_DESIGN.md)** | **System Design**: State machines, turn protocols, steering, approval broker, and error modes | Core Engineers & Learners |
-
-| **[PRD v1.2.0](UNIVERSAL_AGENT_HARNESS_PRD.md)** | Product Requirements Document: Functional & non-functional SLAs, event stream spec | Product Managers, Architects |
-| **[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)** | **Master Feature Implementation Plan**: Greenfield (0) to v1.0.0 Release breakdown across 13 phases | Core Engineers & Tech Leads |
+| **[Documentation Index](docs/README.md)** | Master technical documentation catalog and specification index | All Developers & Contributors |
+| **[PRD v1.2.0](docs/UNIVERSAL_AGENT_HARNESS_PRD.md)** | Product Requirements Document: Functional & non-functional SLAs, event stream spec | Product Managers, Architects |
+| **[System Architecture](docs/SYSTEM_ARCHITECTURE.md)** | **System Architecture**: High-level topology, component boundaries, 5 pillars, and data flows | System Architects & Learners |
+| **[System Design](docs/SYSTEM_DESIGN.md)** | **System Design**: State machines, turn protocols, steering, approval broker, and error modes | Core Engineers & Learners |
+| **[Feature Implementation Plan](docs/IMPLEMENTATION_PLAN.md)** | **Master Feature Implementation Plan**: Complete 60-feature breakdown from 0 to v1.0.0 release | Core Engineers & Tech Leads |
 | **[ADR Index](docs/adr/index.md)** | 19 architectural decision records detailing the context and rationale for each pattern | Technical Reviewers |
 
 ---

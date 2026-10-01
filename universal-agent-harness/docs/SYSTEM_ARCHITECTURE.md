@@ -6,7 +6,9 @@
 **Objective:** Provide a clean, robust, and model-agnostic execution harness for learning and building autonomous AI agents from first principles.  
 **Companion Documents:**
 - `SYSTEM_DESIGN.md` (Behavioral Design, State Machines, and Protocols)
-- `TECHNICAL_DESIGN.md` (Concrete Python Class Interfaces, Schemas, and Algorithms)
+- `UNIVERSAL_AGENT_HARNESS_PRD.md` (Product Requirements Document v1.2.0)
+- `IMPLEMENTATION_PLAN.md` (Feature Implementation Plan: 0 to Release)
+- `adr/index.md` (19 Architecture Decision Records)
 
 ---
 
