@@ -1,19 +1,19 @@
 # Feature Status: 2.0-tool-engine
 
-- Phase: Specifying
+- Phase: Done
 - Delivery profile: Moderate
 - Status: Active
 - Active task: None
-- Next step:
+- Next step: /context-memory
 
 ## Progress
-- [ ] Research/spec complete
-- [ ] Spec approved
-- [ ] Plan/tasks complete (Moderate/Complex only)
-- [ ] Plan approved
-- [ ] Implementation complete
-- [ ] Validation complete
+- [x] Research/spec complete
+- [x] Spec approved
+- [x] Plan/tasks complete (Moderate/Complex only)
+- [x] Plan approved
+- [x] Implementation complete
+- [x] Validation complete
 
 ## Blockers / Decisions
-- Blocker:
-- Locked decision:
+- Blocker: None
+- Locked decision: Pure Python stdlib and Pydantic v2; strictly zero third-party agent framework wrappers; SOLID single-class-per-file modularity under src/agent_harness/tools/; multi-strategy JSON repair pipeline with sub-millisecond overhead.

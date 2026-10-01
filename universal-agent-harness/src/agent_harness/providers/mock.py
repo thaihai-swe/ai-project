@@ -39,14 +39,19 @@ class MockLLMProvider(BaseLLMProvider):
 
     def enqueue_tool_call(
         self,
-        tool_call_id: str,
-        tool_name: str,
-        args: dict[str, Any],
+        tool_call_id: str = "call_default",
+        tool_name: str | None = None,
+        args: Any = None,
+        *,
+        name: str | None = None,
+        arguments: Any = None,
     ) -> None:
         """Enqueues a simulated model tool call chunk."""
+        effective_name = tool_name or name or "default_tool"
+        effective_args = args if args is not None else (arguments if arguments is not None else {})
         chunk = ProviderChunk(
             delta="",
-            tool_calls=[{"id": tool_call_id, "name": tool_name, "arguments": args}],
+            tool_calls=[{"id": tool_call_id, "name": effective_name, "arguments": effective_args}],
             finish_reason="tool_calls",
         )
         self._queue.append([chunk])

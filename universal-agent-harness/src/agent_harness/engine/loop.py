@@ -18,6 +18,9 @@ from agent_harness.engine.events import (
     MessageEndEvent,
     MessageStartEvent,
     TokenEvent,
+    ToolEndEvent,
+    ToolPreflightEvent,
+    ToolStartEvent,
     TurnEndEvent,
     TurnStartEvent,
 )
@@ -25,6 +28,7 @@ from agent_harness.engine.messages import AgentMessage, RoleEnum
 from agent_harness.engine.session import JsonSessionStore
 from agent_harness.engine.steering import AbortSignal, SteeringQueue
 from agent_harness.providers.base import BaseLLMProvider
+from agent_harness.tools.registry import ToolRegistry
 
 
 class Agent:
@@ -37,11 +41,13 @@ class Agent:
         max_turns: int = DEFAULT_MAX_TURNS,
         session_id: str | None = None,
         session_dir: Path | str | None = None,
+        tools: ToolRegistry | None = None,
     ) -> None:
         self.provider = provider
         self.system_prompt = system_prompt
         self.max_turns = max_turns
         self.session_id = session_id or str(uuid.uuid4())
+        self.tools = tools
         self.session_store = (
             JsonSessionStore(storage_dir=session_dir)
             if session_dir is not None
@@ -83,10 +89,11 @@ class Agent:
         if self.abort_signal.is_set():
             self.abort_signal = AbortSignal()
 
+        tools_declared = [t.name for t in self.tools.list_tools()] if self.tools else []
         yield AgentStartEvent(
             session_id=self.session_id,
             model=getattr(self.provider, "model", "default"),
-            tools_declared=[],
+            tools_declared=tools_declared,
         )
 
         if self.abort_signal.is_set():
@@ -166,8 +173,45 @@ class Agent:
 
             self._persist_history()
 
-            # If tool calls were emitted, advance turn index and loop; otherwise we are done
+            # If tool calls were emitted, execute tools and loop
             if finish_reason == "tool_calls" and accumulated_tool_calls:
+                if self.tools:
+                    for call in accumulated_tool_calls:
+                        yield ToolPreflightEvent(
+                            tool_call_id=call.get("id", ""),
+                            tool_name=call.get("name", ""),
+                            args=call.get("arguments", {})
+                            if isinstance(call.get("arguments"), dict)
+                            else {},
+                        )
+                        yield ToolStartEvent(
+                            tool_call_id=call.get("id", ""),
+                            tool_name=call.get("name", ""),
+                        )
+
+                    tool_results = await self.tools.execute_calls(accumulated_tool_calls)
+
+                    for res in tool_results:
+                        yield ToolEndEvent(
+                            tool_call_id=res.tool_call_id,
+                            result=res.result,
+                            is_error=res.is_error,
+                            duration_ms=res.duration_ms,
+                        )
+                        self.history.append(
+                            AgentMessage(
+                                role=RoleEnum.TOOL,
+                                content=res.result,
+                                tool_call_id=res.tool_call_id,
+                            )
+                        )
+
+                    self._persist_history()
+
+                    if any(r.terminate for r in tool_results):
+                        yield AgentEndEvent(final_status="completed")
+                        return
+
                 turn_index += 1
                 continue
 

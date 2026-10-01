@@ -26,7 +26,7 @@ class AgentMessage(BaseModel):
 
     def to_wire(self) -> LLMWireMessage:
         """Projects internal AgentMessage to a clean vendor-safe LLMWireMessage."""
-        if self.role == RoleEnum.TOOL_RESULT:
+        if self.role in (RoleEnum.TOOL, RoleEnum.TOOL_RESULT):
             wire_role = "tool"
         else:
             wire_role = self.role.value
