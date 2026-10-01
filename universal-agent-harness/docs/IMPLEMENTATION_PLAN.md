@@ -667,18 +667,18 @@ The implementation plan breaks down the 60 functional features across 5 progress
 Use this checklist to track development progress from 0 to v1.0.0 release:
 
 ### Release Milestone v0.1.0: Core Loop & Tool Contracts
-- [ ] **FEAT-01**: In-Process Asynchronous Agent Loop (`agent.prompt`)
-- [ ] **FEAT-02**: Typed Asynchronous Event Stream (`AgentEvent`)
-- [ ] **FEAT-03**: Dual-Message DAG Architecture (`AgentMessage` vs `LLMWireMessage`)
-- [ ] **FEAT-04**: Non-Blocking In-Flight Steering Channel (`agent.steer`)
-- [ ] **FEAT-05**: Out-of-Band Mid-Flight Cancellation (`agent.abort`)
-- [ ] **FEAT-06**: BaseTool Pydantic v2 Type Contract & JSON Schema Generator
-- [ ] **FEAT-07**: Deterministic JSON Repair Pre-pass (`JSONRepairEngine`)
-- [ ] **FEAT-08**: Two-Tier Progressive Tool Disclosure (`DynamicToolRegistry`)
-- [ ] **FEAT-09**: Dynamic Tool Discovery Meta-Tool (`tool_search`)
-- [ ] **FEAT-10**: Turn-Level Schema Diffing & Tool Eviction
-- [ ] **FEAT-11**: Parallel vs Sequential Execution Barrier
-- [ ] **FEAT-12**: Deterministic Mock LLM Provider ($0-Cost TDD)
+- [x] **FEAT-01**: In-Process Asynchronous Agent Loop (`agent.prompt`) — *Delivered in 1.0-engine-core*
+- [x] **FEAT-02**: Typed Asynchronous Event Stream (`AgentEvent`) — *Delivered in 1.0-engine-core*
+- [x] **FEAT-03**: Dual-Message DAG Architecture (`AgentMessage` vs `LLMWireMessage`) — *Delivered in 1.0-engine-core*
+- [x] **FEAT-04**: Non-Blocking In-Flight Steering Channel (`agent.steer`) — *Delivered in 1.0-engine-core*
+- [x] **FEAT-05**: Out-of-Band Mid-Flight Cancellation (`agent.abort`) — *Delivered in 1.0-engine-core*
+- [x] **FEAT-06**: BaseTool Pydantic v2 Type Contract & JSON Schema Generator — *Delivered in 2.0-tool-engine*
+- [x] **FEAT-07**: Deterministic JSON Repair Pre-pass (`JSONRepairEngine`) — *Delivered in 2.0-tool-engine*
+- [ ] **FEAT-08**: Two-Tier Progressive Tool Disclosure (`DynamicToolRegistry`) — *Deferred to Feature Group 2 Slice 2*
+- [ ] **FEAT-09**: Dynamic Tool Discovery Meta-Tool (`tool_search`) — *Deferred to Feature Group 2 Slice 2*
+- [ ] **FEAT-10**: Turn-Level Schema Diffing & Tool Eviction — *Deferred to Feature Group 2 Slice 2*
+- [x] **FEAT-11**: Parallel vs Sequential Execution Barrier — *Delivered in 2.0-tool-engine (Slice 1: ToolRegistry with concurrency barrier)*
+- [x] **FEAT-12**: Deterministic Mock LLM Provider ($0-Cost TDD) — *Delivered in 1.0-engine-core*
 
 ### Release Milestone v0.2.0: Safe Hands, Shield & Git Suite
 - [ ] **FEAT-13**: POSIX Process Group Isolation (`HostSubprocessSandbox`, `os.setsid`)

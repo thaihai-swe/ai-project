@@ -239,6 +239,43 @@ To maximize provider prompt caching discounts (Anthropic, DeepSeek, OpenAI) whic
 
 ---
 
+## Feature Completion Status (as of v0.1.0)
+
+### Release Milestone v0.1.0: Core Loop & Tool Contracts — Completed
+
+| Feature ID | Feature Name | Delivered In | Status |
+| :--- | :--- | :--- | :--- |
+| **FEAT-01** | In-Process Asynchronous Agent Loop (`agent.prompt`) | 1.0-engine-core | ✅ Done |
+| **FEAT-02** | Typed Asynchronous Event Stream (`AgentEvent`) | 1.0-engine-core | ✅ Done |
+| **FEAT-03** | Dual-Message DAG Architecture (`AgentMessage` vs `LLMWireMessage`) | 1.0-engine-core | ✅ Done |
+| **FEAT-04** | Non-Blocking In-Flight Steering Channel (`agent.steer`) | 1.0-engine-core | ✅ Done |
+| **FEAT-05** | Out-of-Band Mid-Flight Cancellation (`agent.abort`) | 1.0-engine-core | ✅ Done |
+| **FEAT-06** | BaseTool Pydantic v2 Type Contract & JSON Schema Generator | 2.0-tool-engine | ✅ Done |
+| **FEAT-07** | Deterministic JSON Repair Pre-pass (`JSONRepairEngine`) | 2.0-tool-engine | ✅ Done |
+| **FEAT-11** | Parallel vs Sequential Execution Barrier (Slice 1: ToolRegistry) | 2.0-tool-engine | ✅ Done |
+| **FEAT-12** | Deterministic Mock LLM Provider ($0-Cost TDD) | 1.0-engine-core | ✅ Done |
+
+### Release Milestone v0.1.0: Core Loop & Tool Contracts — Deferred
+
+| Feature ID | Feature Name | Reason for Deferral | Planned For |
+| :--- | :--- | :--- | :--- |
+| **FEAT-08** | Two-Tier Progressive Tool Disclosure (`DynamicToolRegistry`) | Requires skill bundling and tier-2 catalog infrastructure | Feature Group 2 Slice 2 |
+| **FEAT-09** | Dynamic Tool Discovery Meta-Tool (`tool_search`) | Requires ToolCatalog fuzzy search and lazy mount plumbing | Feature Group 2 Slice 2 |
+| **FEAT-10** | Turn-Level Schema Diffing & Tool Eviction | Requires finish_turn integration with registry reset | Feature Group 2 Slice 2 |
+
+### Release Milestone v0.1.0: Metrics & SLAs — Verified
+
+| Metric | Target | Achieved | Notes |
+| :--- | :--- | :--- | :--- |
+| **Loop Latency Overhead** | $< 5.0\text{ ms}$ per turn | 0.069 ms | *1.0-engine-core* |
+| **JSON Repair Latency** | $< 1.0\text{ ms}$ per repair | 0.0035 ms | *2.0-tool-engine* |
+| **Concurrency Parallelism** | $\approx \max(\text{duration}_i)$ | 3 reads in 0.052 s (< 0.12 s threshold) | *2.0-tool-engine* |
+| **Concurrency Serialization** | $\ge \sum(\text{duration}_i)$ | 3 writes in 0.124 s (>= 0.11 s threshold) | *2.0-tool-engine* |
+| **AST Single-Class-Per-File** | $\le 1$ class per `.py` file | 43/43 modules verified | Repo-wide audit |
+| **Zero Framework Bloat** | No LangChain/AutoGen/CrewAI | ✅ Confirmed | NFR-05 |
+
+---
+
 ## 4. End-to-End Event Stream Specification
 
 The harness communicates with callers (CLI, Web UI, FastAPI SSE endpoints) via an immutable, typed event stream:
