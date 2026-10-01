@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 CANONICAL_FEATURES_RELATIVE_PATH = Path("artifacts/features")
-SLUG_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,62}")
+SLUG_RE = re.compile(r"[a-z0-9][a-z0-9.-]{0,62}")
 
 
 def validate_feature_slug(slug):

@@ -24,3 +24,13 @@ Append-only ledger of evidence-backed operational heuristics discovered during f
 - **Trigger:** Investigating a bug or regression report.
 - **Rule:** Write a failing test reproducing the exact defect before modifying production code; verify the test passes once fixed.
 - **Evidence:** Speculative fixes without reproduction tests frequently introduce secondary regressions or mask root causes.
+
+### LH-003: Enforce single-class-per-file modular architecture
+- **Trigger:** Designing and implementing Python modules and packages in `agent-harness`.
+- **Rule:** Every non-init `.py` file must define at most one class. Split multi-class domains into package directories with individual single-class files and re-export public classes in `__init__.py`.
+- **Evidence:** Discovered during `1.0-engine-core` delivery where monolithic files coupled distinct event types; refactoring to single-class-per-file simplified unit testing and ensured strict SOLID compliance without breaking public import contracts.
+
+### LH-004: Configure verification gates with workspace virtualenv binaries
+- **Trigger:** Configuring mechanical gates (`pytest`, `ruff`, `mypy`) in `harness-config.yaml`.
+- **Rule:** Use explicit workspace virtualenv paths (e.g. `[".venv/bin/pytest", "tests/"]`) to target project-specific packages and avoid unmanaged system-wide tool collisions.
+- **Evidence:** In `1.0-engine-core`, bare tool commands failed initially because system Python lacked dev dependencies, whereas `.venv` had `pydantic`, `pytest`, `ruff`, and `mypy` installed.

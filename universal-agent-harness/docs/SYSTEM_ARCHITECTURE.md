@@ -205,23 +205,23 @@ sequenceDiagram
 
 The architecture extracts the most successful, battle-tested patterns from top open-source projects:
 
-| Proven Pattern | Source Repository | How It Is Implemented in This Harness |
+| Proven Pattern | Source / Architectural Reference | How It Is Implemented in This Harness |
 | :--- | :--- | :--- |
 | **Agent-Computer Interface (ACI)** | `SWE-agent` (Princeton) | Instead of unbounded shell commands, the harness provides structured tools: `read` with line pagination, atomic `write`, and unique string `edit`. |
 | **Typed Event Stream** | `OpenHands` | The loop yields fine-grained, immutable `AgentEvent` objects enabling real-time terminal UI updates and web streaming. |
 | **Process Group Sandboxing** | `DeepSeek Harness` (`dsh`) | Subprocesses run in dedicated POSIX sessions (`os.setsid`) to ensure clean process termination (`os.killpg`) on timeout or user abort. |
-| **Output Disk Offloading** | `DeepAgents` (LangChain) | Heavy tool outputs are spooled to temporary files to keep the prompt clean and prevent context window exhaustion. |
-| **Interactive Approval Gate** | `LangGraph` & `Claude Code` | `ApprovalBroker` uses asynchronous futures so human confirmation on mutating tools does not block the Python event loop. |
+| **Output Disk Offloading** | `DeepSeek Harness` (`dsh`) | Heavy tool outputs (>10k chars) are spooled to temporary files to keep the prompt clean and prevent context window exhaustion. |
+| **Interactive Approval Gate** | `Claude Code` / POSIX Broker | `ApprovalBroker` uses asynchronous futures so human confirmation on mutating tools does not block the Python event loop. |
 
 ---
 
-## 7. Architectural Non-Goals
+## 7. Architectural Non-Goals & Strict Invariants
 
-To maintain a clean learning environment and avoid bloat, the following are explicitly **out of scope** for this base harness:
-* **No multi-agent swarm networking**: This harness executes a single autonomous agent loop cleanly.
-* **No cloud VM orchestration**: Execution uses local host process groups and optional Docker; it does not require external SaaS services (like E2B or Modal).
+To maintain zero bloat and absolute architectural clarity, the following are strictly **prohibited**:
+* **Strictly No High-Level Frameworks**: The harness does NOT use, wrap, or depend on LangChain, AutoGen, CrewAI, LlamaIndex, Semantic Kernel, or DSPy. All coroutine loops, state transitions, and tool dispatching are implemented in pure standard library Python 3.11+ and Pydantic v2.
+* **No multi-agent swarm networking**: This harness executes a single autonomous agent loop cleanly; subagents are spawned as isolated child runs.
+* **No cloud VM orchestration**: Execution uses local host process groups and optional rootless Docker; no external proprietary sandboxing SaaS (like E2B or Modal).
 * **No vector database dependencies**: Context is managed via direct windowing and disk offloading; no external vector database servers are required.
-* **No proprietary framework wrappers**: No dependency on LangChain, LlamaIndex, AutoGen, or CrewAI.
 
 ---
 

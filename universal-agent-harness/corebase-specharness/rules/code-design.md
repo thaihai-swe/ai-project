@@ -36,6 +36,12 @@ Same priority as `AGENTS.md` Section 0.
 - Interface is the test surface: callers and tests cross the same seam. Do not invent internal mock seams when the public interface is testable.
 - Require two distinct adapters before a permanent seam abstraction. One adapter is a hypothetical seam.
 
+## SOLID File Structure & Modularity
+
+- **One Class Per File**: Every `.py` file must contain at most one class definition. If a module requires multiple classes, split it into a package directory with individual single-class `.py` files and re-export public classes in `__init__.py`.
+- **`__init__.py` Role**: Package `__init__.py` files are strictly for re-exporting public contracts and defining package-level metadata or type aliases (such as discriminated unions); they never define new concrete classes.
+- **Single Responsibility (SRP)**: Each class and module has exactly one reason to change. Separate domain entities, persistence stores, external adapters, and lifecycle events into distinct single-class files.
+
 ## Clean Architecture & Layering
 
 - **Dependency Direction:** Source dependencies point inward toward core domain logic. Entities do not import persistence, HTTP frameworks, or UI libs.

@@ -45,11 +45,12 @@
 | Serialization & Typing | Pydantic v2 |
 | Testing | `pytest`, `pytest-asyncio`, `MockLLMProvider` |
 | Storage | Embedded SQLite with WAL mode, JSONL flat files |
+| Code Organisation | SOLID single-class-per-file modular architecture (at most 1 class per `.py` file) |
 
 ### Forbidden
 
 | Technology | Reason |
 | - | - |
-| Heavy Orchestration Frameworks (LangChain, AutoGen, CrewAI) | Violates Zero Framework Bloat principle; multi-layer inheritance obscures trace and streaming |
+| Heavy Orchestration Frameworks (LangChain, AutoGen, CrewAI, LlamaIndex, Semantic Kernel, DSPy) | Violates Zero Framework Bloat principle; multi-layer inheritance obscures trace and streaming; strictly forbidden |
 | Vector DB Servers (Pinecone, Milvus, Qdrant) | SDK must be zero-daemon and lightweight in-process |
 | Prompt-only Security Guards | Security must be enforced at the OS / filesystem boundary, not by hoping the LLM will follow instructions |

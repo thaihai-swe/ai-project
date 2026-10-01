@@ -1,6 +1,6 @@
-# Feature Status: engine-core
+# Feature Status: 2.0-tool-engine
 
-- Phase: `Researching`
+- Phase: Specifying
 - Delivery profile: Moderate
 - Status: Active
 - Active task: None

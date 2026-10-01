@@ -1,0 +1,145 @@
+{
+  "source": "tasks.md",
+  "generated_at": "2026-10-01T12:33:30",
+  "errors": [],
+  "task_count": 8,
+  "tasks": [
+    {
+      "id": "T-001",
+      "header": "- [x] T-001 Scaffolding \u2014 Implement package root, constants, and custom exceptions",
+      "status": "Done",
+      "done": true,
+      "depends": [],
+      "evidence": [
+        "`python3 -c \"import agent_harness; from agent_harness.constants import EventType; print(EventType.TOKEN)\"`",
+        "PYTHONPATH=src python3 -c import agent_harness... successfully imported and verified EventType.TOKEN"
+      ],
+      "acceptance_criteria": [
+        "AC-002"
+      ]
+    },
+    {
+      "id": "T-002",
+      "header": "- [x] T-002 Messages \u2014 Implement AgentMessage, LLMWireMessage, and RoleEnum with .to_wire() projection",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-001"
+      ],
+      "evidence": [
+        "`pytest tests/test_messages.py -v`",
+        ".venv/bin/pytest tests/test_messages.py -v passed 5/5 tests in 0.12s confirming AgentMessage, LLMWireMessage, and .to_wire() projection (AC-004)"
+      ],
+      "acceptance_criteria": [
+        "AC-004"
+      ]
+    },
+    {
+      "id": "T-003",
+      "header": "- [x] T-003 Events \u2014 Implement AgentEvent Pydantic v2 discriminated union with all 11 lifecycle event types",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-001"
+      ],
+      "evidence": [
+        "`pytest tests/test_events.py -v`",
+        ".venv/bin/pytest tests/test_events.py -v passed 4/4 tests validating all 11 lifecycle event types and discriminated union (AC-001, AC-002)"
+      ],
+      "acceptance_criteria": [
+        "AC-001",
+        "AC-002"
+      ]
+    },
+    {
+      "id": "T-004",
+      "header": "- [x] T-004 Mock Provider \u2014 Implement BaseLLMProvider protocol and scriptable MockLLMProvider test double",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-002"
+      ],
+      "evidence": [
+        "`pytest tests/test_mock_provider.py -v`",
+        ".venv/bin/pytest tests/test_mock_provider.py -v passed 5/5 tests confirming BaseLLMProvider, ProviderChunk, and MockLLMProvider deterministic fixture (AC-006)"
+      ],
+      "acceptance_criteria": [
+        "AC-006"
+      ]
+    },
+    {
+      "id": "T-005",
+      "header": "- [x] T-005 Steering & Abort \u2014 Implement SteeringQueue and AbortSignal with thread-safe cancellation",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-001"
+      ],
+      "evidence": [
+        "`pytest tests/test_steering.py -v`",
+        ".venv/bin/pytest tests/test_steering.py -v passed 3/3 tests confirming SteeringQueue and AbortSignal (< 50ms settlement) (AC-005, AC-007)"
+      ],
+      "acceptance_criteria": [
+        "AC-007",
+        "AC-005"
+      ]
+    },
+    {
+      "id": "T-006",
+      "header": "- [x] T-006 Session JSON Storage \u2014 Implement JsonSessionStore for atomic <session_id>.json persistence and resumption",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-002"
+      ],
+      "evidence": [
+        "`pytest tests/test_session.py -v`",
+        ".venv/bin/pytest tests/test_session.py -v passed 4/4 tests verifying atomic JSON save, load, and schema roundtripping (AC-009)"
+      ],
+      "acceptance_criteria": [
+        "AC-009"
+      ]
+    },
+    {
+      "id": "T-007",
+      "header": "- [x] T-007 Agent Loop \u2014 Implement Agent class and prompt() coroutine while-loop integrating events, steering, and session saving",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-003",
+        "T-004",
+        "T-005",
+        "T-006"
+      ],
+      "evidence": [
+        "`pytest tests/test_engine.py -v`",
+        ".venv/bin/pytest tests/test_engine.py -v passed 5/5 tests validating Agent.prompt loop, event streaming, steering, cancellation, max turns, and session persistence (AC-001, AC-005, AC-007, AC-008, AC-009)"
+      ],
+      "acceptance_criteria": [
+        "AC-005",
+        "AC-007",
+        "AC-008",
+        "AC-001",
+        "AC-009"
+      ]
+    },
+    {
+      "id": "T-008",
+      "header": "- [x] T-008 Performance & SLA Verification \u2014 Implement benchmark tests for sub-5ms latency and rapid abort settlement",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-007"
+      ],
+      "evidence": [
+        "`pytest tests/test_performance.py -v`",
+        ".venv/bin/pytest tests/test_performance.py -v passed: mean turn latency 0.069ms <= 5.0ms SLA, abort settlement 0.005ms < 50ms SLA, zero high-level frameworks verified (AC-003, AC-007, NFR-01 to NFR-05)"
+      ],
+      "acceptance_criteria": [
+        "AC-007",
+        "AC-003"
+      ]
+    }
+  ],
+  "markdown_hash": "0a45dd8cb54f27a681a97fc9edfef3710838f2d3c89719653c002fdf7a608b15"
+}

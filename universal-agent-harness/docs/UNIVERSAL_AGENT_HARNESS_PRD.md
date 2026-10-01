@@ -12,10 +12,14 @@
 
 The **Universal Base Agent Harness** (`agent-harness`) is an enterprise-grade, model-agnostic runtime infrastructure designed to execute autonomous AI agents safely, deterministically, and with high throughput.
 
-Foundational Large Language Models (LLMs) provide world-class reasoning capabilities, but they lack execution boundaries, hands, and isolation. In production, attempting to build autonomous agents on top of existing frameworks (LangChain, AutoGen, CrewAI) introduces critical architectural failure modes:
-* **The Framework Bloat Tax**: Heavyweight wrappers obscure the raw network traces, introduce multi-millisecond coroutine delays, and make streaming and token budgeting difficult.
+Foundational Large Language Models (LLMs) provide world-class reasoning capabilities, but they lack execution boundaries, hands, and isolation. In production, attempting to build autonomous agents on top of high-level frameworks (such as LangChain, AutoGen, CrewAI, LlamaIndex, Semantic Kernel, or DSPy) introduces critical architectural failure modes:
+* **The Framework Bloat Tax**: Heavyweight wrappers obscure the raw network traces, introduce multi-millisecond coroutine delays, and make streaming, fine-grained cancellation, and token budgeting excessively difficult.
+* **Leaky and Brittle Abstractions**: High-level frameworks continuously change internal abstraction layers, force artificial graph/chain paradigms onto standard while-loops, and wrap straightforward HTTP calls in bloated class hierarchies.
 * **Security by Prompting**: Relying on LLM system prompts to prevent dangerous operations fails under prompt injection, tool confusion, or hallucinated bash commands.
 * **The Static Tool Schema Tax**: Injecting 40+ tool definitions and massive skill instructions on every conversational turn wastes up to 14,000 input tokens per step, degrades tool-calling accuracy from 97% to 82%, and incurs hundreds of thousands of redundant tokens per session.
+
+### Non-Negotiable Core Tenet: Strictly No High-Level Frameworks
+The **Universal Base Agent Harness** strictly forbids the use of high-level agent frameworks or third-party orchestration libraries. All core mechanisms—including the conversational while-loop, state machine transitions, event streaming, tool dispatching, subprocess management, and message DAG transformations—**MUST be implemented exclusively in pure Python 3.11+ standard library (`asyncio`, `os`, `signal`, `sqlite3`, `pathlib`, `json`) and `pydantic>=2.0.0`** (for strict schema validation and serialization). No exceptions.
 
 The **Agent Harness** replaces these brittle layers with an in-process, pure Python 3.11+ coroutine loop providing:
 1. **The Stateful Loop**: Granular four-stage lifecycle hooks (`prepare_request`, `before_tool_call`, `after_tool_call`, `finish_turn`), steering queues, instant mid-flight cancellation, and dual persistence backends (streaming JSONL and SQLite WAL branching).
@@ -30,11 +34,11 @@ The **Agent Harness** replaces these brittle layers with an in-process, pure Pyt
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                                 UNIVERSAL BASE AGENT HARNESS                                     │
 ├────────────────────────────────┬────────────────────────────────┬────────────────────────────────┤
-│ 1. Zero Framework Bloat        │ 2. Tool-Level Sandbox Fencing  │ 3. Deterministic Observability │
-│ • In-process Python 3.11+      │ • Trust the LLM, but fence the │ • 100% testable via mock       │
-│ • Sub-millisecond loop latency │   tools at the OS layer        │   providers ($0 token cost)    │
-│ • Dual-message architecture    │ • Subprocess process groups    │ • Structured JSON event stream │
-│ • Dynamic lazy tool loadout    │ • Path canonicalization & rules│ • Full execution replayability │
+│ 1. Strictly No Frameworks      │ 2. Tool-Level Sandbox Fencing  │ 3. Deterministic Observability │
+│ • Pure Python 3.11+ asyncio    │ • Trust the LLM, but fence the │ • 100% testable via mock       │
+│ • No LangChain, AutoGen, CrewAI│   tools at the OS layer        │   providers ($0 token cost)    │
+│ • Sub-millisecond loop latency │ • Subprocess process groups    │ • Structured JSON event stream │
+│ • Dual-message DAG architecture│ • Path canonicalization & rules│ • Full execution replayability │
 └────────────────────────────────┴────────────────────────────────┴────────────────────────────────┘
 ```
 
@@ -263,3 +267,17 @@ The harness communicates with callers (CLI, Web UI, FastAPI SSE endpoints) via a
 4. **Token Savings SLA**: Two-tier dynamic loading must achieve $\ge 80\%$ token reduction on turn 1 compared to static 40-tool injection.
 5. **Prompt Cache SLA**: The Static-Head layout must achieve $\ge 99\%$ cache hit rate across consecutive turns when utilizing Anthropic or DeepSeek prompt-caching providers.
 6. **Zero-Token Testing SLA**: 100% of unit and integration test suites must run offline via `MockLLMProvider` without making external network calls.
+7. **Strictly Zero High-Level Frameworks Invariant**: The harness core must remain completely free of external agent orchestration frameworks. Direct use or importation of LangChain, AutoGen, CrewAI, LlamaIndex, Semantic Kernel, DSPy, or equivalent wrappers is strictly prohibited. The runtime dependency tree consists strictly of Python 3.11+ standard library and `pydantic>=2.0.0` (with optional `httpx` for direct REST/SSE communication).
+
+---
+
+## 6. Approved vs. Forbidden Technologies
+
+| Category | Approved Technologies | Strictly Forbidden Technologies |
+| :--- | :--- | :--- |
+| **Orchestration & State** | Pure Python 3.11+ `asyncio` coroutine while-loops, standard library primitives | LangChain, AutoGen, CrewAI, LlamaIndex, Semantic Kernel, DSPy |
+| **Data Contracts & Typing**| `pydantic>=2.0.0`, standard library `dataclasses`, `typing` | Pydantic v1, marshmallow, untyped dictionaries |
+| **Process Sandboxing** | POSIX `preexec_fn=os.setsid`, `os.killpg(SIGKILL)`, optional rootless Docker | Unfenced `subprocess.run()`, shell injection vulnerabilities |
+| **Persistence** | Embedded `sqlite3` (WAL mode), append-only JSONL files | Heavy database servers (PostgreSQL, MySQL), vector database servers |
+| **HTTP Transport** | Direct `httpx` async client for raw OpenAI/Anthropic/Ollama REST/SSE endpoints | Proprietary framework SDKs, monolithic middleware wrappers |
+

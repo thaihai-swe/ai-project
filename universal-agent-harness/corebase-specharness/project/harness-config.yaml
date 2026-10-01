@@ -19,15 +19,15 @@ verification:
 
 gates:
   - name: test
-    command: ["pytest", "tests/"]
+    command: [".venv/bin/pytest", "tests/"]
     on_fail: block
     category: test
   - name: lint
-    command: ["ruff", "check", "."]
+    command: [".venv/bin/ruff", "check", "src/", "tests/"]
     on_fail: block
     category: lint
   - name: typecheck
-    command: ["mypy", "src/"]
+    command: [".venv/bin/mypy", "src/"]
     on_fail: block
     category: typecheck
 
