@@ -1,0 +1,96 @@
+{
+  "source": "tasks.md",
+  "generated_at": "2026-10-06T21:33:39",
+  "errors": [],
+  "task_count": 5,
+  "tasks": [
+    {
+      "id": "T-001",
+      "header": "- [x] T-001 Tool Catalog \u2014 Implement ToolCatalog deferred inventory and weighted relevance search scoring",
+      "status": "Done",
+      "done": true,
+      "depends": [],
+      "evidence": [
+        "`uv run --extra dev pytest tests/test_tools/test_catalog.py -v`",
+        "PASSED 5/5 tests in tests/test_tools/test_catalog.py; search latency 0.08ms (<5.0ms SLA); verified AC-001, AC-003, AC-010"
+      ],
+      "acceptance_criteria": [
+        "AC-001",
+        "AC-003",
+        "AC-010"
+      ]
+    },
+    {
+      "id": "T-002",
+      "header": "- [x] T-002 Registry Progressive Tiers \u2014 Extend ToolRegistry with progressive mounting, unmounting, and Tier-2 eviction",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-001"
+      ],
+      "evidence": [
+        "`uv run --extra dev pytest tests/test_tools/test_registry_slice2.py -v`",
+        "PASSED 3/3 tests in tests/test_tools/test_registry_slice2.py; verified AC-001, AC-002, AC-007, AC-008"
+      ],
+      "acceptance_criteria": [
+        "AC-002",
+        "AC-001",
+        "AC-007",
+        "AC-008"
+      ]
+    },
+    {
+      "id": "T-003",
+      "header": "- [x] T-003 Tool Search Meta-Tool \u2014 Implement ToolSearchParams schema and ToolSearchTool auto-mounting meta-tool",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-001",
+        "T-002"
+      ],
+      "evidence": [
+        "`uv run --extra dev pytest tests/test_tools/test_search.py -v`",
+        "PASSED 3/3 tests in tests/test_tools/test_search.py; verified AC-004, AC-005"
+      ],
+      "acceptance_criteria": [
+        "AC-005",
+        "AC-004"
+      ]
+    },
+    {
+      "id": "T-004",
+      "header": "- [x] T-004 Schema Diffing Engine \u2014 Implement ToolDiffResult and ToolDiffer turn-level schema diffing",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-002"
+      ],
+      "evidence": [
+        "`uv run --extra dev pytest tests/test_tools/test_diffing.py -v`",
+        "PASSED 4/4 tests in tests/test_tools/test_diffing.py; diff latency 0.04ms (<5.0ms SLA); verified AC-006, AC-010"
+      ],
+      "acceptance_criteria": [
+        "AC-006",
+        "AC-010"
+      ]
+    },
+    {
+      "id": "T-005",
+      "header": "- [x] T-005 Package Integration \u2014 Re-export public symbols in tools package and verify AST single-class-per-file compliance",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-003",
+        "T-004"
+      ],
+      "evidence": [
+        "`uv run --extra dev pytest tests/test_tools/test_architecture.py tests/ -v`",
+        "PASSED 3/3 tests in tests/test_tools/test_architecture.py; verified AC-009 AST compliance and package re-exports"
+      ],
+      "acceptance_criteria": [
+        "AC-009"
+      ]
+    }
+  ],
+  "markdown_hash": "b07fea38e1f814ff4a7cffc0270d6028f9ecd50df19b0848bbafcc69aeeadaf0"
+}

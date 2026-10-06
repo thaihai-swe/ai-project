@@ -40,3 +40,26 @@ def test_repo_wide_single_class_per_file() -> None:
             violations.append(f"{py_file.relative_to(src_dir)}: {classes}")
 
     assert not violations, f"Repo-wide single-class-per-file violations: {violations}"
+
+
+def test_tools_package_reexports_slice2_symbols() -> None:
+    """Verifies that all Slice 2 components are exported from agent_harness.tools."""
+    import agent_harness.tools as pkg
+
+    expected_symbols = [
+        "BaseTool",
+        "FunctionTool",
+        "JSONRepairEngine",
+        "ToolCatalog",
+        "ToolDiffResult",
+        "ToolDiffer",
+        "ToolRegistry",
+        "ToolResult",
+        "ToolSearchParams",
+        "ToolSearchTool",
+        "tool",
+    ]
+    for sym in expected_symbols:
+        assert hasattr(pkg, sym), f"Missing public symbol in agent_harness.tools: {sym}"
+        assert sym in pkg.__all__, f"Symbol {sym} missing from agent_harness.tools.__all__"
+

@@ -674,9 +674,9 @@ Use this checklist to track development progress from 0 to v1.0.0 release:
 - [x] **FEAT-05**: Out-of-Band Mid-Flight Cancellation (`agent.abort`) — *Delivered in 1.0-engine-core*
 - [x] **FEAT-06**: BaseTool Pydantic v2 Type Contract & JSON Schema Generator — *Delivered in 2.0-tool-engine*
 - [x] **FEAT-07**: Deterministic JSON Repair Pre-pass (`JSONRepairEngine`) — *Delivered in 2.0-tool-engine*
-- [ ] **FEAT-08**: Two-Tier Progressive Tool Disclosure (`DynamicToolRegistry`) — *Deferred to Feature Group 2 Slice 2*
-- [ ] **FEAT-09**: Dynamic Tool Discovery Meta-Tool (`tool_search`) — *Deferred to Feature Group 2 Slice 2*
-- [ ] **FEAT-10**: Turn-Level Schema Diffing & Tool Eviction — *Deferred to Feature Group 2 Slice 2*
+- [x] **FEAT-08**: Two-Tier Progressive Tool Disclosure (`DynamicToolRegistry` / `ToolCatalog`) — *Delivered in 2.0-tool-engine-slice2*
+- [x] **FEAT-09**: Dynamic Tool Discovery Meta-Tool (`tool_search`) — *Delivered in 2.0-tool-engine-slice2*
+- [x] **FEAT-10**: Turn-Level Schema Diffing & Tool Eviction (`ToolDiffer` / `evict_tier2`) — *Delivered in 2.0-tool-engine-slice2*
 - [x] **FEAT-11**: Parallel vs Sequential Execution Barrier — *Delivered in 2.0-tool-engine (Slice 1: ToolRegistry with concurrency barrier)*
 - [x] **FEAT-12**: Deterministic Mock LLM Provider ($0-Cost TDD) — *Delivered in 1.0-engine-core*
 

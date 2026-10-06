@@ -1,13 +1,18 @@
 """Tool registry and execution barrier dispatcher."""
 
+from __future__ import annotations
+
 import asyncio
 import json
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from agent_harness.exceptions.tool import ToolError
 from agent_harness.tools.base import BaseTool
 from agent_harness.tools.repair import JSONRepairEngine
 from agent_harness.tools.result import ToolResult
+
+if TYPE_CHECKING:
+    from agent_harness.tools.catalog import ToolCatalog
 
 
 class ToolRegistry:
@@ -15,12 +20,59 @@ class ToolRegistry:
 
     def __init__(self) -> None:
         self._tools: dict[str, BaseTool] = {}
+        self._tier2_names: set[str] = set()
 
-    def register(self, tool: BaseTool) -> None:
+    def register(self, tool: BaseTool, is_tier2: bool = False) -> None:
         """Registers a tool in the registry. Raises ValueError on duplicate names."""
         if tool.name in self._tools:
             raise ValueError(f"Tool with name '{tool.name}' is already registered.")
         self._tools[tool.name] = tool
+        if is_tier2:
+            self._tier2_names.add(tool.name)
+        else:
+            self._tier2_names.discard(tool.name)
+
+    def mount(self, tool: BaseTool) -> None:
+        """Mounts a tool as an active Tier-2 tool."""
+        self._tools[tool.name] = tool
+        self._tier2_names.add(tool.name)
+
+    def mount_from_catalog(self, catalog: ToolCatalog, name: str) -> BaseTool:
+        """Retrieves a tool from the catalog and mounts it as an active Tier-2 tool."""
+        tool = catalog.get(name)
+        self.mount(tool)
+        return tool
+
+    def unmount(self, name: str) -> None:
+        """Removes a tool from the registry. Raises ToolError if not found."""
+        if name not in self._tools:
+            raise ToolError(f"Tool '{name}' not found in registry.")
+        del self._tools[name]
+        self._tier2_names.discard(name)
+
+    def evict_tier2(self) -> list[str]:
+        """Evicts all active Tier-2 tools from the registry.
+
+        Returns:
+            List of evicted tool names.
+        """
+        evicted = list(self._tier2_names)
+        for name in evicted:
+            self._tools.pop(name, None)
+        self._tier2_names.clear()
+        return evicted
+
+    def list_tier1_tools(self) -> list[BaseTool]:
+        """Returns registered baseline Tier-1 tool instances."""
+        return [tool for name, tool in self._tools.items() if name not in self._tier2_names]
+
+    def list_tier2_tools(self) -> list[BaseTool]:
+        """Returns dynamically mounted Tier-2 tool instances."""
+        return [tool for name, tool in self._tools.items() if name in self._tier2_names]
+
+    def is_tier2(self, name: str) -> bool:
+        """Returns True if the tool is currently marked as Tier-2."""
+        return name in self._tier2_names
 
     def get(self, name: str) -> BaseTool:
         """Retrieves a tool by name. Raises ToolError if not found."""

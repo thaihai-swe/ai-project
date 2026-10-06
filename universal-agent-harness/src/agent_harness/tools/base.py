@@ -18,7 +18,10 @@ class BaseTool(ABC):
 
     def get_schema(self) -> dict[str, Any]:
         """Returns standard OpenAI/Anthropic compatible function schema."""
-        raw_schema = self.parameters_schema.model_json_schema()
+        if self.parameters_schema is BaseModel:
+            raw_schema: dict[str, Any] = {"properties": {}, "required": []}
+        else:
+            raw_schema = self.parameters_schema.model_json_schema()
         clean_parameters: dict[str, Any] = {
             "type": "object",
             "properties": raw_schema.get("properties", {}),

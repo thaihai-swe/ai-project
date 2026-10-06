@@ -6,7 +6,7 @@
 
 | Language | Version | Purpose | Package Manager |
 | - | - | - | - |
-| Python | 3.11+ | Core SDK, in-process coroutine loop, sandboxing, and provider adapters | `pip` / `uv` / `hatch` |
+| Python | 3.11+ | Core SDK, in-process coroutine loop, sandboxing, and provider adapters | `uv` |
 
 ## Frameworks
 
@@ -63,9 +63,9 @@
 
 | Tool | Purpose | Config File | Key Commands |
 | - | - | - | - |
-| `pytest` | Unit & integration testing | `pyproject.toml` | `pytest tests/ -v` |
-| `ruff` | Linting and code formatting | `pyproject.toml` | `ruff check .`, `ruff format .` |
-| `mypy` | Static type checking | `pyproject.toml` | `mypy src/ --strict` |
+| `pytest` | Unit & integration testing | `pyproject.toml` | `uv run --extra dev pytest tests/ -v` |
+| `ruff` | Linting and code formatting | `pyproject.toml` | `uv run --extra dev ruff check .`, `uv run --extra dev ruff format .` |
+| `mypy` | Static type checking | `pyproject.toml` | `uv run --extra dev mypy src/ --strict` |
 | `git` | Version control & branch management | `.gitignore` | `git status`, `git commit` |
 
 ## Environment Variables

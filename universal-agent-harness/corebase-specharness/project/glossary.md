@@ -15,6 +15,10 @@
 | **Prompt-Cache Alignment** | Layout partitioning prompts into Static-Head (immutable) and Dynamic-Tail (mutable) separated by a `cache_control` breakpoint. | Providers (Anthropic, DeepSeek) |
 | **Disk Output Offloading** | Intercepting voluminous tool results (>10,000 characters), spooling to disk, and injecting an abbreviated 1,500-char tail preview. | Context Management |
 | **Tool Result Pruner** | Historical compaction replacing tool results older than 4 turns with 1-line cryptographic summaries. | Compaction & Memory |
+| **ToolCatalog** | Internal catalog storing deferred Tier-2 tools and metadata unmounted until discovered or requested. | Tool Engine / Dynamic Loadout |
+| **Dynamic Tool Mounting** | Runtime registration of deferred Tier-2 tools into the active tool registry during an active session turn. | Tool Engine / Progressive Disclosure |
+| **Tool Eviction** | Unmounting temporary or Tier-2 tools to revert the active tool registry back to baseline Tier-1 footprint. | Tool Engine / Lifecycle |
+| **Turn-Level Schema Diffing** | Comparing active tool signatures between consecutive turns to detect added or evicted tools. | Tool Engine / Provider Schemas |
 
 ## Technical Terms
 
