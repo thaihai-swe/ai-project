@@ -25,3 +25,7 @@ DEFAULT_LOOP_LATENCY_SLA_MS: float = 5.0
 DEFAULT_ABORT_SETTLEMENT_SLA_MS: float = 50.0
 DEFAULT_TOOL_OUTPUT_LIMIT: int = 10_000
 DEFAULT_TOOL_OUTPUT_PREVIEW_LIMIT: int = 1_500
+
+# Default Storage Locations
+DEFAULT_HARNESS_DIR: str = ".agent-harness"
+DEFAULT_SESSIONS_DIR: str = ".agent-harness/sessions"

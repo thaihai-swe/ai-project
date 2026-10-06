@@ -34,3 +34,9 @@ Append-only ledger of evidence-backed operational heuristics discovered during f
 - **Trigger:** Configuring mechanical gates (`pytest`, `ruff`, `mypy`) in `harness-config.yaml`.
 - **Rule:** Use explicit workspace virtualenv paths (e.g. `[".venv/bin/pytest", "tests/"]`) to target project-specific packages and avoid unmanaged system-wide tool collisions.
 - **Evidence:** In `1.0-engine-core`, bare tool commands failed initially because system Python lacked dev dependencies, whereas `.venv` had `pydantic`, `pytest`, `ruff`, and `mypy` installed.
+
+### LH-005: Atomic swap files must reside in target parent directory
+- **Trigger:** Writing files to disk atomically where swap files are created before renaming.
+- **Rule:** Always create the temporary swap file `.tmp.<uuid>` inside the target file's parent directory (`path.parent`), flush buffers with `os.fsync`, and replace with `os.replace`. Never place temporary swap files in `/tmp` or system temporary directories when replacing target files.
+- **Evidence:** In POSIX environments and containerized volumes, `/tmp` often resides on a separate filesystem or `tmpfs` partition. Calling `os.replace` across distinct filesystem boundaries raises `OSError: [Errno 18] Invalid cross-device link` (`EXDEV`). Placing swap files in `path.parent` guarantees atomic same-filesystem replacement.
+

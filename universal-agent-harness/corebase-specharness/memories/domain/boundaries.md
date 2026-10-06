@@ -33,9 +33,12 @@ Rules that must never be violated when working in this domain. The agent must ch
 
 | ID | Invariant | Rationale |
 |-|-|-|
-| INV-001 | (Replace with a concrete rule — e.g., "An Order cannot transition from `Cancelled` to any other state.") | (Why this matters) |
+| INV-001 | Tool execution concurrency barrier: All non-mutating read tools run concurrently via `asyncio.gather`; mutating tools run serially behind a barrier lock. | Prevents race conditions and dirty writes during multi-tool execution turns. |
+| INV-002 | Filesystem swap isolation: Atomic file writes must create `.tmp.<uuid>` inside `path.parent`, flush kernel buffers via `os.fsync`, and commit via `os.replace`. | Eliminates `EXDEV` cross-mount failures and ensures zero partial-write corruption on process crashes. |
+| INV-003 | Workspace root containment: Filesystem tools must resolve canonical paths via `os.path.realpath` and enforce `is_relative_to(workspace_root)` when configured. | Blocks directory traversal exploits (`../../`) and prevents sandbox escapes. |
+| INV-004 | Single-class-per-file modularity: Every non-init `.py` module under `src/agent_harness/` must define at most one class. | Ensures strict SOLID Single Responsibility Principle and eliminates circular dependency risks. |
 
-*Add INV-002, INV-003, … as invariants are discovered. Never renumber or remove an ID — mark retired ones `Retired in <feature-slug> on <date>`.*
+*Add INV-005, INV-006, … as invariants are discovered. Never renumber or remove an ID — mark retired ones `Retired in <feature-slug> on <date>`.*
 
 ## Change Rules
 
@@ -50,4 +53,6 @@ Rules that must never be violated when working in this domain. The agent must ch
 
 | Date | Feature Slug | Change Summary |
 |-|-|-|
-| YYYY-MM-DD | example-feature | Initial scaffold |
+| 2026-10-06 | 4.0-filesystem-suite | Added INV-002 (swap isolation), INV-003 (workspace confinement), and INV-004 (single-class-per-file modularity) |
+| 2026-10-06 | 2.0-tool-engine-slice2 | Added INV-001 (tool execution concurrency barrier) |
+

@@ -19,6 +19,10 @@
 | **Dynamic Tool Mounting** | Runtime registration of deferred Tier-2 tools into the active tool registry during an active session turn. | Tool Engine / Progressive Disclosure |
 | **Tool Eviction** | Unmounting temporary or Tier-2 tools to revert the active tool registry back to baseline Tier-1 footprint. | Tool Engine / Lifecycle |
 | **Turn-Level Schema Diffing** | Comparing active tool signatures between consecutive turns to detect added or evicted tools. | Tool Engine / Provider Schemas |
+| **Atomic Swap File** | Writing file content to a temporary sibling file (`.tmp.<uuid>`), flushing with `os.fsync`, and atomically replacing the target via `os.replace`. | Filesystem Suite |
+| **Exact-Match Replacement** | Code editing requiring an exact, single occurrence of `old_string` in the target file, preventing ambiguous replacements. | Filesystem Suite / edit |
+| **Dual-Engine Grep** | Content search executing system `ripgrep` binary when available, falling back to a pure-Python regex directory walker. | Filesystem Suite / grep |
+| **Harness Ignore File** | Project configuration file located at `.agent-harness/.agentignore` defining custom glob patterns excluded from agent traversal. | Filesystem Suite / ignore |
 
 ## Technical Terms
 
@@ -27,6 +31,8 @@
 | **Process Group** | POSIX session group created via `preexec_fn=os.setsid`, allowing `os.killpg(pgid, SIGKILL)` to terminate all descendant processes. | Sandbox |
 | **Path Canonicalization** | Resolving symlinks and relative path segments via `os.path.realpath()` to guarantee targets reside inside `workspace_root`. | Permissions |
 | **JSON Healing Pre-pass** | Sanitizing malformed model tool arguments (stripping markdown fences, trailing commas, unquoted keys) before schema validation. | Tools / JSONRepairEngine |
+| **EditTargetNotFoundError** | Exception raised when an edit's `old_string` does not match anywhere in the target file. | Filesystem / edit |
+| **AmbiguousEditTargetError** | Exception raised when an edit's `old_string` matches multiple locations and `replace_all=False`. | Filesystem / edit |
 
 ## Abbreviations
 

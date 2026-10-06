@@ -13,6 +13,8 @@ Durable descriptive knowledge for this repository. Managed via `/starter-init` a
 - **Subprocess Session Termination**: Must always use `preexec_fn=os.setsid` on POSIX systems so runaway process trees can be killed with `os.killpg(pgid, signal.SIGKILL)`.
 - **Approval Broker Async**: Must resolve approvals using `asyncio.Future` to ensure interactive human governance does not block web server event loops.
 - **Tool Output Flooding**: Tool results exceeding 10,000 characters must be spooled to disk to prevent context window exhaustion.
+- **Cross-Mount File Replacement**: Creating temporary swap files in `/tmp` fails with `EXDEV` when the target is on another volume; always anchor swap files in `path.parent`.
+- **Path Confinement Security**: Path resolution must resolve symlinks with `os.path.realpath` before testing `is_relative_to(workspace_root)` to prevent symlink traversal attacks.
 
 ## System Pointers
 

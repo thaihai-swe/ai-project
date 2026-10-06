@@ -63,3 +63,29 @@ def test_tools_package_reexports_slice2_symbols() -> None:
         assert hasattr(pkg, sym), f"Missing public symbol in agent_harness.tools: {sym}"
         assert sym in pkg.__all__, f"Symbol {sym} missing from agent_harness.tools.__all__"
 
+
+def test_tools_package_reexports_filesystem_symbols() -> None:
+    """Verifies that all filesystem suite components are exported (AC-012)."""
+    import agent_harness.tools as pkg
+
+    expected_symbols = [
+        "AmbiguousEditTargetError",
+        "BaseFilesystemTool",
+        "EditParams",
+        "EditTargetNotFoundError",
+        "EditTool",
+        "GlobParams",
+        "GlobTool",
+        "GrepParams",
+        "GrepTool",
+        "PathIgnoreFilter",
+        "ReadParams",
+        "ReadTool",
+        "WriteParams",
+        "WriteTool",
+    ]
+    for sym in expected_symbols:
+        assert hasattr(pkg, sym), f"Missing public symbol in agent_harness.tools: {sym}"
+        assert sym in pkg.__all__, f"Symbol {sym} missing from agent_harness.tools.__all__"
+
+

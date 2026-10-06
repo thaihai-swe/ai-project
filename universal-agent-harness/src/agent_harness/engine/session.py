@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from agent_harness.constants import DEFAULT_SESSIONS_DIR
 from agent_harness.engine.messages import AgentMessage
 from agent_harness.exceptions import SessionPersistenceError
 
@@ -17,7 +18,7 @@ from agent_harness.exceptions import SessionPersistenceError
 class JsonSessionStore:
     """Atomic JSON file session storage manager."""
 
-    def __init__(self, storage_dir: Path | str = "~/.agent-harness/sessions") -> None:
+    def __init__(self, storage_dir: Path | str = DEFAULT_SESSIONS_DIR) -> None:
         self.storage_dir = Path(storage_dir).expanduser()
         self.storage_dir.mkdir(parents=True, exist_ok=True)
 

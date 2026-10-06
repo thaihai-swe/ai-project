@@ -1,0 +1,127 @@
+{
+  "source": "tasks.md",
+  "generated_at": "2026-10-06T23:58:23",
+  "errors": [],
+  "task_count": 7,
+  "tasks": [
+    {
+      "id": "T-001",
+      "header": "- [x] T-001 [P] Implement domain exceptions and PathIgnoreFilter",
+      "status": "Done",
+      "done": true,
+      "depends": [],
+      "evidence": [
+        "`uv run --extra dev pytest tests/test_tools/test_ignore_filter.py`",
+        "PathIgnoreFilter, EditTargetNotFoundError, AmbiguousEditTargetError implemented and validated; 8/8 tests passed in tests/test_tools/test_ignore_filter.py; 70/70 total suite passed"
+      ],
+      "acceptance_criteria": [
+        "AC-009",
+        "AC-010"
+      ]
+    },
+    {
+      "id": "T-002",
+      "header": "- [x] T-002 [P] Implement ReadParams and ReadTool",
+      "status": "Done",
+      "done": true,
+      "depends": [],
+      "evidence": [
+        "`uv run --extra dev pytest tests/test_tools/test_read.py`",
+        "ReadParams and ReadTool implemented with 1-indexed line formatting, pagination, boundary handling, and binary protection; 9/9 tests passed in tests/test_tools/test_read.py; 79/79 total suite passed"
+      ],
+      "acceptance_criteria": [
+        "AC-001",
+        "AC-002"
+      ]
+    },
+    {
+      "id": "T-003",
+      "header": "- [x] T-003 [P] Implement WriteParams and WriteTool",
+      "status": "Done",
+      "done": true,
+      "depends": [],
+      "evidence": [
+        "`uv run --extra dev pytest tests/test_tools/test_write.py`",
+        "WriteParams and WriteTool implemented with atomic swap files, os.fsync, failure isolation, and directory creation; 7/7 tests passed in tests/test_tools/test_write.py; 86/86 total suite passed"
+      ],
+      "acceptance_criteria": [
+        "AC-003",
+        "AC-004"
+      ]
+    },
+    {
+      "id": "T-004",
+      "header": "- [x] T-004 Implement EditParams and EditTool",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-001",
+        "T-003"
+      ],
+      "evidence": [
+        "`uv run --extra dev pytest tests/test_tools/test_edit.py`",
+        "EditParams and EditTool implemented with unique match enforcement, EditTargetNotFoundError, AmbiguousEditTargetError, replace_all, and atomic swap commits; 7/7 tests passed in tests/test_tools/test_edit.py; 93/93 total suite passed"
+      ],
+      "acceptance_criteria": [
+        "AC-008",
+        "AC-007",
+        "AC-005",
+        "AC-006"
+      ]
+    },
+    {
+      "id": "T-005",
+      "header": "- [x] T-005 [P] Implement GlobParams and GlobTool",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-001"
+      ],
+      "evidence": [
+        "`uv run --extra dev pytest tests/test_tools/test_glob.py`",
+        "GlobParams and GlobTool implemented with PathIgnoreFilter noise suppression, workspace containment, deterministic alphabetical sorting; 6/6 tests passed in tests/test_tools/test_glob.py; 99/99 total suite passed"
+      ],
+      "acceptance_criteria": [
+        "AC-009"
+      ]
+    },
+    {
+      "id": "T-006",
+      "header": "- [x] T-006 [P] Implement GrepParams and GrepTool",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-001"
+      ],
+      "evidence": [
+        "`uv run --extra dev pytest tests/test_tools/test_grep.py`",
+        "GrepParams and GrepTool implemented with ripgrep acceleration and Python fallback, ignore suppression, include globs; 6/6 tests passed in tests/test_tools/test_grep.py; 105/105 total suite passed"
+      ],
+      "acceptance_criteria": [
+        "AC-010"
+      ]
+    },
+    {
+      "id": "T-007",
+      "header": "- [x] T-007 Re-export symbols, verify registry concurrency, and validate AST modularity",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-002",
+        "T-003",
+        "T-004",
+        "T-005",
+        "T-006"
+      ],
+      "evidence": [
+        "`uv run --extra dev pytest tests/test_tools/test_filesystem_integration.py tests/test_tools/test_architecture.py`",
+        "Re-exported all filesystem suite components from agent_harness.tools and agent_harness.tools.filesystem; verified registry concurrency and end-to-end integration (AC-011); verified AST single-class-per-file modularity across the repository (AC-012); 109/109 total test suite passing"
+      ],
+      "acceptance_criteria": [
+        "AC-012",
+        "AC-011"
+      ]
+    }
+  ],
+  "markdown_hash": "96203b2825251e06852033f4ea8e227915c0d61f1075eac9f0f2a504a0521cc5"
+}

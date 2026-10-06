@@ -44,3 +44,44 @@ Key implementation notes:
 
 Citation: Established in `2.0-tool-engine-slice2` (FEAT-10, ADR-0010, ADR-0011).
 
+---
+
+## Atomic Sibling Swap File Writer
+
+When to use: When writing files to disk in an agent harness where crash, interrupt, or concurrency could leave truncated files or where target paths cross mount points.
+
+Key implementation notes:
+- Always create swap file `.tmp.<uuid>` inside target file's parent directory (`path.parent`), preventing POSIX `EXDEV` cross-filesystem errors.
+- Flush Python buffer and kernel page cache with `os.fsync(fd)` prior to closing.
+- Commit replacement atomically using `os.replace(tmp_path, target_path)`.
+- Guarantee failure isolation with `try...finally` cleanup removing leftover `.tmp.*` files.
+
+Citation: Established in `4.0-filesystem-suite` (FEAT-18).
+
+---
+
+## Multi-Tier Standard-Library Path Noise Filter
+
+When to use: When agents traverse directory structures via glob or grep and need to ignore VCS metadata, runtime caches, and project-specific ignores without third-party dependencies (`pathspec`).
+
+Key implementation notes:
+- Hierarchy: Hardcoded engine defaults (`.git`, `node_modules`, `__pycache__`, `.venv`, `.pytest_cache`, `.DS_Store`) -> repository `.gitignore` -> harness-specific `.agent-harness/.agentignore` -> runtime caller patterns.
+- Use standard library `fnmatch` and compiled regular expressions anchored to `workspace_root`.
+- Prune entire directory trees during iterative `os.walk` to minimize disk IO overhead.
+
+Citation: Established in `4.0-filesystem-suite` (FEAT-20, FEAT-21).
+
+---
+
+## Exact-Match Surgical Code Refactoring
+
+When to use: When an agent edits source code via substring replacement without modifying surrounding formatting or introducing AST drift.
+
+Key implementation notes:
+- Validate occurrence count of `old_string`: must equal exactly 1 unless `replace_all=True`.
+- Fail fast with explicit domain exceptions: `EditTargetNotFoundError` when 0 occurrences; `AmbiguousEditTargetError` with match count when multiple occurrences.
+- Execute replacement through the atomic sibling swap file mechanism.
+
+Citation: Established in `4.0-filesystem-suite` (FEAT-19).
+
+
