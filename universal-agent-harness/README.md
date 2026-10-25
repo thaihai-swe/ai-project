@@ -1,4 +1,4 @@
-# Universal Agent Harness — Consolidated Design v1.6.0
+# Universal Agent Harness
 
 **Documentation-only design baseline. No implementation code or production verification is included.**
 
