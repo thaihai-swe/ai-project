@@ -75,7 +75,7 @@
 <title>p03</title>
 <path fill="#f2ecff" stroke="#b8a3db" stroke-width="1.2" d="M578,-312C578,-312 12,-312 12,-312 6,-312 0,-306 0,-300 0,-300 0,-270 0,-270 0,-264 6,-258 12,-258 12,-258 578,-258 578,-258 584,-258 590,-264 590,-270 590,-270 590,-300 590,-300 590,-306 584,-312 578,-312"/>
 <text text-anchor="middle" x="295" y="-294.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">M3 &#160;| &#160;EXTENSIONS BETA</text>
-<text text-anchor="middle" x="295" y="-282.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">P06 One resolver, profile registry, capability/plugin registry</text>
+<text text-anchor="middle" x="295" y="-282.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">P06 One resolver, Capability Registry, capability/plugin registry</text>
 <text text-anchor="middle" x="295" y="-270.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">P07 Memory, skills and adapter implementation choices</text>
 </g>
 <!-- p04 -->

@@ -3,7 +3,7 @@ node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#CBD5E1", p
 edge [color="#91A2B6", arrowsize=0.68, penwidth=1.45, fontname="DejaVu Sans", fontsize=9, fontcolor="#526273"];
 
 label="05  |  DURABLE RUN, CONFIGURATION SNAPSHOT & RECOVERY";
-profile [label="PROFILE REGISTRY + RESOLVER\nSelect provider adapters, validate authority and freeze effective config",fillcolor="#F2ECFF",color="#B8A3DB",width=8.1];
+profile [label="Capability Registry + RESOLVER\nSelect provider adapters, validate authority and freeze effective config",fillcolor="#F2ECFF",color="#B8A3DB",width=8.1];
 subgraph cluster_run {label="AUTHORITATIVE DURABLE RUN RECORDS";style="rounded,filled";bgcolor="#EEF5F8";color="#BDD0DA";margin=15;
 run [label="Run / Session Identity"];
 config [label="Effective configuration digest\nVersioned profile + capability manifest\nImmutable artifact references",fillcolor="#D6E8FF",color="#80B5F2"];

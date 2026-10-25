@@ -2,7 +2,7 @@ digraph G {
 graph [rankdir=TB,bgcolor="#F8FAFC",pad="0.4",nodesep="0.55",ranksep="0.9",fontname="Arial",label="Ports, capability descriptors, configuration, and implementations",labelloc=t,fontsize=18,fontcolor="#18283A"];
 node [shape=box,style="rounded,filled",fontname="Arial",fontsize=11,margin="0.18,0.16",penwidth=1.4];
 edge [color="#91A2B6",fontname="Arial",fontsize=9,fontcolor="#43566B",arrowsize=0.7];
-PROFILE [label="Versioned Agent Profile\nrequested capabilities + settings",fillcolor="#F8FAFC",color="#A7B7C7"];
+PROFILE [label="Versioned Developer Config\nrequested capabilities + settings",fillcolor="#F8FAFC",color="#A7B7C7"];
 RES [label="Configuration Resolver\ninheritance + limits + grants",fillcolor="#F2ECFF",color="#9A82D2"];
 REG [label="Capability & Plugin Registry\navailable implementations",fillcolor="#F2ECFF",color="#9A82D2"];
 DESC [label="Capability Descriptor\nschema | dependencies | scopes",fillcolor="#F2ECFF",color="#9A82D2"];

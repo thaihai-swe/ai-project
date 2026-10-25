@@ -15,7 +15,7 @@ The product provides an application-independent runtime kernel, optional composa
 
 ## 2. Roles and application modes
 
-Consumers include application developers, platform maintainers, security reviewers and evaluation engineers. Application profiles MAY configure bounded-answer (RAG), iterative tool-use (coding), and approval-driven durable workflows. One application MUST NOT mutate global configuration seen by another concurrently executing run.
+Consumers include application developers, platform maintainers, security reviewers and evaluation engineers. Developer-owned applications MAY configure bounded-answer (RAG), iterative tool-use (coding), and approval-driven durable workflows. One application MUST NOT mutate global configuration seen by another concurrently executing run.
 
 ## 3. Normative functional requirements
 
@@ -113,7 +113,7 @@ The original runtime and platform services remain authoritative. Configuration e
 | UAH-MEM-01 | Memory is an optional, scoped service; disabling it does not disable conversational history or durable journals. | MEM-AT-01/02 |
 | UAH-CAP-01 | Skills and tools share capability discovery but retain separate semantics; activating a skill grants no tool permissions. | CAP-AT-01/02 |
 | UAH-RUN-01 | Durable recovery uses the original run's pinned configuration and rejects incompatible substitutions. | RUN-AT-01 |
-| UAH-EVAL-01 | One evaluation runner supports benchmarks, profile comparisons and optional optimization. | EVAL-AT-01/02 |
+| UAH-EVAL-01 | One evaluation runner supports benchmarks, configuration comparisons and optional optimization. | EVAL-AT-01/02 |
 | UAH-SEC-01 | System prompts and behavioral guidance are configurable; mandatory authorization, isolation and audit controls are not. | SEC-AT-01 |
 
 Harness optimization is optional, initially disabled, and subject to held-out tests, promotion rules and rollback. It does not directly modify production security policy or an active run.

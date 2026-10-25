@@ -33,9 +33,9 @@ Python semantic API version and serialized event `schema_version` are **separate
 
 **Identifiers:** `run_id` uniquely names a single run; `session_id` groups history; `model_step_id` identifies one provider attempt; `tool_call_id` identifies a model proposal; `tool_attempt_id` names one dispatch attempt; `event_id` uniquely names a committed event. IDs are opaque. `correlation_id` and `causation_id` provide tracing, not authorization.
 
-**Trusted host supplied:** `Principal(subject, tenant_id, scopes, attributes)`, policy configuration, service bindings, run profile, and application identity. No model-generated argument or retrieved content can overwrite trusted fields.
+**Trusted host supplied:** `Principal(subject, tenant_id, scopes, attributes)`, policy configuration, service bindings, run execution mode, and application identity. No model-generated argument or retrieved content can overwrite trusted fields.
 
-**Configuration is frozen per run:** Effective provider, registered tool descriptors, authorization policy reference, context strategy, limits and profile are snapshotted or version-pinned on start. Any supported hot-reload affects future runs unless a controlled migration is approved.
+**Configuration is frozen per run:** Effective provider, registered tool descriptors, authorization policy reference, context strategy, limits and run execution mode are snapshotted or version-pinned on start. Any supported hot-reload affects future runs unless a controlled migration is approved.
 
 ```python
 # Interface sketch only — Python-like notation, not implementation.
@@ -62,7 +62,7 @@ class RunPolicy:
     disconnect_behavior: Literal["continue", "cancel_on_owner_disconnect"] = "continue"
 
 @dataclass(frozen=True)
-class AgentConfig:
+class HarnessConfig:
     provider: ModelProvider
     tools: ToolRegistry
     context_builder: ContextBuilder
@@ -339,9 +339,15 @@ Adapters implement **ports**, not kernel subclasses: Provider, ContextBuilder, T
 
 ## Configuration and capability public contracts
 
-Public contracts include immutable `EffectiveConfig`, `ConfigProvenance`, `CapabilityDescriptor`, `CapabilityConfig`, `ConfigResolutionReport`, and run-bound `AgentProfileRef`. Optional feature selection uses `inherit | enabled | disabled`. The kernel accepts only validated effective configuration; it does not fetch profile data from extension storage directly.
+Public contracts include immutable `EffectiveConfig`, `ConfigProvenance`, `CapabilityDescriptor`, `CapabilityConfig`, `ConfigResolutionReport`, and run-bound `EffectiveConfigRef`. Optional feature selection uses `inherit | enabled | disabled` (inherit is only valid where an explicit parent setting exists). The kernel accepts only validated effective configuration; it does not fetch profile data from extension storage directly.
 
-Each resolved configuration includes: immutable profile identity and version, capability/version pins, model/provider requirements, prompt references and digests, resource budgets, authorized scopes, redacted provenance, schema version and deterministic digest. Unknown fields fail validation, with intentional extension points explicitly namespaced. Values representing secrets are scoped references, not plaintext.
+Each resolved configuration includes: configuration schema version and digest, capability/version pins, model/provider requirements, prompt references and digests, resource budgets, authorized scopes, redacted provenance, schema version and deterministic digest. Unknown fields fail validation, with intentional extension points explicitly namespaced. Values representing secrets are scoped references, not plaintext.
 
 `AgentRuntime.start()` binds a configuration snapshot. `get_run()` exposes safe references to it; `resume()` checks pinned version compatibility and never replaces it silently. Subscriptions and events must redact secret-bearing fields. Capability configuration never bypasses per-call authorization.
 
+
+## Canonical direct-configuration SDK boundary
+
+`HarnessConfig` is the developer-supplied configuration contract. `EffectiveConfig` is the immutable, validated, redacted, run-bound result. `RunProfile` above refers **only** to the ephemeral/durable execution mode and is not a published agent profile. No `AgentProfile`, `AgentProfileRef`, registry, profile promotion, or application publishing API exists. `AgentRuntime` is constructed with a validated `HarnessConfig` and injected implementations; its canonical command is `start(RunInput) -> RunReceipt`, while `subscribe`, `get_run`, `steer`, `cancel`, and `resume` remain separate. The concrete constructor is specified during P01 and must not conflict with these contracts. All example SDK signatures in DOC-017 are illustrative until that constructor is approved.
+
+**Capability control:** Registration of descriptors is side-effect-free. Tool Catalog is authoritative for executable tool metadata; the capability registry describes optional implementation availability and dependencies. Enabling a capability grants no execution authority. Plugin activation occurs after compatibility and privilege checks; every sensitive dispatch still passes the kernel policy gate. Disabled optional services cause no implicit fallback or permission expansion. Secrets appear only as opaque references in the snapshot.

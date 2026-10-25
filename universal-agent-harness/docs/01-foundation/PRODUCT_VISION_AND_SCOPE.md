@@ -78,7 +78,7 @@ Compose case retrieval, identity-scoped APIs, human approval, tool idempotency a
 
 ```mermaid
 flowchart TB
-    A[Application Profiles: RAG / Coding / Research / SRE / Workflow]
+    A[Developer Applications: RAG / Coding / Research / SRE / Workflow]
     K[Universal Agent Kernel: agent-harness-core]
     P[Pluggable Platform Services: agent-harness-extensions]
     I[Infrastructure Adapters: optional implementations]

@@ -48,7 +48,7 @@
 <g id="node3" class="node">
 <title>PROF</title>
 <path fill="#f8fafc" stroke="#a7b7c7" stroke-width="1.4" d="M436.5,-544C436.5,-544 320.5,-544 320.5,-544 314.5,-544 308.5,-538 308.5,-532 308.5,-532 308.5,-508 308.5,-508 308.5,-502 314.5,-496 320.5,-496 320.5,-496 436.5,-496 436.5,-496 442.5,-496 448.5,-502 448.5,-508 448.5,-508 448.5,-532 448.5,-532 448.5,-538 442.5,-544 436.5,-544"/>
-<text text-anchor="middle" x="378.5" y="-523.2" font-family="Arial" font-size="11.00">Versioned agent profile</text>
+<text text-anchor="middle" x="378.5" y="-523.2" font-family="Arial" font-size="11.00">Versioned Developer Config</text>
 <text text-anchor="middle" x="378.5" y="-511.2" font-family="Arial" font-size="11.00">enable | disable | inherit</text>
 </g>
 <!-- PROF&#45;&gt;RES -->

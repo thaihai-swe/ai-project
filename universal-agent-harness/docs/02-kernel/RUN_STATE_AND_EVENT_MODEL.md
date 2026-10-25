@@ -289,7 +289,10 @@ Metrics to define: checkpoint/commit latency, journal failures, lease conflicts,
 
 ## Pinned configuration and reproducible recovery
 
-Before first model dispatch or side-effecting tool action, the run stores the immutable validated `EffectiveConfig`, its canonical digest, profile version, resolved capability/version manifest, policy-decision references, and content-addressed prompt/context references when required. The journal and config snapshot together explain **what executed and under which settings**.
+Before first model dispatch or side-effecting tool action, the run stores the immutable validated `EffectiveConfig`, its canonical digest, configuration digest, resolved capability/version manifest, policy-decision references, and content-addressed prompt/context references when required. The journal and config snapshot together explain **what executed and under which settings**.
 
 On recovery, compare pinned adapter capabilities and grants with the resumed execution environment. If unavailable or revoked, suspend with a typed incompatibility/authorization error rather than substituting a different profile. Configuration snapshot identity alone does not guarantee deterministic model output or exactly-once external effects; preserve original journal fencing, intent-before-dispatch, and unknown-outcome reconciliation.
 
+## Configuration pinning and external-effect uncertainty
+
+Every durable run references an immutable, redacted `EffectiveConfig` digest plus versioned provider/capability descriptors. Suspension and recovery preserve this pin. Reauthorization on resume uses current policy without rewriting the run snapshot. The journal must distinguish tool intent, dispatched attempt, confirmed result and UNKNOWN/UNCERTAIN outcome. A crash after external dispatch and before result commit must never be converted into a confirmed failure or blindly retried. Reconciliation requires authoritative external evidence or a manual decision. Leases/fencing prevent split-writer execution; idempotency keys are stable across attempted recovery.

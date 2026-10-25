@@ -1,5 +1,5 @@
 # DOC-018 — End-to-End Product Implementation Roadmap
-**Baseline:** v1.1.0 planning supplement to uploaded design baseline v1.0.0 | **Status:** Implementation roadmap, not implemented | **Scope:** core, extensions, evals and reference application validation
+**Baseline:** library design baseline v2.2.0 | **Status:** Implementation roadmap, not implemented | **Scope:** core, extensions, evals and reference application validation
 
 ## 1. Mission and authority
 Deliver the complete Universal Agent Harness in thin, independently verifiable slices. The uploaded DOC-005 (lifecycle), DOC-006 (public API), DOC-007 (durability), DOC-008 (context), DOC-009–014 (platform), DOC-015–017 (quality/applications), ADR-001–010, and DOC-020 (compatibility) remain normative. This roadmap schedules work; it does not silently change public contracts. Where specifications conflict, record a change request and resolve before coding that interface.
@@ -13,11 +13,11 @@ Deliver the complete Universal Agent Harness in thin, independently verifiable s
 | P03 | Secure tool execution | core + extensions | Tool registry, schemas, policy enforcement, approvals, effect classes, scheduler; allow/deny auditing | P02 | G03 |
 | P04 | Context composition | core contracts + extensions service | Projection manifest, token budgets, trusted/untrusted labels, compaction, evidence refs, provider adaptation | P01–P03 | G04 |
 | P05 | Durable run engine | core ports + extensions persistence | Journal/checkpoint transactions, lease fencing, resumable runs, event replay/gaps, uncertain effects, SQLite WAL adapter | P02–P04 | G05 |
-| P06 | Capability/extension foundation | extensions | Capability registration, scoped service containers, validation, activation, plugin lifecycle, dependency resolver | P03–P05 | G06 |
-| P07 | Infrastructure and interoperability | extensions | Sandboxes, subprocess executor (trusted only), files/artifacts, MCP, skills, memory, provider/storage integrations | P06 | G07 |
+| P06 | Capability resolution and extension lifecycle | extensions | Descriptor registry, deterministic dependency resolution, provider activation, rollback, typed configuration diagnostics | P01–P05 | G06 |
+| P07 | Infrastructure and interoperability | extensions | Sandboxes, skills, MCP, memory and storage adapters; contract and compatibility conformance | P06 | G07 |
 | P08 | Subagents and operational controls | extensions | Delegation, permissions attenuation, budgets, telemetry, health diagnostics, incident/rollback procedures | P05–P07 | G08 |
 | P09 | Evaluation engineering | evals | Offline fixtures, fuzz/property tests, security attacks, golden trace replay, paired A/B experiments, performance suites | Begins P01; integrated P02–P08 | G09 |
-| P10 | Cross-domain reference acceptance | all | RAG, coding, workflow and research/DevOps profiles validate unchanged kernel; negative cross-tenant tests | P04–P09 | G10 |
+| P10 | Cross-domain reference acceptance | all | Developer-owned RAG, coding, workflow and research/DevOps fixtures validate unchanged kernel; negative cross-tenant tests | P04–P09 | G10 |
 | P11 | RC hardening and stable release | all | Versioned wheel artifacts, docs, security assurance, upgrade/migration, compatibility, rollback, release evidence | P10 | G11 |
 
 > These are dependency phases, **not calendar estimates**. Parallel work is allowed when interface and security dependencies are satisfied. P09 begins in P01 and runs continuously. P11 does not imply release approval until evidence exists.
@@ -29,17 +29,17 @@ The existing P00–P11 sequence remains authoritative. Configuration extends—n
 | Phase | Integrated deliverable | Required evidence |
 |---|---|---|
 | P00 | Freeze owners and reconcile all duplicate contracts | One source of truth per subsystem |
-| P01 | Type `CapabilityConfig`, profile references, `EffectiveConfig` and provenance | schema, inheritance and permission tests |
+| P01 | Type `HarnessConfig`, `CapabilityConfig`, `EffectiveConfig` and provenance | schema, inheritance and permission tests |
 | P02 | Bind immutable effective configuration to ephemeral runs | runtime mock-provider tests |
 | P03 | Configured tool loadout + mandatory policy on every dispatch | denied/unknown tool negative tests |
 | P04 | Prompt selection, context strategies and trust protections | context reconstruction and injection tests |
-| P05 | Run snapshot digest, journal reference and resume compatibility | crash/recovery with profile version change |
-| P06 | One capability resolver, profile registry and extension lifecycle | conflict, cycle, activation rollback |
-| P07 | Configurable storage/memory/skills/MCP/adapters | backend and skill conformance |
+| P05 | Run snapshot digest, journal reference and resume compatibility | crash/recovery with configuration digest change |
+| P06 | Capability resolution and extension lifecycle | extensions | Descriptor registry, deterministic dependency resolution, provider activation, rollback, typed configuration diagnostics | P01–P05 | G06 |
+| P07 | Infrastructure and interoperability | extensions | Sandboxes, skills, MCP, memory and storage adapters; contract and compatibility conformance | P06 | G07 |
 | P08 | Scoped subagents, diagnostics and policy-preserving controls | cancellation and scope attenuation |
-| P09 | One eval runner with profile comparison and optional optimizer | paired experiments, held-out regression |
-| P10 | RAG/coding/workflow profiles use identical kernel | cross-profile integration tests |
-| P11 | Profile compatibility, migrations, rollout, rollback | release compatibility matrix |
+| P09 | One eval runner with configuration comparison and optional optimizer | paired experiments, held-out regression |
+| P10 | RAG/coding/developer-owned workflow acceptance fixtures use identical kernel | cross-configuration integration tests |
+| P11 | SDK and configuration compatibility, migrations, rollout, rollback | release compatibility matrix |
 
 ## 3. Progressive release targets
 - **M0 Contracts Alpha:** P00–P01: importable typed model interfaces, deterministic mock fixtures and schema snapshot evidence.

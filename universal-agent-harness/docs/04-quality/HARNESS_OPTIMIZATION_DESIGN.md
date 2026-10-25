@@ -4,7 +4,7 @@
 **Requirement group:** OPT
 
 ## 1. Purpose and boundaries
-An optional Harness²-inspired evaluation workflow improves versioned agent profiles through **Propose → Probe → Compare → Compose**. It is not a replacement for the Universal Agent Kernel, and the kernel must not depend on the optimizer. No remote benchmark executor or unrestricted network configuration is inherited from the research prototype.
+An optional Harness²-inspired evaluation workflow improves versioned developer configurations through **Propose → Probe → Compare → Compose**. It is not a replacement for the Universal Agent Kernel, and the kernel must not depend on the optimizer. No remote benchmark executor or unrestricted network configuration is inherited from the research prototype.
 
 ## 2. Operational modes
 - **off (default):** No optimization tasks execute.

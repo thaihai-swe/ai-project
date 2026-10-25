@@ -1,6 +1,6 @@
 %% Original presentation-series authoritative editable source, refreshed for unified configuration and pluggability
 flowchart TB
- PROFILE["Profile Registry + Resolver"] --> SNAP["Immutable effective config / digest / provider & capability manifest"]
+ PROFILE["Capability Registry + Resolver"] --> SNAP["Immutable effective config / digest / provider & capability manifest"]
  subgraph J["Authoritative Run and Journal"]
  RUN["Run identity"] LOG["Ordered journal"] CHK["Checkpoint"] INT["Tool intents / effects"] APR["Approval record"] MAN["Context manifest"] SNAP
  end

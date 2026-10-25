@@ -14,7 +14,7 @@
 <g id="node1" class="node">
 <title>PROFILE</title>
 <path fill="#f8fafc" stroke="#a7b7c7" stroke-width="1.4" d="M168,-458C168,-458 12,-458 12,-458 6,-458 0,-452 0,-446 0,-446 0,-422 0,-422 0,-416 6,-410 12,-410 12,-410 168,-410 168,-410 174,-410 180,-416 180,-422 180,-422 180,-446 180,-446 180,-452 174,-458 168,-458"/>
-<text text-anchor="middle" x="90" y="-437.2" font-family="Arial" font-size="11.00">Versioned Agent Profile</text>
+<text text-anchor="middle" x="90" y="-437.2" font-family="Arial" font-size="11.00">Versioned Developer Config</text>
 <text text-anchor="middle" x="90" y="-425.2" font-family="Arial" font-size="11.00">requested capabilities + settings</text>
 </g>
 <!-- RES -->

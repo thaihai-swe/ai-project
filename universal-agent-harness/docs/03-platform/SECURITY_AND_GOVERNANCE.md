@@ -58,3 +58,7 @@ Configuration grants are an intersection of platform policy, organization restri
 
 ## Configuration authorization boundary
 Provider selection and activation are constrained by platform and organization policies; neither lower-level overrides nor pluggable configuration sources may widen grants. The tool dispatch gate re-authorizes every execution independent of a prior successful activation decision. Unknown or incompatible providers fail closed and optional fallbacks require explicit preapproval.
+
+## Run authorization continuity
+
+Trusted principal, tenant and delegation scope are host-provided and cannot be overwritten by model content, skill data, prompt text or plugins. Every tool dispatch and every external-control API (read, subscribe, steer, resume, cancel) rechecks the caller and current policy. Approval binds to the exact operation, arguments digest, resource scope, principal and expiry; revocation invalidates suspended approvals. Delegated subagents receive intersected (never expanded) grants and strictly bounded budgets. Recovery must reauthorize effects without mutating the pinned configuration. No plugin, prompt or configuration setting may disable the core policy gate.

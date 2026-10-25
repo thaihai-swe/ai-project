@@ -37,9 +37,9 @@ Build vertical slices with mock-provider-first tests. Every implementation ticke
 | EVAL-001 | P01–P09 | Mock and fixtures | offline deterministic provider and tool simulation | zero-token CI |
 | EVAL-002 | P02–P09 | Property/fault tests | state-machine fuzzing, injection, crash/race harness | reproducible seeds and counterexamples |
 | EVAL-003 | P09 | A/B | paired case runner, cost/tokens latency/quality metrics, isolation | sample-size/reporting and no silent blocked pairs |
-| APP-001 | P10 | RAG profile | indexed evidence/search tool adapters and citations as app-owned services | permission, provenance, abstention fixtures |
-| APP-002 | P10 | Coding profile | filesystem/Git/sandbox external tool pack | workspace limits, patch tests |
-| APP-003 | P10 | Workflow profile | external action+approval+recovery | controlled side-effect and crash reconciliation |
+| APP-001 | P10 | developer-owned RAG acceptance fixture | indexed evidence/search tool adapters and citations as app-owned services | permission, provenance, abstention fixtures |
+| APP-002 | P10 | developer-owned coding acceptance fixture | filesystem/Git/sandbox external tool pack | workspace limits, patch tests |
+| APP-003 | P10 | developer-owned workflow acceptance fixture | external action+approval+recovery | controlled side-effect and crash reconciliation |
 | APP-004 | P10 | Research/DevOps | optional exploration and triage fixture | narrow scoped tools, no hidden privileges |
 | REL-001 | P11 | Packaging | dependency isolation, API compatibility, build artifacts | clean install and reproducible build |
 | REL-002 | P11 | Upgrade | journal/event/message migrations, rollback | upgrade/downgrade contract checks |
@@ -54,19 +54,19 @@ The following work items extend the original engines and services. They must not
 | CFG-001 | P01 | Configuration contracts | strict tri-state capability config, config layers, provenance and canonical digest | CFG-AT-01/02/06/09 |
 | CFG-002 | P02 | Run config binding | immutable effective configuration pinned at start | CONFIG-RUN-001 |
 | CAP-001 | P06 | Unified resolver | dependency/conflict resolution, scoped activation and rollback using existing Tool Catalog | CFG-AT-03/04/05/10 |
-| PROF-001 | P06 | Profile registry | versioned profile publish/activate/clone/deprecate/rollback | PROF-AT-01/02 |
+| CAP-REG-001 | P06 | Capability registry | descriptor discovery, dependency resolution and provider lifecycle; no agent management registry | CAP-AT-01/02 |
 | PROMPT-001 | P04/P07 | Prompt management | disabled/default/file/template/dynamic prompt selection with source hash | PROMPT-AT-01/02 |
 | MEM-001 | P07 | Memory service enhancement | shared store contract, disabled/session/persistent/external modes, retention | MEM-AT-01/02 |
-| SKILL-001 | P07 | Skills enhancement | profile-selected skills, on-demand activation, non-escalation | CAP-AT-01/02 |
+| SKILL-001 | P07 | Skills enhancement | configuration-selected skills, on-demand activation, non-escalation | CAP-AT-01/02 |
 | DUR-CFG-001 | P05 | Run provenance | pinned effective config digest, adapter/version compatibility on resume | RUN-AT-01 |
-| EVAL-CFG-001 | P09 | Unified profile comparisons | paired profile benchmarks on existing runner | EVAL-AT-01 |
+| EVAL-CFG-001 | P09 | Unified configuration comparisons | paired configuration benchmarks on existing runner | EVAL-AT-01 |
 | OPT-001 | P09 (optional) | Harness optimizer | propose/probe/compare/compose as client of existing eval engine | EVAL-AT-02 |
 
 ## 3. Package implementation boundaries
 - `agent-harness-core` owns public contracts and orchestration primitives, not SQLite, Git, Docker, document retrieval or model-specific SDKs.
 - `agent-harness-extensions` implements adapters, contexts, governance decision policies and external capabilities via core ports; never owns a competing state machine.
 - `agent-harness-evals` imports/contracts with core and extensions as test subjects; runtime production packages do not import evals.
-- Domain application profiles are acceptance **scenarios**, not required folders or modules in this documentation release.
+- Developer-owned application scenarios are acceptance **scenarios**, not required folders or modules in this documentation release.
 
 ## 4. Required test layers
 1. **Static/schema:** type compatibility, schemas, forward/backward parsing, dependency direction.

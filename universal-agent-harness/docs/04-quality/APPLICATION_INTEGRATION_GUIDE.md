@@ -13,33 +13,39 @@
 
 App creates a `RunPolicy`, model adapter, zero or more Tool instances, optional context builder, persistence, policy engine and event subscribers. No app requires a particular high-level orchestrator. This design does not prescribe a UI.
 
-## 2. Minimal agent
+## 2. Minimal developer-owned agent
 
 ```python
-# Proposed API sketch; not runnable until DOC-006 interfaces are implemented.
-profile = AgentProfile(
+# Design sketch only; exact constructor signature is a P01 sign-off item.
+config = HarnessConfig(
     provider=my_provider,
-    tools=[],
-    policy=bounded_text_only_policy,
+    tools=empty_tool_registry,
+    context_builder=my_context_builder,
+    policy_engine=deny_all_policy,
     run_policy=RunPolicy(max_model_steps=2),
+    profile=RunProfile.EPHEMERAL,  # execution mode, NOT an agent profile
 )
-async for event in runtime.run(RunInput(session_id=None, user_content="Hello"), profile):
+runtime = make_runtime(config)  # illustrative composition factory
+receipt = await runtime.start(RunInput(session_id=None, user_content="Hello"))
+async for event in runtime.subscribe(receipt.run_id, principal=trusted_principal):
     render(event)
 ```
 
-## 3. RAG profile
+No `AgentProfile` or managed registry exists. Applications supply the actual provider, tools, policy, identity and optional services. `start`, `subscribe`, and `get_run` are distinct operations per DOC-006.
+
+## 3. developer-owned RAG acceptance fixture
 
 Install retrieval/search/citation tools and a tenant-scoped document adapter. Retrieve authorized evidence, store source metadata/digests and cite spans. Use bounded model steps and disallow shell or file writes. Retrieval pipeline quality and zero-hallucination claims are application-level evaluation concerns.
 
-## 4. Coding profile
+## 4. developer-owned coding acceptance fixture
 
 Install workspace read/search/edit/git/test tools through a sandbox-backed execution service. Scope to a workspace/worktree, require approval for high-risk mutations, persist patches and test outcomes, and run cancellation/cleanup checks.
 
-## 5. Enterprise workflow profile
+## 5. Enterprise developer-owned workflow acceptance fixture
 
 Install ticket/customer record tools with business scopes and explicit approval. Use idempotency keys, state checkpoints and reconciliation APIs for each external write; a timeout must not be mistaken for failure to commit.
 
-## 6. Research and DevOps profiles
+## 6. Research and DevOps application examples
 
 Research uses web/search/browser tools with source provenance, network bounds and untrusted-content barriers. DevOps uses diagnostic/operational tools with environment scopes; production mutations require explicit elevated policy and audit evidence.
 
@@ -47,11 +53,11 @@ Research uses web/search/browser tools with source provenance, network bounds an
 
 Every app supplies: input schema; tool risk/effects; principal context; allowed resources; provider requirements; budget policy; persistence/retention; logging/redaction; fallback/error UX; and application-specific measurable success criteria.
 
-## Configuration-driven application profiles
+## Configuration-driven developer applications
 
-RAG, coding, research, DevOps, workflow and custom agents use the same unchanged kernel. Each profile selects a provider, optional system prompt, enabled capabilities (skills, memory, tools, MCP and subagents), context strategy, run mode and optional optimization settings. Profiles may inherit permitted defaults and override only allowlisted settings.
+RAG, coding, research, DevOps, workflow and custom applications are developer-owned examples using the same unmodified kernel. Each application supplies `HarnessConfig` with model provider, optional instructions, selected tools, memory, skills, MCP, context strategy, execution mode and optional evaluation settings. The platform produces a validated, immutable `EffectiveConfig` for the run; it does **not** publish, inherit or manage agent profiles.
 
-A minimal RAG profile can disable persistent memory, shell tools, subagents and optimization while enabling scoped retrieval. A coding profile can enable sandboxed editing and testing. An enterprise workflow can require durable execution, approvals and journal auditing. Each profile resolves to a pinned `EffectiveConfig` before a run. Provider/tool/memory conformance and profile rollback must be demonstrated without rebuilding the kernel.
+Acceptance fixtures must demonstrate (1) an agent operating with no optional extensions or persistent memory, (2) an application using sandboxed tools under mandatory authorization, and (3) a durable application using approved business APIs, scoped identity, journal and reconciliation. Comparative evaluations compare configuration variants without managed profile lifecycle.
 
 ## Review and approval checklist
 

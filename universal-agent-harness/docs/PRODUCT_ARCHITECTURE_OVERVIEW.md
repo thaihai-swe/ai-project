@@ -89,7 +89,7 @@ sequenceDiagram
     Core-->>App: typed run events
 ```
 
-## 8. Application profiles
+## 8. Developer-owned application examples
 
 | Application | Optional composition | Shared kernel benefit |
 |---|---|---|

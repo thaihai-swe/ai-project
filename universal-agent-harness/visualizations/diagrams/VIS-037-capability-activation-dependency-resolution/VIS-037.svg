@@ -14,7 +14,7 @@
 <g id="node1" class="node">
 <title>PROF</title>
 <path fill="#f8fafc" stroke="#a7b7c7" stroke-width="1.4" d="M219.5,-768C219.5,-768 121.5,-768 121.5,-768 115.5,-768 109.5,-762 109.5,-756 109.5,-756 109.5,-732 109.5,-732 109.5,-726 115.5,-720 121.5,-720 121.5,-720 219.5,-720 219.5,-720 225.5,-720 231.5,-726 231.5,-732 231.5,-732 231.5,-756 231.5,-756 231.5,-762 225.5,-768 219.5,-768"/>
-<text text-anchor="middle" x="170.5" y="-747.2" font-family="Arial" font-size="11.00">Agent profile</text>
+<text text-anchor="middle" x="170.5" y="-747.2" font-family="Arial" font-size="11.00">Developer Config</text>
 <text text-anchor="middle" x="170.5" y="-735.2" font-family="Arial" font-size="11.00">selected capabilities</text>
 </g>
 <!-- VAL -->

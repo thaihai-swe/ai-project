@@ -43,3 +43,6 @@ Existing PRD reports specific v0.1.0 timing and tool registry measurements. Trea
 
 An optimization experiment proposes changes only to authorized profile fields (prompt guidance, skill selection, etc.), probes fixed representative tasks under controlled conditions, compares correctness/safety/cost/latency, composes an improved candidate, runs held-out regression tests and records evidence/lessons. No automatic promotion without configured gates; no relaxation of security controls; no mutation of active run snapshots. When disabled, all ordinary tests and comparisons still work. Every lesson stores domain, source experiment, validity and expiration, and is not treated as authoritative runtime instruction.
 
+## Direct-configuration conformance and optional improvement
+
+Evaluations accept explicit `HarnessConfig` variants, not managed agent profiles. Shared fixtures test a core-only runtime, optional capabilities toggled on/off, deterministic configuration resolution, plugin activation rollback, negative authorization paths, model/provider capability mismatches, and durable crash windows. Optional optimization proposes bounded configuration differences; the existing evaluation runner scores held-out correctness, safety, cost and latency. No automatic promotion or security-boundary expansion occurs without application-defined authorization.

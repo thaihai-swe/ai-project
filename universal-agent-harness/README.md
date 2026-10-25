@@ -1,3 +1,4 @@
+
 # Universal Agent Harness
 
 **Documentation-only design baseline. No implementation code or production verification is included.**
@@ -23,3 +24,7 @@ Review diagrams: `visualizations/CONTACT_SHEET_39.png` and `visualizations/VISUA
 ## Architecture visualization quick review
 
 The six original presentation-series diagrams in `visualizations/01_*` through `visualizations/06_*` have refreshed `.mmd`, `.dot`, `.svg`, and `.png` files. See `visualizations/CONTACT_SHEET_ORIGINAL_6_REFRESHED.png` and `visualizations/ORIGINAL_VISUALS_REFRESH_NOTES.md`.
+
+## Product scope — embeddable library
+
+The harness is a reusable model-agnostic runtime library. RAG, coding, research, DevOps and workflow agents are **developer-built applications**, not built-in agent products. Developers pass direct `HarnessConfig` to the runtime and may supply optional capability implementations. The SDK does not own agent profiles, publication, inheritance, registry, promotion or rollback. Each run still pins an immutable resolved configuration for auditability, recovery and evaluation. See `docs/FINAL_LIBRARY_ARCHITECTURE_BASELINE.md`.

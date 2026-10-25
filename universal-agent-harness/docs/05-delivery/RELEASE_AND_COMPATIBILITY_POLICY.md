@@ -35,7 +35,7 @@ Version v0.8.0 is a **design candidate**, not an API stability guarantee or a sh
 - Persistence of an intent does not prove its external side effect succeeded. Unknown results are reconciled or suspended, never blindly retried.
 - All acceptance criteria in this library are **design specifications**, not evidence of passing implementation tests.
 
-## Configuration and profile compatibility
+## SDK and configuration compatibility
 
-Version profile schemas, `EffectiveConfig`, capability descriptors, provider/adapter contracts, message/event schemas and journal formats independently. Public profile version changes never silently migrate active durable runs. Activation requires capability compatibility checks; on restart, unavailable pinned providers or policy revocation cause explicit suspension. Migrations require test fixtures for old/new schemas, secure redaction, rollback and refusal of incompatible changes. Optimization promotion creates a new profile version, not an in-place mutation.
+Version `HarnessConfig` and `EffectiveConfig` schemas,, capability descriptors, provider/adapter contracts, message/event schemas and journal formats independently. Public configuration digest changes never silently migrate active durable runs. Activation requires capability compatibility checks; on restart, unavailable pinned providers or policy revocation cause explicit suspension. Migrations require test fixtures for old/new schemas, secure redaction, rollback and refusal of incompatible changes. Adopting an evaluated configuration creates a new configuration digest, not an in-place mutation.
 

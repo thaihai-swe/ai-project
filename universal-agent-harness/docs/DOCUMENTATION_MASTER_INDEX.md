@@ -80,7 +80,7 @@ The original documents refer to `IMPLEMENTATION_PLAN.md` and **19 ADRs**; these 
 ## 6. Architecture rules, provisional until architecture approval
 
 - Keep kernel runtime small and independent of domain tool implementations.
-- Allow zero mandatory domain tools; application profiles choose capabilities.
+- Allow zero mandatory domain tools; developer applications choose capabilities.
 - Distinguish OS process management from security isolation.
 - Separate authoritative event/run history from model context and long-term memory.
 - Treat external content as untrusted and preserve retrieval/artifact provenance.

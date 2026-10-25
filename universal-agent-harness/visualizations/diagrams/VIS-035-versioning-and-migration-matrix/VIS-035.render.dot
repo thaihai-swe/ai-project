@@ -4,7 +4,7 @@ node [shape=box,style="rounded,filled",fontname="Arial",fontsize=11,margin="0.18
 edge [color="#91A2B6",fontname="Arial",fontsize=9,fontcolor="#43566B",arrowsize=0.7];
 SDK [label="SDK version",fillcolor="#E8F2FF",color="#6598DB"];
 API [label="Public API / config schema",fillcolor="#E8F2FF",color="#6598DB"];
-PRO [label="Agent profile version\nimmutable published revision",fillcolor="#F2ECFF",color="#9A82D2"];
+PRO [label="Developer Config version\nimmutable published revision",fillcolor="#F2ECFF",color="#9A82D2"];
 PLUG [label="Capability / plugin versions\ncompatible descriptors",fillcolor="#F2ECFF",color="#9A82D2"];
 SNAP [label="Run EffectiveConfig snapshot\ndigest + provenance + pins",fillcolor="#EEF5F8",color="#81A4B7"];
 JOUR [label="Journal + event schema\nversioned replay",fillcolor="#EEF5F8",color="#81A4B7"];

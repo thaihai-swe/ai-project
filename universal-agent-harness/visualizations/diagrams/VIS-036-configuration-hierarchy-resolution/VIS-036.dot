@@ -4,7 +4,7 @@ node [shape=box,style="rounded,filled",fontname="Arial",fontsize=11,margin="0.18
 edge [color="#91A2B6",fontname="Arial",fontsize=9,fontcolor="#43566B",arrowsize=0.7];
 PLAT [label="Platform policy\nlimits + defaults",fillcolor="#FFF2D9",color="#DAB266"];
 ORG [label="Organization settings",fillcolor="#F8FAFC",color="#A7B7C7"];
-PROF [label="Versioned agent profile\nenable | disable | inherit",fillcolor="#F8FAFC",color="#A7B7C7"];
+PROF [label="Versioned Developer Config\nenable | disable | inherit",fillcolor="#F8FAFC",color="#A7B7C7"];
 RUN [label="Allowlisted run overrides",fillcolor="#F8FAFC",color="#A7B7C7"];
 REG [label="Capability / Plugin Registry\navailable implementations + schemas",fillcolor="#F2ECFF",color="#9A82D2"];
 RES [label="Single Configuration Resolver\nmerge | validate | dependencies | provider selection",fillcolor="#F2ECFF",color="#9A82D2"];

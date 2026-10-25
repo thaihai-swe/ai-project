@@ -59,7 +59,7 @@
 <g id="node1" class="node">
 <title>profile</title>
 <path fill="#f2ecff" stroke="#b8a3db" stroke-width="1.2" d="M571,-533C571,-533 12,-533 12,-533 6,-533 0,-527 0,-521 0,-521 0,-503 0,-503 0,-497 6,-491 12,-491 12,-491 571,-491 571,-491 577,-491 583,-497 583,-503 583,-503 583,-521 583,-521 583,-527 577,-533 571,-533"/>
-<text text-anchor="middle" x="291.5" y="-515.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">PROFILE REGISTRY + RESOLVER</text>
+<text text-anchor="middle" x="291.5" y="-515.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">Capability Registry + RESOLVER</text>
 <text text-anchor="middle" x="291.5" y="-503.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">Select provider adapters, validate authority and freeze effective config</text>
 </g>
 <!-- run -->
