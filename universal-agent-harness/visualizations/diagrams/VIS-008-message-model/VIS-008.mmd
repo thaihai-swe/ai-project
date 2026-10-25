@@ -1,0 +1,8 @@
+classDiagram
+ class AgentMessage {+message_id +role +content_blocks +origin +timestamp}
+ class MessageBlock {+kind +trust_level +content_ref}
+ class EvidenceRef {+evidence_id +source_uri +digest +classification}
+ class ContextProjection {+projection_id +message_refs +token_budget +digest}
+ AgentMessage "1" *-- "1..*" MessageBlock
+ MessageBlock --> EvidenceRef
+ ContextProjection --> AgentMessage

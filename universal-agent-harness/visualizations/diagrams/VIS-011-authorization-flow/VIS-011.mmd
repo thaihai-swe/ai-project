@@ -1,0 +1,11 @@
+flowchart TD
+ TC[Tool call] --> V[Validate schema and effect]
+ V --> A{Authorized?}
+ A -->|No| D[Denied result and audit]
+ A -->|Approval needed| Q[Scoped approval]
+ Q --> X{Approved and current?}
+ X -->|No| D
+ X -->|Yes| I[Commit intent if durable]
+ A -->|Yes| I
+ I --> E[Execute isolated backend]
+ E --> O[Record SUCCESS ERROR or UNCERTAIN]

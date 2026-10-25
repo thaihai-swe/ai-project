@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#FAFAF8", pad="0.40", nodesep="0.45", ranksep="0.65", fontname="DejaVu Sans", label="Evaluation lifecycle", labelloc=t, fontsize=22, fontcolor="#172233"];
+node [shape=box, style="rounded,filled", fillcolor="#EDF4FC", color="#A6C6EF", fontname="DejaVu Sans", fontsize=12, margin="0.20,0.14"];
+edge [color="#73869D", arrowsize=0.70, penwidth=1.3, fontname="DejaVu Sans", fontsize=9];
+"CFG" [label="Versioned candidate config"];
+"TEST" [label="Deterministic fixtures"];
+"SEC" [label="Security and failure tests"];
+"EVAL" [label="Paired behavioral evaluation"];
+"GATE" [label="Acceptance gates met?"];
+"REVIEW" [label="Human design/release approval"];
+"REWORK" [label="Rework"];
+"REG" [label="Configuration registry"];
+"CFG" -> "TEST";
+"TEST" -> "SEC";
+"SEC" -> "EVAL";
+"EVAL" -> "GATE";
+"GATE" -> "REVIEW";
+"GATE" -> "REWORK";
+"REVIEW" -> "REG";
+}

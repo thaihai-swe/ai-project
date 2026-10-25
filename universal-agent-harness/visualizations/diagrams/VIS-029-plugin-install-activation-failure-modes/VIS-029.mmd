@@ -1,0 +1,13 @@
+stateDiagram-v2
+ [*] --> Discovered
+ Discovered --> Validating
+ Validating --> Resolved: compatible and authorized
+ Validating --> Rejected: incompatible / unsigned / invalid
+ Resolved --> Activating
+ Activating --> Active: initialized
+ Activating --> RollingBack: partial failure
+ Active --> Draining: deactivation requested
+ Draining --> Stopped
+ RollingBack --> Rejected
+ Rejected --> [*]
+ Stopped --> [*]

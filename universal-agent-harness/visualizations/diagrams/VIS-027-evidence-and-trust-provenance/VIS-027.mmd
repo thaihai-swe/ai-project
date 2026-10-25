@@ -1,0 +1,9 @@
+flowchart LR
+ X[External document / MCP output] --> U[Untrusted content label]
+ U --> P[Provenance: source, tenant, timestamp, digest]
+ P --> A[Policy-filtered evidence pool]
+ A --> C[Context projection]
+ T[Trusted application instructions] --> C
+ C --> M[Provider wire request]
+ M --> O[Answer with citations and references]
+ O --> V[Application-owned grounding validation]

@@ -1,0 +1,19 @@
+digraph "VIS-033" {
+      rankdir=TB;
+      graph [fontname="Helvetica", fontsize=12, labelloc=t, label="VIS-033 — RAG and coding app capability boundary
+Owner: DOC-017", bgcolor="white"];
+      node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#CBD5E1", fontname="Helvetica", fontsize=11];
+      edge [color="#94A3B8", penwidth=1.2, arrowsize=0.8];
+
+      note [shape=note, fillcolor="#EEF6FF", label="Simplified Graphviz view
+Authoritative source is the Mermaid file."];
+      focus [shape=box, fillcolor="#EAF3FF", color="#7AA2E3", penwidth=1.4, label="RAG and coding app capability boundary"];
+      owner_node [shape=box, fillcolor="#F8FAFC", label="Normative owner
+DOC-017"];
+      source_node [shape=box, fillcolor="#F8FAFC", label="Primary source
+VIS-033.mmd"];
+      review_node [shape=box, fillcolor="#FFF7ED", color="#FDBA74", label="Review before sign-off
+Check owning document contracts"];
+
+      note -> focus -> owner_node -> source_node -> review_node;
+    }

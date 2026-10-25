@@ -1,0 +1,8 @@
+flowchart LR
+ S[Immutable history] --> AUTH[Scope and trust check]
+ AUTH --> SELECT[History and evidence select]
+ SELECT --> B[Token budget]
+ B --> COMP[Compaction and projection]
+ COMP --> WIRE[Provider adapter]
+ WIRE --> LLM[Model request]
+ COMP --> MAN[Projection manifest]

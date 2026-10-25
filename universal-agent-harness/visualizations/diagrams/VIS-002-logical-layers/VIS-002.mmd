@@ -1,0 +1,7 @@
+flowchart TB
+ APP[Applications: RAG Coding DevOps Workflow] --> CORE[Universal Agent Kernel]
+ CORE --> PORT[Interfaces and ports]
+ EXT[Pluggable platform services] --> PORT
+ INFRA[Infrastructure adapters] --> EXT
+ EVAL[Evaluation and quality] -.observes.-> CORE
+ EVAL -.verifies.-> EXT

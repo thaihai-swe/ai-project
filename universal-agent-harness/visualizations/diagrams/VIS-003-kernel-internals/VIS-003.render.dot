@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#FAFAF8", pad="0.40", nodesep="0.45", ranksep="0.65", fontname="DejaVu Sans", label="Kernel internals", labelloc=t, fontsize=22, fontcolor="#172233"];
+node [shape=box, style="rounded,filled", fillcolor="#EDF4FC", color="#A6C6EF", fontname="DejaVu Sans", fontsize=12, margin="0.20,0.14"];
+edge [color="#73869D", arrowsize=0.70, penwidth=1.3, fontname="DejaVu Sans", fontsize=9];
+"API" [label="AgentRuntime API"];
+"SM" [label="State Machine"];
+"CTX" [label="Context Port"];
+"PROV" [label="Provider Port"];
+"PREF" [label="Policy Enforcement"];
+"DIS" [label="Tool Dispatcher"];
+"EV" [label="Event Envelope"];
+"J" [label="Journal Port"];
+"MSG" [label="Canonical Messages"];
+"API" -> "SM";
+"SM" -> "CTX";
+"SM" -> "PROV";
+"SM" -> "PREF";
+"PREF" -> "DIS";
+"SM" -> "EV";
+"SM" -> "J";
+"CTX" -> "MSG";
+}

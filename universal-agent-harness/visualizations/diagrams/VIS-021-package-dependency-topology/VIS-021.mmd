@@ -1,0 +1,9 @@
+flowchart TB
+ APP[Domain application configuration] --> CORE[agent-harness-core]
+ EXT[agent-harness-extensions] -. implements interfaces .-> CORE
+ EVAL[agent-harness-evals] --> CORE
+ EVAL --> EXT
+ EXT --> INF[Infrastructure SDKs and adapters]
+ APP --> EXT
+ classDef main fill:#eaf3ff,stroke:#2664b6,color:#15233a
+ class CORE main

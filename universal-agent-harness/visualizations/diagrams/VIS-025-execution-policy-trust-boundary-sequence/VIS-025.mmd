@@ -1,0 +1,22 @@
+sequenceDiagram
+ participant LLM
+ participant Kernel
+ participant Policy
+ participant Broker
+ participant Tool
+ LLM-->>Kernel: untrusted tool proposal
+ Kernel->>Kernel: parse + schema validation
+ Kernel->>Policy: principal + scopes + resource + effects
+ alt denied
+ Policy-->>Kernel: DENY
+ else approval required
+ Policy-->>Kernel: NEED_APPROVAL
+ Kernel->>Broker: scoped approval request
+ Broker-->>Kernel: approve/deny/expire
+ else permitted
+ Policy-->>Kernel: ALLOW
+ end
+ opt authorized and valid
+ Kernel->>Tool: execute scoped context
+ Tool-->>Kernel: typed outcome
+ end

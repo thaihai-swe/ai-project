@@ -1,0 +1,17 @@
+sequenceDiagram
+ participant User
+ participant Kernel
+ participant Journal
+ participant Broker
+ Kernel->>Journal: commit approval request and SUSPENDED
+ Kernel-->>User: approval_required event
+ Note over Kernel: process may exit
+ User->>Broker: approve scoped operation
+ Broker->>Journal: persist resolution
+ Kernel->>Journal: reacquire fenced lease, recover
+ Kernel->>Kernel: revalidate principal/scope/policy/expiry
+ alt authorized
+ Kernel->>Journal: commit new intent before dispatch
+ else invalid/expired
+ Kernel-->>User: denial/renewed approval request
+ end

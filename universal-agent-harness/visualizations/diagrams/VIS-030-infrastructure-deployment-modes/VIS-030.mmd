@@ -1,0 +1,9 @@
+flowchart TB
+ APP[Application host] --> K[Kernel in process]
+ K --> P[Provider HTTP transport]
+ K --> E[Extension services]
+ E --> S[(SQLite WAL - single host)]
+ E --> A[(Artifact directory/object storage)]
+ E --> C[Hardened container sandbox]
+ E --> H[Trusted host process runner - opt-in]
+ C -. restricted network/mounts .-> R[Tool process]

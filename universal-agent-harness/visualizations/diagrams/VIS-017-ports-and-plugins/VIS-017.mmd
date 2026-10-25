@@ -1,0 +1,10 @@
+classDiagram
+ class KernelPort {<<interface>>}
+ class ModelProvider {<<interface>>}
+ class Tool {<<interface>>}
+ class ExtensionManifest {+id +version +capabilities +dependencies}
+ class PlatformService {<<interface>>}
+ KernelPort <|.. ModelProvider
+ KernelPort <|.. Tool
+ ExtensionManifest --> PlatformService
+ PlatformService --> Tool

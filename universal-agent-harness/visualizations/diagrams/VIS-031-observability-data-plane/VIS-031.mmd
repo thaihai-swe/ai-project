@@ -1,0 +1,10 @@
+flowchart LR
+ K[Kernel event stream] --> T[Span/trace correlator]
+ K --> R[Redaction and sampling]
+ R --> L[Logs]
+ T --> M[Metrics: cost/latency/errors]
+ T --> O[OTel / trace exporter]
+ J[Authoritative durable journal] --> C[Audit reconstruction]
+ C --> O
+ L --> D[Operations dashboards]
+ M --> D

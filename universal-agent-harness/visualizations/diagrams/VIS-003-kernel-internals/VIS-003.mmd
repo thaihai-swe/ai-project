@@ -1,0 +1,9 @@
+flowchart LR
+ API[AgentRuntime API] --> SM[State Machine]
+ SM --> CTX[Context Port]
+ SM --> PROV[Provider Port]
+ SM --> PREF[Policy Enforcement]
+ PREF --> DIS[Tool Dispatcher]
+ SM --> EV[Event Envelope]
+ SM --> J[Journal Port]
+ CTX --> MSG[Canonical Messages]

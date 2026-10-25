@@ -1,0 +1,19 @@
+digraph "VIS-032" {
+      rankdir=TB;
+      graph [fontname="Helvetica", fontsize=12, labelloc=t, label="VIS-032 — Continuous evaluation and release evidence
+Owner: DOC-015/DOC-018", bgcolor="white"];
+      node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#CBD5E1", fontname="Helvetica", fontsize=11];
+      edge [color="#94A3B8", penwidth=1.2, arrowsize=0.8];
+
+      note [shape=note, fillcolor="#EEF6FF", label="Simplified Graphviz view
+Authoritative source is the Mermaid file."];
+      focus [shape=box, fillcolor="#EAF3FF", color="#7AA2E3", penwidth=1.4, label="Continuous evaluation and release evidence"];
+      owner_node [shape=box, fillcolor="#F8FAFC", label="Normative owner
+DOC-015/DOC-018"];
+      source_node [shape=box, fillcolor="#F8FAFC", label="Primary source
+VIS-032.mmd"];
+      review_node [shape=box, fillcolor="#FFF7ED", color="#FDBA74", label="Review before sign-off
+Check owning document contracts"];
+
+      note -> focus -> owner_node -> source_node -> review_node;
+    }

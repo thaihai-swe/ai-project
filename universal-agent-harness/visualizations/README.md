@@ -1,31 +1,55 @@
-# Universal Agent Harness — Editable Diagram Sources
+# Universal Agent Harness — Visualization Source Library
 
-These six diagrams are **reconstructions**, not the native source of the AI-generated PNG images. The original images were rendered by an image-generation model. Consequently Mermaid/DOT outputs represent the same architecture and intended flows but **will not be pixel-identical**.
+**Version:** v1.2.0  
+**Scope:** All 35 controlled architecture visualizations in the Universal Agent Harness documentation library.
 
-## Files
+## Purpose
+This bundle standardizes every visualization as an editable source asset so the team can update diagrams without redrawing images manually.
 
-Each numbered folder contains:
-- `.mmd`: editable Mermaid diagram source (preferred for architecture documentation)
-- `.dot`: editable Graphviz DOT source (alternative layout engine)
-- `.png`: the reference AI-generated image
+## Authoritative formats
+1. **Mermaid (`.mmd`)** — source of truth for all 35 visualizations.
+2. **Graphviz DOT (`.dot`)** — simplified alternate source for teams that prefer Graphviz.
+3. **Markdown (`.md`)** — metadata, purpose, and review notes for each visualization.
+4. **PNG** — convenience reference images only, not authoritative diagram source.
 
-| ID | Name |
-|---|---|
-| 01 | Product architecture |
-| 02 | Kernel internal architecture |
-| 03 | Kernel lifecycle & state machine |
-| 04 | Tool execution & security flow |
-| 05 | Run state, event model & durable recovery |
-| 06 | Implementation roadmap |
+## Folder convention
+Each visualization lives in its own folder:
 
-## Editing and exporting
+```text
+Universal_Agent_Harness_Visualization_Source_Library_v1.2.0/
+  docs/visualizations/
+    VISUALIZATION_MASTER_PLAN.md
+    REGISTRY.csv
+    REGISTRY.md
+    STYLE_GUIDE.md
+    MERMAID_RENDERING_GUIDE.md
+    diagrams/
+      VIS-001-system-context/
+        README.md
+        VIS-001.mmd
+        VIS-001.dot
+        VIS-001.source.md
+```
 
-Mermaid: Open the `.mmd` in https://mermaid.live or in VS Code with a Mermaid extension; export SVG/PNG.
+## Design rule
+- **Editable Mermaid is the source of truth.**
+- DOT files are maintained as alternate editable views.
+- Reference PNGs may exist, but they must never override the normative source diagram.
 
-Graphviz: `dot -Tsvg 01_product_architecture.dot -o diagram.svg` (run inside the corresponding folder).
+## Included reference PNGs
+The following six reference PNGs from previous work are included under `docs/visualizations/reference-pngs/`:
+- Product architecture
+- Kernel internal architecture
+- Kernel lifecycle & state machine
+- Tool execution & security flow
+- Run state, event model & durable recovery
+- Implementation roadmap
 
-For fully controllable corporate visuals, use SVG as the review/export artifact and `.mmd` or `.dot` as the authoritative source.
+## Recommended future workflow
+- Edit `.mmd` first.
+- Regenerate rendered SVG/PNG for docs and presentations.
+- Update the per-diagram `README.md` revision note.
+- Review the diagram against its normative owner document before sign-off.
 
-## Important diagram caveats
-
-The state-machine diagram is a simplified presentation view; normative legal transitions must be taken from DOC-005. The tool-security diagram corrects the image's overly broad automatic JSON-repair suggestion and places durable effectful tool-intent recording **before** dispatch. The roadmap is proposed phases rather than verified delivery progress.
+## v1.3.0 exports
+Each of 35 diagram folders now also includes `.drawio`, `.svg`, `.png`, and `.render.dot`. See `docs/visualizations/RENDERING_AND_EDITABILITY_NOTES.md` for fidelity limits.

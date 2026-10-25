@@ -1,0 +1,13 @@
+sequenceDiagram
+ participant App
+ participant Kernel
+ participant Provider
+ App->>Kernel: start(config, requirements)
+ Kernel->>Provider: describe_capabilities()
+ Provider-->>Kernel: models, streaming, tools, modalities, limits
+ alt supported
+ Kernel->>Provider: stream(projected_wire_request)
+ Provider-->>Kernel: typed chunks or tool calls
+ else unsupported
+ Kernel-->>App: CapabilityUnsupported error
+ end
