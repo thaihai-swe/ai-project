@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> DRAFT
+  DRAFT --> VALIDATED: schema & policy validation
+  VALIDATED --> PUBLISHED: immutable digest
+  PUBLISHED --> ACTIVE: select as default
+  ACTIVE --> DEPRECATED: publish replacement
+  DEPRECATED --> RETIRED: end new use
+  ACTIVE --> PUBLISHED: deactivate selection
+  ACTIVE --> ACTIVE: new runs pinned
+  note right of ACTIVE
+    Run snapshots retain prior versions.
+    Rollback affects future selection only.
+  end note

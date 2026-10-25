@@ -1,0 +1,14 @@
+flowchart TB
+  P[Platform defaults and security ceilings] --> O[Organization settings]
+  O --> A[Versioned agent profile]
+  A --> R[Allowlisted run overrides]
+  R --> V[Schema and inheritance validation]
+  V --> D[Resolve dependencies and conflicts]
+  D --> G{Authorize capability grants}
+  G -->|allowed| E[Immutable EffectiveConfig plus provenance and digest]
+  G -->|denied| X[Typed configuration error]
+  E --> RUN[Run initialization and pinned snapshot]
+  classDef good fill:#E8F2FF,stroke:#6E9CE0,color:#17365F;
+  classDef bad fill:#FDE8E8,stroke:#E19090,color:#713131;
+  class E,RUN good;
+  class X bad;

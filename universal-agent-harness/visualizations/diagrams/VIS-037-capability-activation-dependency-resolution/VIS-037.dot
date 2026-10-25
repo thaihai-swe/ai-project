@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad=0.4, nodesep=0.32, ranksep=0.6, fontname="Arial", label="Capability Activation & Dependency Resolution", labelloc=t, fontsize=20];
+  node [shape=box, style="rounded,filled", color="#92ADD2", fillcolor="#E8F2FF", fontname="Arial", fontsize=12, margin="0.22,0.12"];
+  edge [color="#78899D", arrowsize=0.8];
+  N0 [label="Discover"];
+  N1 [label="Resolve dependencies"];
+  N2 [label="Authorize"];
+  N3 [label="Activate or Rollback"];
+  N4 [label="Deactivate"];
+  N0 -> N1;
+  N1 -> N2;
+  N2 -> N3;
+  N3 -> N4;
+}

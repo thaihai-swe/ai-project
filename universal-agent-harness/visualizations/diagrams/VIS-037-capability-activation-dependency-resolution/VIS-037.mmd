@@ -1,0 +1,14 @@
+flowchart TB
+  REG[Capability registry] --> DESC[Load versioned descriptors]
+  DESC --> SCHEMA[Validate settings schemas]
+  SCHEMA --> DEP[Resolve transitive dependencies and conflicts]
+  DEP --> COMP[Check provider and adapter compatibility]
+  COMP --> AUTH{Authorize requested scopes}
+  AUTH -->|denied| ERR[Fail closed with typed error]
+  AUTH -->|allowed| ACT[Activate adapters and scoped services]
+  ACT --> HEALTH{Health checks pass?}
+  HEALTH -->|no| ROLL[Rollback and clean up resources]
+  HEALTH -->|yes| READY[Expose capability to application]
+  READY --> OFF[Deactivate and release resources]
+  classDef bad fill:#FDE8E8,stroke:#E19090,color:#713131;
+  class ERR,ROLL bad;

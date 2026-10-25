@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad=0.4, nodesep=0.32, ranksep=0.6, fontname="Arial", label="Harness Optimization — Propose Probe Compare Compose", labelloc=t, fontsize=20];
+  node [shape=box, style="rounded,filled", color="#92ADD2", fillcolor="#E8F2FF", fontname="Arial", fontsize=12, margin="0.22,0.12"];
+  edge [color="#78899D", arrowsize=0.8];
+  N0 [label="Baseline"];
+  N1 [label="Propose"];
+  N2 [label="Probe"];
+  N3 [label="Compare"];
+  N4 [label="Compose"];
+  N5 [label="Promote"];
+  N0 -> N1;
+  N1 -> N2;
+  N2 -> N3;
+  N3 -> N4;
+  N4 -> N5;
+}

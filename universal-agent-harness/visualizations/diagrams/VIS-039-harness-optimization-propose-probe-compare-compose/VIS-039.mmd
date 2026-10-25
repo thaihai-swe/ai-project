@@ -1,0 +1,18 @@
+flowchart TB
+  BASE[Pin baseline profile and evaluation task set] --> MODE{Optimization enabled?}
+  MODE -->|no| END[No optimization actions]
+  MODE -->|yes| PROP[Propose allowlisted candidate changes]
+  PROP --> PRE[Preflight schemas permissions budgets]
+  PRE --> PROBE[Probe in isolated evaluation runs]
+  PROBE --> COMP[Compare quality cost latency and safety]
+  COMP --> GATE{Held-out and security gates pass?}
+  GATE -->|no| REJECT[Reject candidate and retain evidence]
+  GATE -->|yes| COMPOSE[Compose immutable candidate profile]
+  COMPOSE --> PROMOTE{Promotion mode}
+  PROMOTE -->|evaluate only| REPORT[Report only]
+  PROMOTE -->|manual| REVIEW[Authorized promotion review]
+  PROMOTE -->|auto with gates| RELEASE[Versioned promotion and rollback]
+  REVIEW --> RELEASE
+  RELEASE --> LESSON[Store evidence-scoped lesson]
+  classDef bad fill:#FDE8E8,stroke:#E19090,color:#713131;
+  class END,REJECT bad;

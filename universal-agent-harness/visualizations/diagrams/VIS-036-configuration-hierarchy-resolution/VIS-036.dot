@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad=0.4, nodesep=0.32, ranksep=0.6, fontname="Arial", label="Configuration Hierarchy & Resolution", labelloc=t, fontsize=20];
+  node [shape=box, style="rounded,filled", color="#92ADD2", fillcolor="#E8F2FF", fontname="Arial", fontsize=12, margin="0.22,0.12"];
+  edge [color="#78899D", arrowsize=0.8];
+  N0 [label="Platform / Organization"];
+  N1 [label="Profile / Run"];
+  N2 [label="Validation & Resolver"];
+  N3 [label="Policy Gate"];
+  N4 [label="Immutable Run Snapshot"];
+  N0 -> N1;
+  N1 -> N2;
+  N2 -> N3;
+  N3 -> N4;
+}

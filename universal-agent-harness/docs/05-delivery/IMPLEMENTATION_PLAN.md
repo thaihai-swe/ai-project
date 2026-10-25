@@ -77,3 +77,4 @@ Each requirement/ADR shall link to work IDs and an observable test report. Examp
 
 ## 8. CI gate design
 PR: static/type/schema/unit/offline mock/security lint. Merge: fuzz subset, SQLite tests and fixture integrations. Nightly: race/fault, provider capability, isolated sandbox tests. Release candidate: full adversarial/security/benchmark/upgrade and cross-domain acceptance. Any check that requires external API funding should have offline coverage and be opt-in in CI with recorded version/model metadata.
+

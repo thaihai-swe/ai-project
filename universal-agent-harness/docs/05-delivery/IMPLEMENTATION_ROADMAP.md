@@ -77,3 +77,4 @@ Architecture/contracts; kernel runtime; security/policy; data/durability; extens
 
 ## 9. Change control
 Any normative interface change requires a tracked decision, affected documents, migration consequence, compatibility review, security review (if relevant), and re-baselined acceptance cases. Completion of planning documents is **not** proof of implementation. Preserve prior milestone evidence, never rewrite histories to imply a test passed.
+
