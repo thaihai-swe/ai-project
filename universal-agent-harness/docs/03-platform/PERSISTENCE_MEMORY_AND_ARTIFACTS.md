@@ -48,3 +48,13 @@ There is exactly one optional Memory Service with typed access, scoped backend a
 
 Disabling memory must not erase live conversation history, authoritative run events or checkpoints. Session history, journal state, model-visible context, long-term memory and artifact storage remain separate data products. Memory writes are untrusted data until validated, never implicit permissions. Persist only safe memory configuration references and redacted provenance; encryption, TTL and principal scoping apply to every backend. Backends must pass the same Memory Service conformance tests.
 
+
+
+## Data lifecycle and retention contract (UAH-DATA-01)
+
+Specify retention controls separately for (1) event journal/checkpoints, (2) canonical messages and projections, (3) artifacts, (4) optional semantic memory and (5) operational logs/traces. Each adapter MUST declare tenant scoping, who may request deletion, default retention or explicit absence of default, encryption responsibilities, redaction, legal-hold limitations when supplied by the host, and partial-deletion failure reporting. Never imply a successful delete across independent stores when one store fails. Immutable event integrity and regulatory deletion can conflict: document supported crypto-erasure, tombstone or lifecycle strategy per adapter, without silently rewriting authoritative journal history. Developers control policy and legal obligations; the library surfaces enforceable mechanisms and diagnostics.
+
+
+## Initial durable deployment constraint (UAH-ENH-05)
+
+The first supported durable deployment topology is one host/process ownership domain with SQLite WAL persistence, not a distributed worker scheduler. Specify journal transaction boundaries, checkpoint/public event atomicity, lease fencing and token validation, restart cursor semantics, adapter/schema compatibility, and explicit `UNKNOWN_EFFECT` reconciliation after uncertain external side effects. Never claim exactly-once completion of a remote side effect without external idempotency/reconciliation guarantees. A multi-host backend is a separately reviewed future extension, not implied by the baseline.

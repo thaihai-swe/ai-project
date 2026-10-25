@@ -62,3 +62,4 @@ Provider selection and activation are constrained by platform and organization p
 ## Run authorization continuity
 
 Trusted principal and tenant scope are host-provided and cannot be overwritten by model content, skill data, prompt text or plugins. Every tool dispatch and every external-control API (read, subscribe, steer, resume, cancel) rechecks the caller and current policy. Approval binds to the exact operation, arguments digest, resource scope, principal and expiry; revocation invalidates suspended approvals. Recovery must reauthorize effects without mutating the pinned configuration. No plugin, prompt or configuration setting may disable the core policy gate.
+

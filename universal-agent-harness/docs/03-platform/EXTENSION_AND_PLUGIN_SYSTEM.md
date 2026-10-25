@@ -11,7 +11,7 @@
 
 ## 1. Composition model
 
-An application profile declares provider adapter, optional context/persistence/policy services and a list of capability packs. Installing an extension does not auto-activate it. The runtime receives an immutable resolved manifest per run.
+A developer-provided `HarnessConfig` declares provider adapter, optional context/persistence/policy services and a list of capability packs. Installing an extension does not auto-activate it. The runtime receives an immutable resolved manifest per run.
 
 ## 2. Manifest
 
@@ -45,11 +45,11 @@ Duplicate tool identifiers require namespace/version qualification. Cyclic depen
 
 ## 7. Conformance
 
-Tests cover empty profile, multiple independent profiles, duplicate tools, dependency cycles, permission refusal, interrupted activation, cleanup and provider schema invalidation.
+Tests cover empty configuration, multiple independent configurations, duplicate tools, dependency cycles, permission refusal, interrupted activation, cleanup and provider schema invalidation.
 
 ## Additional operational invariants
 
-An extension descriptor must have a stable identifier, semantic version, target contract range, requested capabilities, dependency list, scope (`runtime`, `application`, `run`) and activation policy. Registration is side-effect-free; dependency resolution and policy review must complete before activation. Activation is atomic from the application's perspective: failure rolls back mounted tools/services without altering other runs. Hot replacement is disallowed for an active run unless a future version defines state migration. Runtime invocation requires an immutable scoped execution context and cannot register unscoped privileged tools. Deactivation must revoke credentials and await or cancel child work. Unknown extension versions fail closed.
+An extension descriptor must have a stable identifier, semantic version, target contract range, requested capabilities, dependency list, scope (`runtime`, `application`, `run`) and activation policy. Registration is side-effect-free; dependency resolution and policy review must complete before activation. Activation is atomic from the application's perspective: failure rolls back mounted tools/services without altering other runs. Hot replacement is disallowed for an active run unless a future version defines state migration. Runtime invocation requires an immutable scoped execution context and cannot register unscoped privileged tools. Deactivation must revoke credentials and await or cancel plugin-owned asynchronous tasks. Unknown extension versions fail closed.
 **Negative tests:** cyclic dependency, incompatible core version, duplicate tool names, failure halfway through activation, revoked scope, cross-tenant extension instance reuse.
 
 ## Unified configuration resolver and capability management
@@ -62,3 +62,4 @@ The library does not own an Agent Profile Registry. Applications supply `Harness
 
 ## Configuration and plugin integration
 Use one shared capability/plugin registry rather than a second registry for tools or skills. Descriptor schemas declare provider identity, version, capabilities, settings schema, permissions, dependencies and compatible interfaces. Configuration resolution selects only registered compatible implementations and produces explicit denied/unsupported diagnostics. Activating a skill never grants privileged tool rights. Plugin implementation loading is independent of developer configuration and subject to lifecycle, authorization, and sandbox rules.
+

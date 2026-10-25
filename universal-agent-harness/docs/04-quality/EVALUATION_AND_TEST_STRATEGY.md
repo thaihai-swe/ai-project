@@ -46,3 +46,10 @@ An optimization experiment proposes changes only to authorized developer configu
 ## Direct-configuration conformance and optional improvement
 
 Evaluations accept explicit `HarnessConfig` variants, not managed agent profiles. Shared fixtures test a core-only runtime, optional capabilities toggled on/off, deterministic configuration resolution, plugin activation rollback, negative authorization paths, model/provider capability mismatches, and durable crash windows. Optional optimization proposes bounded configuration differences; the existing evaluation runner scores held-out correctness, safety, cost and latency. The optimizer cannot deploy candidates or expand security boundaries; only the host application can adopt a validated recommendation.
+
+
+## Contract-first conformance inventory (UAH-ENH-09)
+
+The first evaluator milestone MUST cover provider capability negotiation and unsupported features; model/tool input schemas; authorization denial, approval invalidation and tenant isolation; typed authoritative/supplement/gap delivery; cancellation and bounded limits; configuration diagnostics; startup/close cleanup; and crash windows for the initial SQLite WAL topology. Each stable protocol needs at least one positive fixture and one negative/failure fixture, independent of quality benchmarks. Contract conformance is distinct from LLM-task quality.
+
+Harness configuration optimization (UAH-ENH-10) is P2: use the **existing** evaluator to compare immutable developer-owned `HarnessConfig` variants, never publish/activate candidates, never broaden policy ceilings, and never become a dependency of core-only installation. Do not begin automatic optimization before stable golden fixtures and metrics definitions are available.

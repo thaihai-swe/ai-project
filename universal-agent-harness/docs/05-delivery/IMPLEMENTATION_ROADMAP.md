@@ -2,7 +2,7 @@
 **Baseline:** library design baseline v2.2.0 | **Status:** Implementation roadmap, not implemented | **Scope:** core, extensions, evals and reference application validation
 
 ## 1. Mission and authority
-Deliver the complete Universal Agent Harness in thin, independently verifiable slices. The uploaded DOC-005 (lifecycle), DOC-006 (public API), DOC-007 (durability), DOC-008 (context), DOC-009–014 (platform), DOC-015–017 (quality/applications), ADR-001–013, and DOC-020 (compatibility) remain normative. This roadmap schedules work; it does not silently change public contracts. Where specifications conflict, record a change request and resolve before coding that interface.
+Deliver the complete Universal Agent Harness in thin, independently verifiable slices. The uploaded DOC-005 (lifecycle), DOC-006 (public API), DOC-007 (durability), DOC-008 (context), DOC-009–014 (platform), DOC-015–017 (quality/applications), ADR-001–014, and DOC-020 (compatibility) remain normative. This roadmap schedules work; it does not silently change public contracts. Where specifications conflict, record a change request and resolve before coding that interface.
 
 ## 2. Dependency-driven program roadmap
 | Phase | Name | Package focus | Required capabilities and tangible output | Depends on | Exit gate |
@@ -97,3 +97,8 @@ Architecture/contracts; kernel runtime; security/policy; data/durability; extens
 ## 9. Change control
 Any normative interface change requires a tracked decision, affected documents, migration consequence, compatibility review, security review (if relevant), and re-baselined acceptance cases. Completion of planning documents is **not** proof of implementation. Preserve prior milestone evidence, never rewrite histories to imply a test passed.
 
+
+
+## Pre-implementation roadmap refinement (ENH-01–10)
+
+P00 / G00 MUST first settle canonical public interfaces, accepted ADR ownership, no-subagents exclusion, exact configuration precedence, extension compatibility and a complete high-risk requirement-to-gate traceability matrix. **M1 Ephemeral Alpha** is the first usable minimal SDK: no database, memory, MCP, Docker or optimization dependencies. The initial supported durable topology at P05 is single-host SQLite WAL only (ADR-007); expansion to distributed workers requires a new accepted decision and separate tests. G06 checks partial plugin activation rollback and structured diagnostics, while G07 includes adapter retention/deletion and isolation semantics. P09 starts early as conformance testing, not as a prerequisite optimizer. Optimizer remains explicitly deferred P2 until the base and durable runtime have stable fixtures. Every phase gate requires a signed human decision dossier; proposed design acceptance does not imply implemented behavior.

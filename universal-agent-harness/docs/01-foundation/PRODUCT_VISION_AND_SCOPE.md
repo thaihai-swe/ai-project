@@ -124,7 +124,7 @@ Ownership: concrete network provider transports, SQLite/event backends, containe
 ## 8. Guiding design principles
 
 - **Small, intelligible core:** First-principles asyncio orchestration rather than mandatory high-level agent orchestration frameworks.
-- **Composition over forced defaults:** Tools, context strategies and services are selected per application profile.
+- **Composition over forced defaults:** Tools, context strategies and services are selected per developer-owned application configuration.
 - **Explicit boundaries:** Application commands, untrusted tool output, model text and privileged instruction are not interchangeable.
 - **Enforced permissions:** Authorization depends on identity, tenant/resource scope and operation, not only read/write labels or model prompts.
 - **Isolation where it matters:** POSIX sessions/process groups provide cancellation and cleanup, **not a security sandbox**. Untrusted execution requires stronger controls.

@@ -82,22 +82,7 @@ The legacy PRD v1.2.0 reports engine/tool contracts as completed and dynamic-too
 - **Durable:** Injected `RunJournal` with committed intent/outcome/checkpoint ordering. `resume` is available only where run state is recoverable and the requested identity is authorized. Unknown external effects are surfaced as uncertain, not silently reissued.
 - Both profiles keep authorization in the kernel's execution path. A read-only tool may still require policy because access to confidential information is a security effect.
 
-### Historical feature migration (claims from legacy PRD, not implementation verification)
 
-| Legacy ID | Original feature | New contract area | Evidence status |
-|---|---|---|---|
-| FEAT-01 | Async loop | DOC-005 / FR-001 | Legacy reports done; unverified |
-| FEAT-02 | Typed event stream | DOC-006/007 / FR-001 | Legacy reports done; unverified |
-| FEAT-03 | Dual-message DAG | DOC-008 / FR-002 | Legacy reports done; unverified |
-| FEAT-04 | Steering channel | DOC-005 / FR-005 | Legacy reports done; unverified |
-| FEAT-05 | Cancellation | DOC-005/007 / FR-005/023 | Legacy reports done; new race contract pending |
-| FEAT-06 | Pydantic tools | DOC-006/010 / FR-003 | Legacy reports done; unverified |
-| FEAT-07 | JSON repair | DOC-010 / FR-003 | Legacy reports done; tightened security |
-| FEAT-08 | Two-tier disclosure | DOC-009 / FR-010 | Legacy reports deferred |
-| FEAT-09 | `tool_search` | DOC-009 / FR-010 | Legacy reports deferred |
-| FEAT-10 | Schema diff/eviction | DOC-009 / FR-010 | Legacy reports deferred |
-| FEAT-11 | Tool concurrency barrier | DOC-010 / FR-020 | Legacy reports partial/done; unverified |
-| FEAT-12 | Mock provider | DOC-015 / NFR-001 | Legacy reports done; unverified |
 
 ## Unified capability and configuration requirements
 
@@ -106,7 +91,7 @@ The original runtime and platform services remain authoritative. Configuration e
 | Requirement | Normative behavior | Verification |
 |---|---|---|
 | UAH-CFG-01 | Support `inherit`, `enabled`, and `disabled` for optional capabilities. | CFG-AT-01/02 |
-| UAH-CFG-02 | Compose platform defaults, organization policy, application profile, and allowlisted run overrides; security grants can only narrow. | CFG-AT-02/09 |
+| UAH-CFG-02 | Compose platform defaults, organization policy, developer-owned application configuration, and allowlisted run overrides; security grants can only narrow. | CFG-AT-02/09 |
 | UAH-CFG-03 | Resolve dependencies and conflicts before activation; reject unknown versions and cyclic inheritance. | CFG-AT-03/04/05 |
 | UAH-CFG-04 | Freeze the effective configuration, provenance, versions and canonical digest before the first effectful action; pin it to the run. | CFG-AT-06/11 |
 | UAH-MEM-01 | Memory is an optional, scoped service; disabling it does not disable conversational history or durable journals. | MEM-AT-01/02 |

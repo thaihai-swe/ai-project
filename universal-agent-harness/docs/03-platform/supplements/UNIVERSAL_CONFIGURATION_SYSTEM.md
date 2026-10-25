@@ -58,3 +58,4 @@ CFG-AT-08: provider activation rollback releases all acquired resources.
 CFG-AT-09: no profile ID or registry is required to create a run.  
 CFG-AT-10: unavailable pinned adapters fail recovery explicitly.  
 CFG-AT-11: explain/validate/simulate interfaces produce redacted, side-effect-safe evidence.
+

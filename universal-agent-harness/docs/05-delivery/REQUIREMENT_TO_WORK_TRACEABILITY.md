@@ -1,4 +1,4 @@
-# Requirement-to-Work Traceability Starter
+# Requirement-to-Work Traceability — Design Baseline
 The normative 20 documents and accepted ADRs remain the authoritative sources. This file maps high-risk system obligations to the delivery plan without inventing individual requirement IDs from documents that may not assign them.
 
 | Design source | Obligation | Work IDs | Gate | Evidence |
@@ -28,6 +28,3 @@ The normative 20 documents and accepted ADRs remain the authoritative sources. T
 | UAH-CAP-01 | SKILL-001, CAP-001, TOOL-001 | skill never grants tool permission |
 | UAH-EVAL-01 | EVAL-CFG-001, OPT-001 | single test runner, optional optimizer |
 | UAH-SEC-01 | SEC-001, CFG-001 | policy enforcement is non-disableable |
-
-Map final feature IDs to test cases in the engineering tracker during P00; the table is the initial baseline, not execution evidence.
-

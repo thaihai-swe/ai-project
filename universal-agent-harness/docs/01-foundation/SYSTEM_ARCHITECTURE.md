@@ -100,7 +100,7 @@ sequenceDiagram
     participant Journal
     participant Executor
     App->>Core: construct AgentConfig and start run
-    Core->>Core: bind trusted identity, profile, capabilities
+    Core->>Core: bind trusted identity, immutable effective configuration, capabilities
     Core->>Policy: authorize canonical tool intent
     alt denied, missing policy or invalid context
         Policy-->>Core: DENY

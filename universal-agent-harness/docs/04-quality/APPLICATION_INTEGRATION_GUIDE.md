@@ -73,4 +73,3 @@ Acceptance fixtures must demonstrate (1) an agent operating with no optional ext
 - [ ] Engineering owner supplies tests or implementation evidence for claims of completion.
 - [ ] Document status changed to Approved only after explicit review.
 
-

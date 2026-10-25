@@ -15,7 +15,7 @@ Every event/tracing span carries run/session IDs, step index, tool call ID, prov
 
 ## 2. Operational metrics
 
-Track concurrent runs, active approvals, suspended age, context utilization, request retries, tool start/end, sandbox cleanup, event journal lag, resume attempts, idempotency reconciliation, cached tokens and cost estimates. Disaggregate by application profile and provider; tenant labels are security-controlled.
+Track concurrent runs, active approvals, suspended age, context utilization, request retries, tool start/end, sandbox cleanup, event journal lag, resume attempts, idempotency reconciliation, cached tokens and cost estimates. Disaggregate by application configuration and provider; tenant labels are security-controlled.
 
 ## 3. Structured logging
 

@@ -12,3 +12,4 @@ Measure correctness/task completion against fixed datasets; permission bypass co
 
 ## Stop-ship conditions
 Permission bypass; false positive 'successful' external side effect; inconsistent committed journal; stale writer commits; message/projection loss of mandatory instructions; tenant data leakage; unisolated untrusted code; unresolved incompatible public API break; absent rollback/migration plan for a stateful release.
+
