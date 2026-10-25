@@ -1,12 +1,12 @@
 # ADR-001 — Typed cursor-gap delivery
 
-**Status:** Accepted for design baseline v1.0.0 (user-delegated architectural decision, 2026-10-25).  
-**Scope:** Design only; no implementation or test results claimed.  
+**Status:** Accepted as a design decision (2026-10-25). 
+**Scope:** Design only; no implementation or test results claimed. 
 **Applies to:** DOC-006, DOC-007
 
 ## Decision
 
-`subscribe()` returns a versioned `SubscriptionFrame` tagged union, including `EventFrame`, `CursorGapFrame`, `SnapshotFrame`, and `StreamEndFrame`. A cursor gap is explicit and never silently skipped. `resume()` is execution control, not event replay.
+`subscribe` returns a typed `SubscriptionFrame` tagged union, including `EventFrame`, `CursorGapFrame`, `SnapshotFrame`, and `StreamEndFrame`. A cursor gap is explicit and never silently skipped. `resume` is execution control, not event replay.
 
 ## Rationale
 

@@ -1,6 +1,6 @@
 # ADR-014 — Exclude Subagents from Universal Agent Harness
 
-**Status:** Accepted as a product-scope decision (2026-10-25)  
+**Status:** Accepted as a product-scope decision (2026-10-25) 
 **Decision:** Universal Agent Harness does not implement subagent spawning, parent-child runs, delegated agent execution, recursive agent coordination, subagent budgets, or subagent-specific permission attenuation.
 
 ## Rationale

@@ -1,10 +1,9 @@
 # Observability and Operations
 
-**Document ID:** DOC-016  
-**Version:** 0.1.0  
-**Status:** Design baseline — implementation pending  
-**Date:** 2026-10-25  
-**Product:** Universal Agent Harness (`agent-harness`)  
+**Document ID:** DOC-016 
+**Status:** Design baseline — implementation pending 
+**Date:** 2026-10-25 
+**Product:** Universal Agent Harness (`agent-harness`) 
 **Master index:** `../DOCUMENTATION_MASTER_INDEX.md`
 
 > **Scope note:** This is a proposed design specification, not an assertion that the described implementation already exists.

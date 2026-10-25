@@ -1,12 +1,12 @@
 # ADR-010 — Explicit plugin capability lifecycle
 
-**Status:** Accepted for design baseline v1.0.0 (user-delegated architectural decision, 2026-10-25).  
-**Scope:** Design only; no implementation or test results claimed.  
+**Status:** Accepted as a design decision (2026-10-25). 
+**Scope:** Design only; no implementation or test results claimed. 
 **Applies to:** DOC-009, DOC-010, DOC-011, DOC-012, DOC-014
 
 ## Decision
 
-Extension manifests declare identity, version, compatibility, capabilities, effects, dependency bounds, permissions and lifecycle hooks. Resolution and authorization occur before activation; failing activations roll back. Runtime tool mount does not grant permissions. Host process groups are lifecycle controls, not sandboxes; untrusted execution requires an isolated backend.
+Extension manifests declare identity, compatibility, capabilities, effects, dependency bounds, permissions and lifecycle hooks. Resolution and authorization occur before activation; failing activations roll back. Runtime tool mount does not grant permissions. Host process groups are lifecycle controls, not sandboxes; untrusted execution requires an isolated backend.
 
 ## Rationale
 

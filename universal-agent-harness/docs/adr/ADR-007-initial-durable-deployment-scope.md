@@ -1,12 +1,12 @@
 # ADR-007 — Initial durable deployment scope
 
-**Status:** Accepted for design baseline v1.0.0 (user-delegated architectural decision, 2026-10-25).  
-**Scope:** Design only; no implementation or test results claimed.  
+**Status:** Accepted as a design decision (2026-10-25). 
+**Scope:** Design only; no implementation or test results claimed. 
 **Applies to:** DOC-007, DOC-012, DOC-013, DOC-016
 
 ## Decision
 
-Initial supported durable adapter is SQLite WAL on a single trusted host with fenced exclusive writer ownership; one process responsible for recovery. Distributed multi-host leases and replication are out of scope for the initial release. SQLite WAL is not a distributed consensus system. Ephemeral runs do not require a journal.
+Initial supported durable adapter is SQLite WAL on a single trusted host with fenced exclusive writer ownership; one process responsible for recovery. Distributed multi-host leases and replication are out of scope for the initial supported deployment. SQLite WAL is not a distributed consensus system. Ephemeral runs do not require a journal.
 
 ## Rationale
 

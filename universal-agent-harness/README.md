@@ -1,33 +1,69 @@
-
 # Universal Agent Harness
 
-**Documentation-only design baseline. No implementation code or production verification is included.**
+**Model-agnostic, embeddable AI agent runtime — architecture and design documentation.**
 
-This edition integrates v1.5 configuration/profile/optimization requirements **into the original owning specifications** rather than adding chronological addenda. The five original architecture sections, six kernel responsibility groups, twelve platform services, six infrastructure adapter categories and three packages remain intact.
+This repository describes a proposed reusable Python SDK for executing agent runs consistently across multiple developer-built AI applications. It is a **design repository**, not yet a runnable framework: the ZIP does not contain SDK source code, executable tests, example applications, or deployment packages.
 
-## Read first
-1. `docs/01-foundation/UNIVERSAL_AGENT_HARNESS_PRD.md`
-2. `docs/01-foundation/SYSTEM_ARCHITECTURE.md`
-3. `docs/02-kernel/PUBLIC_API_AND_CONTRACTS.md`
-4. `docs/03-platform/EXTENSION_AND_PLUGIN_SYSTEM.md`
-5. `docs/05-delivery/IMPLEMENTATION_ROADMAP.md`
-6. `docs/05-delivery/IMPLEMENTATION_PLAN.md`
-7. `docs/CONSOLIDATION_VALIDATION.md`
+## What the product is
 
-The 3 supporting specification documents remain as detailed companion references. Existing ADRs remain preserved for architectural decisions. Individual normative documents no longer use release history sections; repository changes are summarized in `CHANGELOG.md`.
+Universal Agent Harness separates application-defined behavior from common agent execution mechanics. A calling application owns its use case (for example, RAG, coding, research or enterprise workflows), supplies an explicit `HarnessConfig`, and chooses optional tools and services. The library supplies a small execution kernel with defined provider/tool interfaces, lifecycle states, typed events, bounded context and security enforcement. Durable runs and broader capabilities are optional composable services, not mandatory infrastructure for a minimal text run.
 
-The visualization library contains 38 active numbered VIS diagrams (VIS-016 is retired) and six original presentation-series diagrams. Each diagram is maintained exclusively as a self-contained `*.source.md` file with embedded Mermaid code. Other visualization formats and rendered assets are intentionally excluded.
+**Proposed distribution boundaries:**
 
+- `agent-harness-core`: dependency-light asynchronous run engine, contracts, event model and enforcement points.
+- `agent-harness-extensions`: opt-in adapters and services such as journaling, memory, artifacts, skills, MCP and isolated executors.
+- `agent-harness-evals`: offline conformance, regression checks, evaluations and optional optimization.
 
-## Architecture visualization quick review
+No built-in subagent orchestrator, agent profile registry, hosted control plane, domain-specific RAG pipeline or coding IDE is planned.
 
-The six original presentation-series diagrams in `visualizations/01_*` through `visualizations/06_*` are retained as `*.source.md` files with Mermaid code. For numbered diagrams, open `visualizations/diagrams/VIS-XXX-*/VIS-XXX.source.md`. Render diagrams on demand from their Markdown Mermaid blocks.
+## Read the documentation
 
-## Product scope — embeddable library
+| Read in order | Document | What you will learn |
+|---|---|---|
+| 1 | [Complete product explanation](docs/00-product/COMPLETE_PRODUCT_EXPLANATION.md) | Product purpose, intended use and capabilities |
+| 2 | [Vision and scope](docs/00-product/PRODUCT_VISION_AND_SCOPE.md) | Who it is for and what it excludes |
+| 3 | [Product requirements](docs/01-requirements/PRODUCT_REQUIREMENTS.md) | Existing functional, non-functional and configuration requirements |
+| 4 | [Architecture overview](docs/02-architecture/PRODUCT_ARCHITECTURE_OVERVIEW.md) | High-level component responsibilities |
+| 5 | [System architecture](docs/02-architecture/SYSTEM_ARCHITECTURE.md) | Layers and dependency boundaries |
+| 6 | [Kernel design](docs/03-design/kernel/KERNEL_DESIGN.md) | Execution loop and lifecycle |
+| 7 | [API contracts](docs/03-design/kernel/PUBLIC_API_AND_CONTRACTS.md) | Consumer interfaces and events |
+| 8 | [Documentation index](docs/DOCUMENTATION_MASTER_INDEX.md) | All existing documents and their owners |
 
-The harness is a reusable model-agnostic runtime library. RAG, coding, research, DevOps and workflow agents are **developer-built applications**, not built-in agent products. Developers pass direct `HarnessConfig` to the runtime and may supply optional capability implementations. The SDK does not own agent profiles, publication, inheritance, registry, promotion or rollback. Each run still pins an immutable resolved configuration for auditability, recovery and evaluation. See `docs/FINAL_LIBRARY_ARCHITECTURE_BASELINE.md`.
+## Project layout
 
+```text
+universal-agent-harness/
+├── README.md
+├── docs/
+│   ├── 00-product/             # Product explanation, vision and scope
+│   ├── 01-requirements/        # Existing PRD (no new feature-specific files)
+│   ├── 02-architecture/        # System and product architecture
+│   ├── 03-design/
+│   │   ├── kernel/             # Execution, contracts, state and context
+│   │   └── platform/           # Pluggable services and design supplements
+│   ├── 04-quality/            # Evaluation, testing, observability, optimization
+│   ├── 06-guides/             # Application integration guidance
+│   ├── adr/                   # ADRs and consolidated decision register
+│   └── DOCUMENTATION_MASTER_INDEX.md
+└── visualizations/
+    └── diagrams/              # One self-contained VIS-XXX.source.md per diagram
+```
 
-## Engineering kickoff
+## Architecture rules
 
-Project teams should begin with [docs/05-delivery/START_HERE.md](docs/05-delivery/START_HERE.md), then use the phase playbooks and tracking CSVs before implementation.
+- Keep the kernel independent from optional extensions/evaluations and domain applications.
+- Run without domain tools, Docker, a vector database or other optional infrastructure when not needed.
+- Treat model/tool/retrieval content as untrusted; tool authorization stays in the kernel execution path and fails closed where necessary.
+- Do not promise exactly-once external side effects. Record intent and reconcile uncertain outcomes for durable execution.
+- Pin immutable effective configuration for a run, including its security restrictions and selected adapter identities.
+- Preserve the distinction between designed contracts and behavior actually verified by code.
+
+## Diagrams
+
+Every maintained visualization is a Markdown file containing its own Mermaid diagram. Open `visualizations/diagrams/VIS-XXX-*/VIS-XXX.source.md` in a Markdown viewer with Mermaid support. There are no generated PNG/SVG exports. Diagram IDs are retained; `VIS-016` is retired. `VIS-035` now illustrates run-snapshot recovery checks rather than a version-management policy.
+
+## Current scope and exclusions
+
+The existing PRD remains the sole requirements document; no separate feature-specification catalog or requirements-traceability register was added. The index and README link only to documents in this ZIP. Document edition labels and release/version-management artifacts were removed. Internal runtime counters, stored schema identifiers and compatibility checks remain when needed for correct state handling; these are **technical contracts**, not repository release management.
+
+**Status:** Architecture/design documentation for review. No claims of completed engineering work or formal production validation are made.

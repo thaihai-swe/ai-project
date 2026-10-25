@@ -1,7 +1,7 @@
 # ADR-006 — Fail-closed policy enforcement
 
-**Status:** Accepted for design baseline v1.0.0 (user-delegated architectural decision, 2026-10-25).  
-**Scope:** Design only; no implementation or test results claimed.  
+**Status:** Accepted as a design decision (2026-10-25). 
+**Scope:** Design only; no implementation or test results claimed. 
 **Applies to:** DOC-003, DOC-005, DOC-006, DOC-011
 
 ## Decision

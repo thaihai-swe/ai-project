@@ -1,7 +1,7 @@
 # ADR-008 — Evidence provenance and untrusted input
 
-**Status:** Accepted for design baseline v1.0.0 (user-delegated architectural decision, 2026-10-25).  
-**Scope:** Design only; no implementation or test results claimed.  
+**Status:** Accepted as a design decision (2026-10-25). 
+**Scope:** Design only; no implementation or test results claimed. 
 **Applies to:** DOC-008, DOC-011, DOC-013, DOC-017
 
 ## Decision

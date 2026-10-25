@@ -1,7 +1,7 @@
 # ADR-005 — Unknown effects never blindly retried
 
-**Status:** Accepted for design baseline v1.0.0 (user-delegated architectural decision, 2026-10-25).  
-**Scope:** Design only; no implementation or test results claimed.  
+**Status:** Accepted as a design decision (2026-10-25). 
+**Scope:** Design only; no implementation or test results claimed. 
 **Applies to:** DOC-007, DOC-010, DOC-011
 
 ## Decision

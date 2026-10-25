@@ -1,10 +1,9 @@
 # Evaluation and Test Strategy
 
-**Document ID:** DOC-015  
-**Version:** 0.1.0  
-**Status:** Design baseline — implementation pending  
-**Date:** 2026-10-25  
-**Product:** Universal Agent Harness (`agent-harness`)  
+**Document ID:** DOC-015 
+**Status:** Design baseline — implementation pending 
+**Date:** 2026-10-25 
+**Product:** Universal Agent Harness (`agent-harness`) 
 **Master index:** `../DOCUMENTATION_MASTER_INDEX.md`
 
 > **Scope note:** This is a proposed design specification, not an assertion that the described implementation already exists.
@@ -15,7 +14,7 @@ Unit tests use deterministic mock providers for state transitions; contract test
 
 ## 2. Experiment design
 
-Use paired `(case_id, variant_id, provider, model, run_number, seed_if_supported)` comparisons with randomized or counterbalanced order. Keep datasets, prompts, tool manifests, budgets, artifacts and test oracles versioned. Infrastructure failure blocks a pair, rather than counting as a model failure.
+Use paired `(case_id, variant_id, provider, model, run_number, seed_if_supported)` comparisons with randomized or counterbalanced order. Keep datasets, prompts, tool manifests, budgets, artifacts and test oracles snapshotted. Infrastructure failure blocks a pair, rather than counting as a model failure.
 
 ## 3. Metrics
 
@@ -31,11 +30,11 @@ A Harness²-inspired `propose -> probe -> compare -> review` experimental loop m
 
 ## 6. CI gates
 
-Core offline tests and import boundaries on every commit; adapter contracts and injection suite on pull requests; expensive real-provider multi-arm suites periodically or per release, with credentials and cost limits. Archive machine-readable results and variance, not just headline gains.
+Core offline tests and import boundaries on every commit; adapter contracts and injection suite on pull requests; expensive real-provider multi-arm suites periodically or when appropriate, with credentials and cost limits. Archive machine-readable results and variance, not just headline gains.
 
 ## 7. Reference provenance
 
-Existing PRD reports specific v0.1.0 timing and tool registry measurements. Treat those as historical self-reported figures pending independent reproduction. External Harness²/Pi design patterns are inspirations, not evidence that this SDK already implements them.
+Existing PRD reports specific timing and tool registry measurements. Treat those as historical self-reported figures pending independent reproduction. External Harness²/Pi design patterns are inspirations, not evidence that this SDK already implements them.
 
 ## Unified evaluation and optional optimization
 
@@ -46,7 +45,6 @@ An optimization experiment proposes changes only to authorized developer configu
 ## Direct-configuration conformance and optional improvement
 
 Evaluations accept explicit `HarnessConfig` variants, not managed agent profiles. Shared fixtures test a core-only runtime, optional capabilities toggled on/off, deterministic configuration resolution, plugin activation rollback, negative authorization paths, model/provider capability mismatches, and durable crash windows. Optional optimization proposes bounded configuration differences; the existing evaluation runner scores held-out correctness, safety, cost and latency. The optimizer cannot deploy candidates or expand security boundaries; only the host application can adopt a validated recommendation.
-
 
 ## Contract-first conformance inventory (UAH-ENH-09)
 
