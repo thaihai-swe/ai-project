@@ -1,0 +1,63 @@
+# Security, Permissions and Governance
+
+**Document ID:** DOC-011  
+**Version:** 0.2.0  
+**Status:** Draft for review — not approved  
+**Date:** 2026-10-25  
+**Product:** Universal Agent Harness (`agent-harness`)  
+**Master index:** `../DOCUMENTATION_MASTER_INDEX.md`
+
+> **Scope note:** This is a proposed design specification, not an assertion that the described implementation already exists.
+
+## 1. Threat model
+
+Threat actors include malicious user input, untrusted retrieved documents, compromised tools/MCP servers, confused-deputy tool calls, hostile code in repositories, malicious plugins and unauthorized tenants. The LLM is not an authorization authority.
+
+## 2. Policy decision contract
+
+Authorize using `principal`, `tenant`, `tool_id`, `action`, `resource`, `environment`, `requested_effect`, `risk`, `capability_scopes` and policy version. Decision states are ALLOW, DENY or REQUIRE_APPROVAL with a bounded lifetime. Default is deny for unrecognized effects.
+
+## 3. Modes versus authority
+
+`plan`, `default`, `auto` are execution UX policies, not security identities. Auto cannot exceed the principal scopes; plan must refuse any action with possible mutation, not merely tools named bash/write/edit. Read-only APIs may still be confidential.
+
+## 4. Filesystem and process escape
+
+Use path containment such as `Path.is_relative_to` after resolving paths, and defend against check/use races with appropriate OS primitives and isolation. Name-based command blocklists do not prevent Python or shell bypass. A POSIX process group controls termination, not confinement.
+
+## 5. Secrets and data handling
+
+Use short-lived scoped credentials and avoid passing host secrets to untrusted commands. Redact event payloads before UI/log publication; retention, encryption and tenant-specific artifact permissions are explicit. Retrieved content is labeled data, not trusted instructions.
+
+## 6. Approval integrity
+
+Approval requests bind to immutable canonical argument/resource digests and a policy version. Any modification requires new approval. Revocation/expiry is checked again before execution.
+
+## 7. Security gates
+
+Mandate cross-tenant access tests, prompt injection attempts via source docs, shell escape attempts, malicious MCP tool metadata, artifact URL tampering, path traversal/symlink race scenarios and secret leak scanning.
+
+## 8. v0.2.0 non-bypassable security gate
+
+Core performs authorization on every tool invocation. If policy is missing, raises, times out or returns an unrecognized decision, the default is DENY for effectful, unknown or sensitive operations. A narrowly scoped builtin restrictive policy may allow non-sensitive pure functions in ephemeral runs, but arbitrary tools never become permitted merely because no extension is installed.
+
+Trusted caller identity binds principal subject, tenant, scopes and deployment environment. Tool arguments, generated JSON, retrieved evidence, skill files and MCP descriptions are untrusted data and cannot elevate scopes. `auto` mode can only skip interactive confirmation where an independent policy already allows the specific operation.
+
+Approval tokens bind canonical argument digest, tool/version, resource, effect, principal/tenant, policy version and expiration. Re-check before dispatch, and invalidate on argument mutation, identity change, expiry or revocation. Audit/redaction happen before publishing external events; tenant boundary checks are independently enforced in each retrieval/artifact adapter.
+
+Sandbox classification: `HostSubprocessExecutor` is a trusted-host process manager, *not* a sandbox; untrusted programs require isolation that enforces filesystem mounts, network restrictions, resource budgets and credential separation. Shell command blocklists are defense-in-depth only.
+
+## Source lineage and claim classification
+
+- **Legacy source-derived:** The three files in `docs/legacy/` document the original pure-Python coroutine loop, provider separation, tool contracts, permissions, context pruning, persistence and planned domain applications. They remain preserved verbatim.
+- **Proposed redesign:** Three-layer/three-package boundaries, refined durable execution, tenant-aware policy, provenance and capability composition are architectural recommendations pending explicit approval.
+- **Not verified:** Repository source, test output, referenced prior implementation plan and the nineteen ADR files were not supplied. Statements about production readiness, actual completed features and performance are not independently validated.
+- **External inspiration:** Pi's small agent core and Google Research Harness²'s evaluation/improvement ideas inform the direction, but exact third-party feature compatibility is not asserted here.
+
+## Review and approval checklist
+
+- [ ] Product owner confirms scope and terminology.
+- [ ] Security reviewer checks privileges, data handling and failure modes where relevant.
+- [ ] API owner checks consistency with DOC-006 and other cross-references.
+- [ ] Engineering owner supplies tests or implementation evidence for claims of completion.
+- [ ] Document status changed to Approved only after explicit review.
