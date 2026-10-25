@@ -210,7 +210,7 @@ Exactly one authoritative `run_finished` record is committed for each terminal r
 | LC-17 | Terminal/cancel race | Exactly one authoritative terminal state. |
 | LC-18 | Ephemeral resume attempt | Typed `ResumeUnsupported` error. |
 
-## 13. Resolved design inconsistencies from v0.2.0
+## 13. Lifecycle consistency invariants
 
 1. Prior DOC-005 used both `MODEL_RUNNING` and `MODEL_STREAMING`. Canonical name: **`MODEL_STREAMING`**; model attempt may internally wait for first chunk.
 2. Prior document used `TOOL_DISPATCHING` / `TOOL_SETTLING` versus `EXECUTING` / `CHECKPOINTING`. Canonical run states are **`EXECUTING`** and **`CHECKPOINTING`**; dispatch/settling are subordinate tool attempt events.
@@ -235,5 +235,6 @@ Exactly one authoritative `run_finished` record is committed for each terminal r
 | DOC-010 Tool Execution | Tool attempt states and effect taxonomy remain separate from run states. |
 | DOC-011 Security | Fail-closed authorization, scoped approval and no bypass by hooks/tools. |
 
-## v0.8.0 consolidation — no new lifecycle states
+## Additional operational invariants
+
 The 13 canonical states remain unchanged. A cursor gap is subscriber transport state, not run state; transient provider deltas are not completion evidence. `RECOVERING` must verify checkpoint/journal integrity, lease fencing and unresolved effects before returning to execution. A durable model call may start only after committing its attempt/context manifest and relevant intent. Failure to persist or authorize must not dispatch an external operation.

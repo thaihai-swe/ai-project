@@ -1,23 +1,20 @@
-// Styled Graphviz layout conversion; authoritative semantics: matching .mmd file.
 digraph G {
-graph [rankdir=TB, bgcolor="#F8FAFC", pad="0.40", nodesep="0.55", ranksep="0.78", fontname="DejaVu Sans", label="Versioning and migration matrix", labelloc=t, fontsize=25, fontcolor="#18283A"];
-node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#CFD8E3", fontname="DejaVu Sans", fontsize=12, margin="0.25,0.18"];
-edge [color="#91A2B6", arrowsize=0.70, penwidth=1.3, fontname="DejaVu Sans", fontsize=9];
-"SDK" [label="SDK semantic version", fillcolor="#FFFFFF", color="#CFD8E3", penwidth=1.45, fontcolor="#18283A"];
-"API" [label="Public API contracts", fillcolor="#FFFFFF", color="#CFD8E3", penwidth=1.45, fontcolor="#18283A"];
-"EV" [label="Event schema version", fillcolor="#EEF5F8", color="#90B9CB", penwidth=1.45, fontcolor="#18283A"];
-"READ" [label="Event replay decoders", fillcolor="#EEF5F8", color="#90B9CB", penwidth=1.45, fontcolor="#18283A"];
-"MSG" [label="Message schema version", fillcolor="#FFFFFF", color="#CFD8E3", penwidth=1.45, fontcolor="#18283A"];
-"PROJ" [label="Context projection", fillcolor="#EEF5F8", color="#90B9CB", penwidth=1.45, fontcolor="#18283A"];
-"J" [label="Journal schema version", fillcolor="#EEF5F8", color="#90B9CB", penwidth=1.45, fontcolor="#18283A"];
-"MIG" [label="Migration runner", fillcolor="#E8F2FF", color="#79A8EB", penwidth=1.45, fontcolor="#18283A"];
-"TEST" [label="Upgrade + rollback compatibility tests", fillcolor="#E8F7EE", color="#7DB69A", penwidth=1.45, fontcolor="#18283A"];
-"SDK" -> "API";
-"EV" -> "READ";
-"MSG" -> "PROJ";
-"J" -> "MIG";
-"MIG" -> "TEST";
-"READ" -> "TEST";
-"PROJ" -> "TEST";
-"API" -> "TEST";
+graph [rankdir=LR,bgcolor="#F8FAFC",pad="0.4",nodesep="0.55",ranksep="0.9",fontname="Arial",label="Versioning, run snapshots, and safe migration",labelloc=t,fontsize=18,fontcolor="#18283A"];
+node [shape=box,style="rounded,filled",fontname="Arial",fontsize=11,margin="0.18,0.16",penwidth=1.4];
+edge [color="#91A2B6",fontname="Arial",fontsize=9,fontcolor="#43566B",arrowsize=0.7];
+SDK [label="SDK version",fillcolor="#E8F2FF",color="#6598DB"];
+API [label="Public API / config schema",fillcolor="#E8F2FF",color="#6598DB"];
+PRO [label="Agent profile version\nimmutable published revision",fillcolor="#F2ECFF",color="#9A82D2"];
+PLUG [label="Capability / plugin versions\ncompatible descriptors",fillcolor="#F2ECFF",color="#9A82D2"];
+SNAP [label="Run EffectiveConfig snapshot\ndigest + provenance + pins",fillcolor="#EEF5F8",color="#81A4B7"];
+JOUR [label="Journal + event schema\nversioned replay",fillcolor="#EEF5F8",color="#81A4B7"];
+CHECK [label="Resume compatibility check\nmissing adapter => suspend",fillcolor="#FFF2D9",color="#DAB266"];
+TEST [label="Conformance + rollback tests",fillcolor="#E8F7EE",color="#7BBD92"];
+SDK -> API [label="governs"];
+API -> SNAP [label="validated under"];
+PRO -> SNAP [label="pinned"];
+PLUG -> SNAP [label="selected versions"];
+SNAP -> CHECK [label="resume"];
+JOUR -> CHECK [label="replay"];
+CHECK -> TEST [label="verified by"];
 }

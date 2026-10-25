@@ -1,19 +1,16 @@
-digraph "VIS-021" {
-      rankdir=TB;
-      graph [fontname="Helvetica", fontsize=12, labelloc=t, label="VIS-021 — Package dependency topology
-Owner: DOC-003/DOC-009", bgcolor="white"];
-      node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#CBD5E1", fontname="Helvetica", fontsize=11];
-      edge [color="#94A3B8", penwidth=1.2, arrowsize=0.8];
-
-      note [shape=note, fillcolor="#EEF6FF", label="Simplified Graphviz view
-Authoritative source is the Mermaid file."];
-      focus [shape=box, fillcolor="#EAF3FF", color="#7AA2E3", penwidth=1.4, label="Package dependency topology"];
-      owner_node [shape=box, fillcolor="#F8FAFC", label="Normative owner
-DOC-003/DOC-009"];
-      source_node [shape=box, fillcolor="#F8FAFC", label="Primary source
-VIS-021.mmd"];
-      review_node [shape=box, fillcolor="#FFF7ED", color="#FDBA74", label="Review before sign-off
-Check owning document contracts"];
-
-      note -> focus -> owner_node -> source_node -> review_node;
-    }
+digraph G {
+graph [rankdir=TB,bgcolor="#F8FAFC",pad="0.4",nodesep="0.55",ranksep="0.9",fontname="Arial",label="Package dependency boundaries remain unchanged",labelloc=t,fontsize=18,fontcolor="#18283A"];
+node [shape=box,style="rounded,filled",fontname="Arial",fontsize=11,margin="0.18,0.16",penwidth=1.4];
+edge [color="#91A2B6",fontname="Arial",fontsize=9,fontcolor="#43566B",arrowsize=0.7];
+APP [label="Applications\nRAG | Coding | DevOps",fillcolor="#F8FAFC",color="#A7B7C7"];
+CORE [label="agent-harness-core\ncontracts | state | policy gates",fillcolor="#E8F2FF",color="#6598DB"];
+EXT [label="agent-harness-extensions\nresolver | profiles | memory | tools | skills",fillcolor="#F2ECFF",color="#9A82D2"];
+EVAL [label="agent-harness-evals\ntests | profile comparison | optimizer",fillcolor="#E8F7EE",color="#7BBD92"];
+INF [label="Infrastructure SDKs\nmodel | storage | sandbox",fillcolor="#EEF5F8",color="#81A4B7"];
+APP -> CORE [label="uses"];
+APP -> EXT [label="configures"];
+EXT -> CORE [label="depends on"];
+EVAL -> CORE [label="tests"];
+EVAL -> EXT [label="tests"];
+EXT -> INF [label="adapts"];
+}

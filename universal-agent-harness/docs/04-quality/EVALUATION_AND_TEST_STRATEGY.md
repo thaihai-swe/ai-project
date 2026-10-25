@@ -2,7 +2,7 @@
 
 **Document ID:** DOC-015  
 **Version:** 0.1.0  
-**Status:** Draft for review — not approved  
+**Status:** Design baseline — implementation pending  
 **Date:** 2026-10-25  
 **Product:** Universal Agent Harness (`agent-harness`)  
 **Master index:** `../DOCUMENTATION_MASTER_INDEX.md`
@@ -37,10 +37,9 @@ Core offline tests and import boundaries on every commit; adapter contracts and 
 
 Existing PRD reports specific v0.1.0 timing and tool registry measurements. Treat those as historical self-reported figures pending independent reproduction. External Harness²/Pi design patterns are inspirations, not evidence that this SDK already implements them.
 
-## Source lineage and claim classification
+## Unified evaluation and optional optimization
 
-- **Legacy source-derived:** The three files in `docs/legacy/` document the original pure-Python coroutine loop, provider separation, tool contracts, permissions, context pruning, persistence and planned domain applications. They remain preserved verbatim.
-- **Proposed redesign:** Three-layer/three-package boundaries, refined durable execution, tenant-aware policy, provenance and capability composition are architectural recommendations pending explicit approval.
-- **Not verified:** Repository source, test output, referenced prior implementation plan and the nineteen ADR files were not supplied. Statements about production readiness, actual completed features and performance are not independently validated.
-- **External inspiration:** Pi's small agent core and Google Research Harness²'s evaluation/improvement ideas inform the direction, but exact third-party feature compatibility is not asserted here.
+`agent-harness-evals` contains one evaluation infrastructure: deterministic mock fixtures, isolated runners, grading oracles, paired experiments, regression matrices, budgets and reports. Harness optimization is an **optional client of the same runner**, not another evaluation engine.
+
+An optimization experiment proposes changes only to authorized profile fields (prompt guidance, skill selection, etc.), probes fixed representative tasks under controlled conditions, compares correctness/safety/cost/latency, composes an improved candidate, runs held-out regression tests and records evidence/lessons. No automatic promotion without configured gates; no relaxation of security controls; no mutation of active run snapshots. When disabled, all ordinary tests and comparisons still work. Every lesson stores domain, source experiment, validity and expiration, and is not treated as authoritative runtime instruction.
 

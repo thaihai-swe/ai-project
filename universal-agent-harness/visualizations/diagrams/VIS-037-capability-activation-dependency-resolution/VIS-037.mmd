@@ -1,14 +1,32 @@
 flowchart TB
-  REG[Capability registry] --> DESC[Load versioned descriptors]
-  DESC --> SCHEMA[Validate settings schemas]
-  SCHEMA --> DEP[Resolve transitive dependencies and conflicts]
-  DEP --> COMP[Check provider and adapter compatibility]
-  COMP --> AUTH{Authorize requested scopes}
-  AUTH -->|denied| ERR[Fail closed with typed error]
-  AUTH -->|allowed| ACT[Activate adapters and scoped services]
-  ACT --> HEALTH{Health checks pass?}
-  HEALTH -->|no| ROLL[Rollback and clean up resources]
-  HEALTH -->|yes| READY[Expose capability to application]
-  READY --> OFF[Deactivate and release resources]
-  classDef bad fill:#FDE8E8,stroke:#E19090,color:#713131;
-  class ERR,ROLL bad;
+  PROF["Agent profile<br/>selected capabilities"]
+  REG["Shared Capability / Plugin Registry<br/>providers + descriptors"]
+  VAL["Schema, dependency and<br/>compatibility validation"]
+  AUTH["Permission / policy check"]
+  ACT["Scoped service activation<br/>selected plugin implementation"]
+  HEALTH["Activation health check"]
+  READY["Effective capabilities ready"]
+  DISP["Kernel Tool Dispatch<br/>re-authorize every tool call"]
+  DENY["Typed error / cleanup<br/>no privilege fallback"]
+  PROF -->|requested| VAL
+  REG -->|available| VAL
+  VAL -->|compatible| AUTH
+  AUTH -->|authorized| ACT
+  AUTH -->|denied| DENY
+  ACT -->|started| HEALTH
+  HEALTH -->|passed| READY
+  HEALTH -->|failed| DENY
+  READY -->|tool calls| DISP
+  DISP -->|runtime enforcement| AUTH
+  classDef core fill:#E8F2FF,stroke:#6598DB,color:#18283A,stroke-width:1.5px;
+  class READY,DISP core;
+  classDef ext fill:#F2ECFF,stroke:#9A82D2,color:#18283A,stroke-width:1.5px;
+  class REG,VAL,ACT ext;
+  classDef security fill:#FFF2D9,stroke:#DAB266,color:#18283A,stroke-width:1.5px;
+  class AUTH,HEALTH security;
+  classDef data fill:#EEF5F8,stroke:#81A4B7,color:#18283A,stroke-width:1.5px;
+  classDef eval fill:#E8F7EE,stroke:#7BBD92,color:#18283A,stroke-width:1.5px;
+  classDef error fill:#FDE8E8,stroke:#D89292,color:#18283A,stroke-width:1.5px;
+  class DENY error;
+  classDef neutral fill:#F8FAFC,stroke:#A7B7C7,color:#18283A,stroke-width:1.5px;
+  class PROF neutral;

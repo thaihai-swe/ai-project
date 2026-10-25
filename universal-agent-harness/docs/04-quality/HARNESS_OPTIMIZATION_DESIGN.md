@@ -1,4 +1,4 @@
-# Harness Optimization Engine — Optional Design v1.5.0
+# Harness Optimization Engine — Optional capability
 **Status:** Adopted optional extension design; explicitly deferred beyond core MVP  
 **Owner:** DOC-015; references DOC-009 and DOC-017  
 **Requirement group:** OPT

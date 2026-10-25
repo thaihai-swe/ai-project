@@ -193,24 +193,6 @@ No exactly-once provider invocation or external effect guarantee is asserted. Th
 | CTX-23 | Sensitive data is removed under retention policy | No unauthorized rehydration from summaries/caches |
 | CTX-24 | Tool call/result after provider role conversion | IDs and status semantics round-trip correctly |
 
-## 15. Cross-document ownership and reconciliation
-
-| Document | Contract preserved / requirement added |
-|---|---|
-| DOC-002 PRD | Universal applicability and context trust/budget acceptance cases |
-| DOC-003 Architecture | Kernel ports vs pluggable context, evidence and artifact implementations |
-| DOC-005 Lifecycle | `PREPARING` compilation and no new state; final tool calls only |
-| DOC-006 APIs | `ContextBuilder.build(ContextRequest) -> ModelRequest`, provider negotiation and error taxonomy; no public signatures changed here |
-| DOC-007 Durable Recovery | Immutable authoritative journal; context manifest and attempt-specific projection references |
-| DOC-009 Extensions | Context service configured through versioned port, no privilege amplification |
-| DOC-010 Tools | Full tool result/attempt linkage, bounded previews; intent-before-effect |
-| DOC-011 Security | Origin/sensitivity labeling, policy enforcement and data isolation |
-| DOC-013 Storage | Retention-aware artifact/evidence references and compaction lineage |
-| DOC-015 Evals | 24 proposed CTX scenarios and redaction adversarial tests |
-| DOC-016 Operations | Privacy-preserving projection/caching/budget metrics |
-| DOC-017 Integration | RAG evidence and coding output both use canonical refs |
-| DOC-020 Compatibility | Canonical block and projection schema evolution rules |
-
 ## 16. Candidate design decisions for approval
 
 | Decision | Recommendation | Status |
@@ -237,9 +219,33 @@ No exactly-once provider invocation or external effect guarantee is asserted. Th
 7. **P1: Lossy media translation.** Approve optional multimodal degradation and transparency rules with provider owners.
 8. **P1: Cache optimization measurements.** Define metrics before claiming improvements, replacing legacy hard-coded savings targets with measured data.
 
-## v0.8.0 consolidation — projection invariants (pending approval)
+## Additional operational invariants
+
+| Document | Contract preserved / requirement added |
+|---|---|
+| DOC-002 PRD | Universal applicability and context trust/budget acceptance cases |
+| DOC-003 Architecture | Kernel ports vs pluggable context, evidence and artifact implementations |
+| DOC-005 Lifecycle | `PREPARING` compilation and no new state; final tool calls only |
+| DOC-006 APIs | `ContextBuilder.build(ContextRequest) -> ModelRequest`, provider negotiation and error taxonomy; no public signatures changed here |
+| DOC-007 Durable Recovery | Immutable authoritative journal; context manifest and attempt-specific projection references |
+| DOC-009 Extensions | Context service configured through versioned port, no privilege amplification |
+| DOC-010 Tools | Full tool result/attempt linkage, bounded previews; intent-before-effect |
+| DOC-011 Security | Origin/sensitivity labeling, policy enforcement and data isolation |
+| DOC-013 Storage | Retention-aware artifact/evidence references and compaction lineage |
+| DOC-015 Evals | 24 proposed CTX scenarios and redaction adversarial tests |
+| DOC-016 Operations | Privacy-preserving projection/caching/budget metrics |
+| DOC-017 Integration | RAG evidence and coding output both use canonical refs |
+| DOC-020 Compatibility | Canonical block and projection schema evolution rules |
+
 - Context projection is a derived view; an unchanged source cannot be omitted from a stateless request merely because a hash matches an earlier request.
 - Every source span carries origin/trust/classification and resolvable evidence/artifact pointer subject to authorization and retention.
 - Prompt caching is optimization only, never a substitute for actual model-visible context.
 - The projected context digest, message references and model attempt ID must be journal-associated before durable dispatch.
 - A proposed typed content schema requires standalone contract/schema review before API freeze.
+
+## Configurable prompt and context composition
+
+The existing Context service resolves effective prompt composition using run-pinned references. Applications may select no application-specific system prompt, an inline/file/template source, or an approved dynamic selector. A missing application prompt never disables non-prompt security enforcement.
+
+Context budget, evidence selection, compaction and tool-schema exposure follow validated capability settings while preserving required instruction authority and source provenance. Dynamic prompt selection records resolved content digests and source metadata so durable replay can explain what the model saw. Untrusted documents, memories and skills cannot elevate instruction priority.
+

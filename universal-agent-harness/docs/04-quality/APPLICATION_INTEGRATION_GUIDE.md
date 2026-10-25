@@ -2,7 +2,7 @@
 
 **Document ID:** DOC-017  
 **Version:** 0.1.0  
-**Status:** Draft for review — not approved  
+**Status:** Design baseline — implementation pending  
 **Date:** 2026-10-25  
 **Product:** Universal Agent Harness (`agent-harness`)  
 **Master index:** `../DOCUMENTATION_MASTER_INDEX.md`
@@ -47,12 +47,11 @@ Research uses web/search/browser tools with source provenance, network bounds an
 
 Every app supplies: input schema; tool risk/effects; principal context; allowed resources; provider requirements; budget policy; persistence/retention; logging/redaction; fallback/error UX; and application-specific measurable success criteria.
 
-## Source lineage and claim classification
+## Configuration-driven application profiles
 
-- **Legacy source-derived:** The three files in `docs/legacy/` document the original pure-Python coroutine loop, provider separation, tool contracts, permissions, context pruning, persistence and planned domain applications. They remain preserved verbatim.
-- **Proposed redesign:** Three-layer/three-package boundaries, refined durable execution, tenant-aware policy, provenance and capability composition are architectural recommendations pending explicit approval.
-- **Not verified:** Repository source, test output, referenced prior implementation plan and the nineteen ADR files were not supplied. Statements about production readiness, actual completed features and performance are not independently validated.
-- **External inspiration:** Pi's small agent core and Google Research Harness²'s evaluation/improvement ideas inform the direction, but exact third-party feature compatibility is not asserted here.
+RAG, coding, research, DevOps, workflow and custom agents use the same unchanged kernel. Each profile selects a provider, optional system prompt, enabled capabilities (skills, memory, tools, MCP and subagents), context strategy, run mode and optional optimization settings. Profiles may inherit permitted defaults and override only allowlisted settings.
+
+A minimal RAG profile can disable persistent memory, shell tools, subagents and optimization while enabling scoped retrieval. A coding profile can enable sandboxed editing and testing. An enterprise workflow can require durable execution, approvals and journal auditing. Each profile resolves to a pinned `EffectiveConfig` before a run. Provider/tool/memory conformance and profile rollback must be demonstrated without rebuilding the kernel.
 
 ## Review and approval checklist
 

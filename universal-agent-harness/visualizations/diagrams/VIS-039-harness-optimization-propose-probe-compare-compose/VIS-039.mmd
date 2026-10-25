@@ -1,18 +1,35 @@
 flowchart TB
-  BASE[Pin baseline profile and evaluation task set] --> MODE{Optimization enabled?}
-  MODE -->|no| END[No optimization actions]
-  MODE -->|yes| PROP[Propose allowlisted candidate changes]
-  PROP --> PRE[Preflight schemas permissions budgets]
-  PRE --> PROBE[Probe in isolated evaluation runs]
-  PROBE --> COMP[Compare quality cost latency and safety]
-  COMP --> GATE{Held-out and security gates pass?}
-  GATE -->|no| REJECT[Reject candidate and retain evidence]
-  GATE -->|yes| COMPOSE[Compose immutable candidate profile]
-  COMPOSE --> PROMOTE{Promotion mode}
-  PROMOTE -->|evaluate only| REPORT[Report only]
-  PROMOTE -->|manual| REVIEW[Authorized promotion review]
-  PROMOTE -->|auto with gates| RELEASE[Versioned promotion and rollback]
-  REVIEW --> RELEASE
-  RELEASE --> LESSON[Store evidence-scoped lesson]
-  classDef bad fill:#FDE8E8,stroke:#E19090,color:#713131;
-  class END,REJECT bad;
+  BASE["Baseline profile + test suite"]
+  MODE["Optimization configured?<br/>off | evaluate | manual | auto"]
+  PROP["Propose allowlisted edits<br/>prompt | guidance | skill settings"]
+  PROBE["Probe via shared evaluation engine<br/>isolated runs"]
+  COMP["Compare metrics + behavior<br/>quality | latency | safety | cost"]
+  GATE["Held-out + policy gates"]
+  COMPOSE["Compose new profile candidate<br/>versioned, not current run"]
+  PROM["Review / controlled promotion<br/>rollback supported"]
+  LESS["Evidence-backed lesson registry"]
+  END["No optimization"]
+  REJECT["Reject; preserve experiment evidence"]
+  BASE -->|start| MODE
+  MODE -->|disabled| END
+  MODE -->|enabled| PROP
+  PROP -->|candidate| PROBE
+  PROBE -->|results| COMP
+  COMP -->|comparison| GATE
+  GATE -->|failed| REJECT
+  GATE -->|passed| COMPOSE
+  COMPOSE -->|promotion policy| PROM
+  PROM -->|adopted| LESS
+  classDef core fill:#E8F2FF,stroke:#6598DB,color:#18283A,stroke-width:1.5px;
+  classDef ext fill:#F2ECFF,stroke:#9A82D2,color:#18283A,stroke-width:1.5px;
+  class MODE,PROP,COMPOSE ext;
+  classDef security fill:#FFF2D9,stroke:#DAB266,color:#18283A,stroke-width:1.5px;
+  class GATE,PROM security;
+  classDef data fill:#EEF5F8,stroke:#81A4B7,color:#18283A,stroke-width:1.5px;
+  class LESS data;
+  classDef eval fill:#E8F7EE,stroke:#7BBD92,color:#18283A,stroke-width:1.5px;
+  class PROBE,COMP eval;
+  classDef error fill:#FDE8E8,stroke:#D89292,color:#18283A,stroke-width:1.5px;
+  class REJECT error;
+  classDef neutral fill:#F8FAFC,stroke:#A7B7C7,color:#18283A,stroke-width:1.5px;
+  class BASE,END neutral;

@@ -1,1 +1,22 @@
-digraph G {graph [rankdir=TB,bgcolor="#fcfaf7",fontname="Arial"];node[shape=box,style="rounded,filled",fillcolor=white,color="#d4d4d4",fontname="Arial"]; callers[label="Callers: CLI · Web UI · SDK · Automation"]; subgraph cluster_run { label="Agent Runtime — agent-harness-core";style="rounded,filled";fillcolor="#eaf3ff";color="#8db5e8"; controller[label="Run Controller"];state[label="Lifecycle State Machine"];context[label="Context Builder"];provider[label="Provider Router / Capability Negotiation"];tools[label="Tool Dispatcher / Policy Enforcement"];events[label="Event Engine / Steering / Cancellation"];durable[label="Checkpoint Coordinator / Journal Interface"];support[label="Error Mapper / Schema Registry"];controller->state;state->context->provider;state->tools;state->events;state->durable;controller->support;}contracts[label="Kernel Contracts: Runtime · Provider · Tool · Policy · Event · Message"];callers->controller;durable->contracts[style=dashed];}
+digraph G {graph [rankdir=TB, bgcolor="#F8FAFC", pad="0.30", nodesep="0.24", ranksep="0.50", fontname="DejaVu Sans", fontsize=20, labelloc=t, labeljust=c, compound=true, splines=polyline, outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#CBD5E1", penwidth=1.2, fontname="DejaVu Sans", fontsize=11, fontcolor="#18283A", margin="0.20,0.13"];
+edge [color="#91A2B6", arrowsize=0.68, penwidth=1.45, fontname="DejaVu Sans", fontsize=9, fontcolor="#526273"];
+
+label="02  |  UNIVERSAL AGENT KERNEL — INTERNAL ARCHITECTURE";
+call [label="CALLERS  |  CLI · SDK · Web UI · Automation", fillcolor="#F1F5F9",width=8.4];
+resolve [label="PRE-RUN ASSEMBLY (extension services)\nResolve profile inheritance + provider selections + policy constraints\nFreeze effective configuration / capability manifest and digest",fillcolor="#F2ECFF",color="#B8A3DB",width=8.4];
+subgraph cluster_core {label="AGENT RUNTIME  |  agent-harness-core";style="rounded,filled";bgcolor="#E8F2FF";color="#93BFF5";margin=18;
+run [label="Run Controller\nRun identity · resolved config reference",fillcolor="#D6E8FF"];
+state [label="13-state lifecycle\nSteering · cancellation"];
+context [label="Context Builder\nPrompt / context contracts"];
+model [label="Provider Router\nCapability negotiation"];
+tool [label="Tool Dispatcher\nMandatory policy gate"];
+event [label="Typed events & streaming"];
+durable [label="Checkpoint coordinator\nJournal interface"];
+errors [label="Schema registry · error mapping"];
+{rank=same;context;model;} {rank=same;tool;event;} {rank=same;durable;errors;}
+run -> state; state -> context; state -> model; state -> tool; state -> event; state -> durable; state -> errors; }
+contracts [label="PUBLIC CORE CONTRACTS\nRuntime · Provider · Tool · Policy · Message · Event · EffectiveConfig / SnapshotRef",fillcolor="#F1F5F9",width=8.4];
+plugins [label="IMPLEMENTATION ADAPTERS / SERVICES\nMemory · Skills · Tool Catalog · Providers · Storage · Sandbox · MCP",fillcolor="#F2ECFF",color="#B8A3DB",width=8.4];
+call -> resolve -> run; durable -> contracts -> plugins [style=dashed];
+}

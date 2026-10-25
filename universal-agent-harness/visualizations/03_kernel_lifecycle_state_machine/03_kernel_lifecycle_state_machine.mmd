@@ -1,22 +1,22 @@
-%% Kernel Lifecycle & State Machine
+%% Original presentation-series authoritative editable source, refreshed for unified configuration and pluggability
 stateDiagram-v2
- [*] --> CREATED
+ [*] --> CREATED: effective configuration validated and pinned
  CREATED --> PREPARING
  PREPARING --> MODEL_STREAMING
- MODEL_STREAMING --> TOOL_PREFLIGHT: tool requests
+ MODEL_STREAMING --> TOOL_PREFLIGHT: tool request
  MODEL_STREAMING --> COMPLETED: final answer
  TOOL_PREFLIGHT --> WAITING_APPROVAL: approval required
  TOOL_PREFLIGHT --> EXECUTING: authorized
  TOOL_PREFLIGHT --> PREPARING: denied result recorded
  WAITING_APPROVAL --> EXECUTING: approved and revalidated
  WAITING_APPROVAL --> PREPARING: denied or expired
- EXECUTING --> CHECKPOINTING: settled result
- CHECKPOINTING --> PREPARING: further model step
+ EXECUTING --> CHECKPOINTING: settled or reconciled result
+ CHECKPOINTING --> PREPARING: next step
  CHECKPOINTING --> COMPLETED: finished
  PREPARING --> SUSPENDED: durable pause
  WAITING_APPROVAL --> SUSPENDED: durable suspension
  SUSPENDED --> RECOVERING: resume
- RECOVERING --> PREPARING: reconstructed at safe boundary
+ RECOVERING --> PREPARING: pinned configuration verified at safe boundary
  PREPARING --> CANCELLING: cancel
  MODEL_STREAMING --> CANCELLING: cancel
  TOOL_PREFLIGHT --> CANCELLING: cancel

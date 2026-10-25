@@ -2,7 +2,7 @@
 
 **Document ID:** DOC-010  
 **Version:** 0.2.0  
-**Status:** Draft for review — not approved  
+**Status:** Design baseline — implementation pending  
 **Date:** 2026-10-25  
 **Product:** Universal Agent Harness (`agent-harness`)  
 **Master index:** `../DOCUMENTATION_MASTER_INDEX.md`
@@ -43,7 +43,7 @@ Tool progress events are structured, bounded and rate-limited. Large outputs are
 
 Simulate timed-out external write, parallel exclusive lock, revoked permission after approval, handler crash, forged tool result, bad JSON, bounded output overflow and result ordering.
 
-## 8. v0.2.0 dispatch invariants
+## 8. Tool dispatch invariants
 
 The core owns ordering: canonicalize/validate -> resolve trusted resource -> check policy -> await approval when required -> for durable runs journal intent -> pass to executor -> persist confirmed/uncertain outcome -> emit completion. `before_tool_call` hooks may further restrict or transform non-authority fields only; after a transformation, schema validation and policy evaluation run again.
 
@@ -51,12 +51,9 @@ Handler descriptors declare effect class, resource scope resolver, declared conc
 
 External writes require stable idempotency keys or a reconciliation plan. Retry policy is determined by observable outcome plus tool metadata; a network timeout after dispatch is `UNCERTAIN`. Report cancellation of the local worker separately from remote side-effect completion. Tool progress is non-authoritative; only persisted result/status determines completion.
 
-## Source lineage and claim classification
+## Configuration-controlled tool exposure and execution
 
-- **Legacy source-derived:** The three files in `docs/legacy/` document the original pure-Python coroutine loop, provider separation, tool contracts, permissions, context pruning, persistence and planned domain applications. They remain preserved verbatim.
-- **Proposed redesign:** Three-layer/three-package boundaries, refined durable execution, tenant-aware policy, provenance and capability composition are architectural recommendations pending explicit approval.
-- **Not verified:** Repository source, test output, referenced prior implementation plan and the nineteen ADR files were not supplied. Statements about production readiness, actual completed features and performance are not independently validated.
-- **External inspiration:** Pi's small agent core and Google Research Harness²'s evaluation/improvement ideas inform the direction, but exact third-party feature compatibility is not asserted here.
+A run's effective configuration determines candidate tools and tool-schema exposure. The existing Tool Catalog remains the single authoritative tool metadata registry. The capability resolver references—not duplicates—the catalog. Feature activation does not grant permissions; the kernel performs authorization for each call after validation and before execution. Unknown or disabled tools return typed denial results. Dynamic mounting cannot change another run's active tool loadout. Preserve effect classes, concurrency keys, approval handling, idempotency and uncertain-outcome controls.
 
 ## Review and approval checklist
 
@@ -66,6 +63,7 @@ External writes require stable idempotency keys or a reconciliation plan. Retry 
 - [ ] Engineering owner supplies tests or implementation evidence for claims of completion.
 - [ ] Document status changed to Approved only after explicit review.
 
-## Consolidation addendum — dispatch and concurrency (v0.8.0)
+## Additional operational invariants
+
 The kernel must validate schema, bind trusted principal/scope, authorize the requested effect, resolve approval, and only then dispatch. Tool effect descriptors must include `READ`, `WRITE`, `EXTERNAL_EFFECT`, or `UNKNOWN`, with resource/concurrency keys and retry safety classification. Unknown is treated as effectful. Parallelism is permitted only for compatible resource keys and policies; a read-only label is not itself proof of safety. A durable external effect requires committed intent before dispatch; after an ambiguous failure the outcome is `UNCERTAIN` and requires reconciliation or operator intervention. Tool output is untrusted data even if a tool implementation is trusted.
 **Negative tests:** duplicate dispatch after crash, preflight mutated arguments, concurrent writes to same resource, approval reuse, misleading read-only tool, tool output prompt injection.

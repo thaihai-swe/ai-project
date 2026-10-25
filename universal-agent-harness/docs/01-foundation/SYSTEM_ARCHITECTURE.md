@@ -2,7 +2,7 @@
 
 **Document ID:** DOC-003  
 **Version:** 0.2.0  
-**Status:** Draft for review — not approved  
+**Status:** Design baseline — implementation pending  
 **Date:** 2026-10-25  
 **Product:** Universal Agent Harness (`agent-harness`)  
 **Master index:** `../DOCUMENTATION_MASTER_INDEX.md`
@@ -74,7 +74,7 @@ CI runs import graph checks plus a minimal-app test installing only core and cor
 
 RISK-A1: accidental coding specialization; RISK-A2: false sandbox assurances; RISK-A3: duplicate side effects on restart; RISK-A4: confused-deputy tool authorization; RISK-A5: provider-specific semantics flattened. Each is addressed in DOC-006, DOC-007, DOC-010, DOC-011 and DOC-012.
 
-## 10. v0.2.0 component ownership and dependencies (proposed)
+## 10. Component ownership and dependencies
 
 | Responsibility | Owner of invariant/contract | Pluggable implementation |
 |---|---|---|
@@ -123,9 +123,16 @@ sequenceDiagram
 
 Trusted caller principal/tenant fields are bound at runtime construction; provider completions, retrieved documents and tool output are untrusted. Policy gate authority cannot be bypassed by hooks, tool registration, dynamic tools, skills, MCP or subagents. A host subprocess group is lifecycle control only, not sandbox isolation. Storage and retrieval enforce tenant checks independently.
 
-## Source lineage and claim classification
+## Configuration integration and dependency boundaries
 
-- **Legacy source-derived:** The three files in `docs/legacy/` document the original pure-Python coroutine loop, provider separation, tool contracts, permissions, context pruning, persistence and planned domain applications. They remain preserved verbatim.
-- **Proposed redesign:** Three-layer/three-package boundaries, refined durable execution, tenant-aware policy, provenance and capability composition are architectural recommendations pending explicit approval.
-- **Not verified:** Repository source, test output, referenced prior implementation plan and the nineteen ADR files were not supplied. Statements about production readiness, actual completed features and performance are not independently validated.
-- **External inspiration:** Pi's small agent core and Google Research Harness²'s evaluation/improvement ideas inform the direction, but exact third-party feature compatibility is not asserted here.
+Preserve the original five product areas: AI Applications, Universal Agent Kernel, Pluggable Platform Services, Infrastructure Adapters and Evaluation & Quality. Preserve the six kernel groups, twelve original platform services and six adapter categories.
+
+- `agent-harness-core`: owns versioned configuration *contracts* and pins resolved configuration per run; owns tool dispatch, security enforcement and event lifecycle; does not import extensions or evals.
+- `agent-harness-extensions`: implements the **single** configuration resolver, profile registry, capability registry and prompt manager, alongside the original Memory, Skills, Tool Catalog, Persistence and other services.
+- `agent-harness-evals`: uses core APIs and extension services for a **single** test/evaluation engine; Harness²-inspired improvement runs are optional consumers, not a second runtime.
+- Infrastructure adapters implement defined ports and cannot bypass policy enforcement.
+
+Configuration is a cross-cutting concern within these existing layers, **not a sixth architectural layer or a fourth top-level package**.
+
+## Configuration and plugin ownership
+Configuration is a built-in platform function, not a replacement agent loop or an unrestricted plug-in. `agent-harness-extensions` owns one configuration resolver and agent profile registry. The capability/plugin registry is authoritative for *available implementations and descriptors*; the resolver is authoritative for *effective configuration, inherited settings, selected implementation versions, and provenance*. The kernel consumes validated immutable effective configuration through core contracts and keeps its mandatory authorization gate. Configuration and plugins are complementary: configuration selects settings and requested capabilities; plugins provide interchangeable implementations. The existing five architectural sections and three packages are unchanged.

@@ -1,19 +1,16 @@
-digraph "VIS-002" {
-      rankdir=TB;
-      graph [fontname="Helvetica", fontsize=12, labelloc=t, label="VIS-002 — Logical layers
-Owner: DOC-003", bgcolor="white"];
-      node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#CBD5E1", fontname="Helvetica", fontsize=11];
-      edge [color="#94A3B8", penwidth=1.2, arrowsize=0.8];
-
-      note [shape=note, fillcolor="#EEF6FF", label="Simplified Graphviz view
-Authoritative source is the Mermaid file."];
-      focus [shape=box, fillcolor="#EAF3FF", color="#7AA2E3", penwidth=1.4, label="Logical layers"];
-      owner_node [shape=box, fillcolor="#F8FAFC", label="Normative owner
-DOC-003"];
-      source_node [shape=box, fillcolor="#F8FAFC", label="Primary source
-VIS-002.mmd"];
-      review_node [shape=box, fillcolor="#FFF7ED", color="#FDBA74", label="Review before sign-off
-Check owning document contracts"];
-
-      note -> focus -> owner_node -> source_node -> review_node;
-    }
+digraph G {
+graph [rankdir=TB,bgcolor="#F8FAFC",pad="0.4",nodesep="0.55",ranksep="0.9",fontname="Arial",label="Original architecture with integrated configuration and optional optimization",labelloc=t,fontsize=18,fontcolor="#18283A"];
+node [shape=box,style="rounded,filled",fontname="Arial",fontsize=11,margin="0.18,0.16",penwidth=1.4];
+edge [color="#91A2B6",fontname="Arial",fontsize=9,fontcolor="#43566B",arrowsize=0.7];
+APP [label="AI Applications\nRAG | Coding | DevOps | Workflow",fillcolor="#F8FAFC",color="#A7B7C7"];
+CORE [label="Universal Agent Kernel\nSix original component groups\nValidated effective configuration",fillcolor="#E8F2FF",color="#6598DB"];
+EXT [label="Pluggable Platform Services\nTwelve original services\nProfile + config resolver + capability registry",fillcolor="#F2ECFF",color="#9A82D2"];
+INF [label="Infrastructure Adapters\nLLMs | Storage | Sandbox | APIs",fillcolor="#EEF5F8",color="#81A4B7"];
+EVAL [label="Evaluation & Quality\nTests | Benchmarks | Optional optimizer",fillcolor="#E8F7EE",color="#7BBD92"];
+APP -> CORE [label="calls"];
+APP -> EXT [label="selects"];
+EXT -> CORE [label="implements ports"];
+EXT -> INF [label="uses"];
+EVAL -> CORE [label="tests"];
+EVAL -> EXT [label="tests"];
+}

@@ -1,14 +1,24 @@
 digraph G {
-  graph [rankdir=TB, bgcolor="white", pad=0.4, nodesep=0.32, ranksep=0.6, fontname="Arial", label="Capability Activation & Dependency Resolution", labelloc=t, fontsize=20];
-  node [shape=box, style="rounded,filled", color="#92ADD2", fillcolor="#E8F2FF", fontname="Arial", fontsize=12, margin="0.22,0.12"];
-  edge [color="#78899D", arrowsize=0.8];
-  N0 [label="Discover"];
-  N1 [label="Resolve dependencies"];
-  N2 [label="Authorize"];
-  N3 [label="Activate or Rollback"];
-  N4 [label="Deactivate"];
-  N0 -> N1;
-  N1 -> N2;
-  N2 -> N3;
-  N3 -> N4;
+graph [rankdir=TB,bgcolor="#F8FAFC",pad="0.4",nodesep="0.55",ranksep="0.9",fontname="Arial",label="Capability activation with plugins and kernel enforcement",labelloc=t,fontsize=18,fontcolor="#18283A"];
+node [shape=box,style="rounded,filled",fontname="Arial",fontsize=11,margin="0.18,0.16",penwidth=1.4];
+edge [color="#91A2B6",fontname="Arial",fontsize=9,fontcolor="#43566B",arrowsize=0.7];
+PROF [label="Agent profile\nselected capabilities",fillcolor="#F8FAFC",color="#A7B7C7"];
+REG [label="Shared Capability / Plugin Registry\nproviders + descriptors",fillcolor="#F2ECFF",color="#9A82D2"];
+VAL [label="Schema, dependency and\ncompatibility validation",fillcolor="#F2ECFF",color="#9A82D2"];
+AUTH [label="Permission / policy check",fillcolor="#FFF2D9",color="#DAB266"];
+ACT [label="Scoped service activation\nselected plugin implementation",fillcolor="#F2ECFF",color="#9A82D2"];
+HEALTH [label="Activation health check",fillcolor="#FFF2D9",color="#DAB266"];
+READY [label="Effective capabilities ready",fillcolor="#E8F2FF",color="#6598DB"];
+DISP [label="Kernel Tool Dispatch\nre-authorize every tool call",fillcolor="#E8F2FF",color="#6598DB"];
+DENY [label="Typed error / cleanup\nno privilege fallback",fillcolor="#FDE8E8",color="#D89292"];
+PROF -> VAL [label="requested"];
+REG -> VAL [label="available"];
+VAL -> AUTH [label="compatible"];
+AUTH -> ACT [label="authorized"];
+AUTH -> DENY [label="denied"];
+ACT -> HEALTH [label="started"];
+HEALTH -> READY [label="passed"];
+HEALTH -> DENY [label="failed"];
+READY -> DISP [label="tool calls"];
+DISP -> AUTH [label="runtime enforcement"];
 }

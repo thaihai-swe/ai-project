@@ -2,7 +2,7 @@
 
 **Document ID:** DOC-009  
 **Version:** 0.1.0  
-**Status:** Draft for review — not approved  
+**Status:** Design baseline — implementation pending  
 **Date:** 2026-10-25  
 **Product:** Universal Agent Harness (`agent-harness`)  
 **Master index:** `../DOCUMENTATION_MASTER_INDEX.md`
@@ -47,13 +47,18 @@ Duplicate tool identifiers require namespace/version qualification. Cyclic depen
 
 Tests cover empty profile, multiple independent profiles, duplicate tools, dependency cycles, permission refusal, interrupted activation, cleanup and provider schema invalidation.
 
-## Source lineage and claim classification
+## Additional operational invariants
 
-- **Legacy source-derived:** The three files in `docs/legacy/` document the original pure-Python coroutine loop, provider separation, tool contracts, permissions, context pruning, persistence and planned domain applications. They remain preserved verbatim.
-- **Proposed redesign:** Three-layer/three-package boundaries, refined durable execution, tenant-aware policy, provenance and capability composition are architectural recommendations pending explicit approval.
-- **Not verified:** Repository source, test output, referenced prior implementation plan and the nineteen ADR files were not supplied. Statements about production readiness, actual completed features and performance are not independently validated.
-- **External inspiration:** Pi's small agent core and Google Research Harness²'s evaluation/improvement ideas inform the direction, but exact third-party feature compatibility is not asserted here.
-
-## Consolidation addendum — lifecycle contract (v0.8.0)
 An extension descriptor must have a stable identifier, semantic version, target contract range, requested capabilities, dependency list, scope (`runtime`, `application`, `run`) and activation policy. Registration is side-effect-free; dependency resolution and policy review must complete before activation. Activation is atomic from the application's perspective: failure rolls back mounted tools/services without altering other runs. Hot replacement is disallowed for an active run unless a future version defines state migration. Runtime invocation requires an immutable scoped execution context and cannot register unscoped privileged tools. Deactivation must revoke credentials and await or cancel child work. Unknown extension versions fail closed.
 **Negative tests:** cyclic dependency, incompatible core version, duplicate tool names, failure halfway through activation, revoked scope, cross-tenant extension instance reuse.
+
+## Unified configuration resolver and capability management
+
+Configuration management enhances the existing extension system and does not introduce a second tool or skills registry. A single `CapabilityRegistry` references typed providers (tools, skills, memory, plugins, prompts) and their versioned descriptors; the `ToolCatalog` retains ownership of tool discovery and execution metadata, while the `Skills Service` retains ownership of instruction content.
+
+Resolution order: strict schema validation → platform/organization bounds → profile inheritance with cycle detection → allowed run overrides → dependency/conflict resolution → provider and adapter negotiation → capability grant approval → immutable effective configuration and provenance → activation. Use `inherit`, `enabled`, `disabled`; deny unknown capabilities or unauthorized expansions. Discovery is side-effect-free; activation failure rolls back scoped changes; versions cannot change for an active run.
+
+The `AgentProfileRegistry` owns profile identity, version, lifecycle (draft/validated/active/deprecated), immutability, cloning and rollback references. Prompt management supports inline, file, template and dynamic sources; effective prompt content and source digest are pinned to runs.
+
+## Configuration and plugin integration
+Use one shared capability/plugin registry rather than a second registry for tools or skills. Descriptor schemas declare provider identity, version, capabilities, settings schema, permissions, dependencies and compatible interfaces. Configuration resolution selects only registered compatible implementations and produces explicit denied/unsupported diagnostics. Activating a skill never grants privileged tool rights. Plugin implementation loading is independent of profile configuration and subject to lifecycle, authorization, and sandbox rules.

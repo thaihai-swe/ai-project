@@ -2,7 +2,7 @@
 
 **Document ID:** DOC-002  
 **Version:** 0.2.0  
-**Status:** Draft for review — not approved  
+**Status:** Design baseline — implementation pending  
 **Date:** 2026-10-25  
 **Product:** Universal Agent Harness (`agent-harness`)  
 **Master index:** `../DOCUMENTATION_MASTER_INDEX.md`
@@ -62,7 +62,7 @@ A candidate release is acceptable only when minimal, RAG, coding and workflow de
 
 The legacy PRD v1.2.0 reports engine/tool contracts as completed and dynamic-tool features as deferred. Those claims remain **reported by the source**, not independently verified. Retain FEAT-01–FEAT-12 historical identifiers in a traceability ledger; do not claim the original 89% token savings, 97.5% tool accuracy, or 100% cache hits as guaranteed NFRs.
 
-## 8. Baseline v0.2.0 normative clarifications (proposed)
+## 8. Normative requirements and clarifications
 
 | ID | Priority | Normative requirement | Verification |
 |---|---|---|---|
@@ -100,10 +100,21 @@ The legacy PRD v1.2.0 reports engine/tool contracts as completed and dynamic-too
 | FEAT-11 | Tool concurrency barrier | DOC-010 / FR-020 | Legacy reports partial/done; unverified |
 | FEAT-12 | Mock provider | DOC-015 / NFR-001 | Legacy reports done; unverified |
 
-## Source lineage and claim classification
+## Unified capability and configuration requirements
 
-- **Legacy source-derived:** The three files in `docs/legacy/` document the original pure-Python coroutine loop, provider separation, tool contracts, permissions, context pruning, persistence and planned domain applications. They remain preserved verbatim.
-- **Proposed redesign:** Three-layer/three-package boundaries, refined durable execution, tenant-aware policy, provenance and capability composition are architectural recommendations pending explicit approval.
-- **Not verified:** Repository source, test output, referenced prior implementation plan and the nineteen ADR files were not supplied. Statements about production readiness, actual completed features and performance are not independently validated.
-- **External inspiration:** Pi's small agent core and Google Research Harness²'s evaluation/improvement ideas inform the direction, but exact third-party feature compatibility is not asserted here.
+The original runtime and platform services remain authoritative. Configuration extends those services; no duplicate memory, tool, skill, run or evaluation engine is permitted. These requirements are normative for the design baseline.
+
+| Requirement | Normative behavior | Verification |
+|---|---|---|
+| UAH-CFG-01 | Support `inherit`, `enabled`, and `disabled` for optional capabilities. | CFG-AT-01/02 |
+| UAH-CFG-02 | Compose platform defaults, organization policy, application profile, and allowlisted run overrides; security grants can only narrow. | CFG-AT-02/09 |
+| UAH-CFG-03 | Resolve dependencies and conflicts before activation; reject unknown versions and cyclic inheritance. | CFG-AT-03/04/05 |
+| UAH-CFG-04 | Freeze the effective configuration, provenance, versions and canonical digest before the first effectful action; pin it to the run. | CFG-AT-06/11 |
+| UAH-MEM-01 | Memory is an optional, scoped service; disabling it does not disable conversational history or durable journals. | MEM-AT-01/02 |
+| UAH-CAP-01 | Skills and tools share capability discovery but retain separate semantics; activating a skill grants no tool permissions. | CAP-AT-01/02 |
+| UAH-RUN-01 | Durable recovery uses the original run's pinned configuration and rejects incompatible substitutions. | RUN-AT-01 |
+| UAH-EVAL-01 | One evaluation runner supports benchmarks, profile comparisons and optional optimization. | EVAL-AT-01/02 |
+| UAH-SEC-01 | System prompts and behavioral guidance are configurable; mandatory authorization, isolation and audit controls are not. | SEC-AT-01 |
+
+Harness optimization is optional, initially disabled, and subject to held-out tests, promotion rules and rollback. It does not directly modify production security policy or an active run.
 

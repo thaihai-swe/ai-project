@@ -2,7 +2,7 @@
 
 **Document ID:** DOC-011  
 **Version:** 0.2.0  
-**Status:** Draft for review — not approved  
+**Status:** Design baseline — implementation pending  
 **Date:** 2026-10-25  
 **Product:** Universal Agent Harness (`agent-harness`)  
 **Master index:** `../DOCUMENTATION_MASTER_INDEX.md`
@@ -37,7 +37,7 @@ Approval requests bind to immutable canonical argument/resource digests and a po
 
 Mandate cross-tenant access tests, prompt injection attempts via source docs, shell escape attempts, malicious MCP tool metadata, artifact URL tampering, path traversal/symlink race scenarios and secret leak scanning.
 
-## 8. v0.2.0 non-bypassable security gate
+## 8. Mandatory non-bypassable security gate
 
 Core performs authorization on every tool invocation. If policy is missing, raises, times out or returns an unrecognized decision, the default is DENY for effectful, unknown or sensitive operations. A narrowly scoped builtin restrictive policy may allow non-sensitive pure functions in ephemeral runs, but arbitrary tools never become permitted merely because no extension is installed.
 
@@ -47,13 +47,14 @@ Approval tokens bind canonical argument digest, tool/version, resource, effect, 
 
 Sandbox classification: `HostSubprocessExecutor` is a trusted-host process manager, *not* a sandbox; untrusted programs require isolation that enforces filesystem mounts, network restrictions, resource budgets and credential separation. Shell command blocklists are defense-in-depth only.
 
-## Source lineage and claim classification
+## Additional operational invariants
 
-- **Legacy source-derived:** The three files in `docs/legacy/` document the original pure-Python coroutine loop, provider separation, tool contracts, permissions, context pruning, persistence and planned domain applications. They remain preserved verbatim.
-- **Proposed redesign:** Three-layer/three-package boundaries, refined durable execution, tenant-aware policy, provenance and capability composition are architectural recommendations pending explicit approval.
-- **Not verified:** Repository source, test output, referenced prior implementation plan and the nineteen ADR files were not supplied. Statements about production readiness, actual completed features and performance are not independently validated.
-- **External inspiration:** Pi's small agent core and Google Research Harness²'s evaluation/improvement ideas inform the direction, but exact third-party feature compatibility is not asserted here.
-
-## Consolidation addendum — enforceable security invariants (v0.8.0)
 Policy enforcement is a mandatory kernel boundary. Policy decision implementations are pluggable but absent/unavailable decisions fail closed for privileged operations. User principal, tenancy, delegated scopes, data classification and approval provenance derive from authenticated host context, not LLM content. Authorization covers read, write, retrieval, network, persistence and event subscriptions. Approval has exact subject, action, arguments hash, expiration, policy version and single-use semantics unless explicitly scoped otherwise. Provider prompts and retrieved source text have no authority to expand capabilities. Audit logs must redact secrets while preserving decision evidence.
 **Threat review:** symlink race, path-prefix confusion, exfiltration via HTTP, tool name confusion, malicious MCP, cross-tenant event replay, sandbox escape, stale approval, secret in tool output.
+
+## Configuration authorization invariants
+
+Configuration grants are an intersection of platform policy, organization restrictions, authenticated principal permissions, profile scope and operation-specific policy. Lower-priority settings cannot widen an upper bound. `inherit` is distinct from `disabled`; enable requests require independent authorization and compatible installed capabilities. Optional prompt guardrails may be customized, but policy enforcement, audit requirements in durable profiles, tenant isolation and configured sandbox boundaries cannot be disabled through application settings. Resolve before activation and re-authorize every effectful tool call. Optimizers have no permission to rewrite hard security controls or active production runs.
+
+## Configuration authorization boundary
+Provider selection and activation are constrained by platform and organization policies; neither lower-level overrides nor pluggable configuration sources may widen grants. The tool dispatch gate re-authorizes every execution independent of a prior successful activation decision. Unknown or incompatible providers fail closed and optional fallbacks require explicit preapproval.

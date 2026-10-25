@@ -1,4 +1,4 @@
-# Universal Configuration System — Design v1.5.0
+# Universal Configuration System
 **Status:** Adopted design direction; pending implementation verification  
 **Owners:** DOC-002, DOC-003, DOC-006, DOC-009, DOC-011, DOC-020  
 **Requirement group:** CFG
@@ -82,3 +82,6 @@ Config is resolved before run creation/dispatch. Emit scrubbed diagnostics for r
 
 ## 9. Non-goals
 No requirement for a web configuration console, hosted registry, automatic optimization, or provider-specific configuration SDK in the core. Those remain optional adapters/applications.
+
+## Configuration versus pluggability
+The configuration resolver is mandatory platform behavior with a stable interface; configuration sources, validation adapters, profile stores and individual capability implementations may be pluggable through controlled contracts. A disabled capability does not require a provider to load. `enabled` requests a compatible provider but does not imply authorization. The registry advertises availability; the resolver selects compatible versions and freezes the effective state; the kernel enforces policy on every relevant operation. No plugin can replace or disable mandatory kernel authorization, isolation, or audit boundaries.

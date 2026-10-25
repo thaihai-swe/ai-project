@@ -1,16 +1,21 @@
 digraph G {
-  graph [rankdir=TB, bgcolor="white", pad=0.4, nodesep=0.32, ranksep=0.6, fontname="Arial", label="Agent Profile Lifecycle & Versioning", labelloc=t, fontsize=20];
-  node [shape=box, style="rounded,filled", color="#92ADD2", fillcolor="#E8F2FF", fontname="Arial", fontsize=12, margin="0.22,0.12"];
-  edge [color="#78899D", arrowsize=0.8];
-  N0 [label="Draft"];
-  N1 [label="Validated"];
-  N2 [label="Published"];
-  N3 [label="Active"];
-  N4 [label="Deprecated"];
-  N5 [label="Retired"];
-  N0 -> N1;
-  N1 -> N2;
-  N2 -> N3;
-  N3 -> N4;
-  N4 -> N5;
+graph [rankdir=LR,bgcolor="#F8FAFC",pad="0.4",nodesep="0.55",ranksep="0.9",fontname="Arial",label="Versioned profile lifecycle and immutable run selection",labelloc=t,fontsize=18,fontcolor="#18283A"];
+node [shape=box,style="rounded,filled",fontname="Arial",fontsize=11,margin="0.18,0.16",penwidth=1.4];
+edge [color="#91A2B6",fontname="Arial",fontsize=9,fontcolor="#43566B",arrowsize=0.7];
+DRAFT [label="Draft profile",fillcolor="#F8FAFC",color="#A7B7C7"];
+VALID [label="Validated\nschema + permissions",fillcolor="#F2ECFF",color="#9A82D2"];
+PUB [label="Published revision\nimmutable digest",fillcolor="#F2ECFF",color="#9A82D2"];
+ACTIVE [label="Active default\nnew runs only",fillcolor="#E8F2FF",color="#6598DB"];
+SNAP [label="Run snapshot\npinned to specific revision",fillcolor="#EEF5F8",color="#81A4B7"];
+DEPREC [label="Deprecated revision",fillcolor="#F8FAFC",color="#A7B7C7"];
+RETIRED [label="Retired from new use",fillcolor="#FDE8E8",color="#D89292"];
+ROLL [label="Rollback default selection\nto published compatible version",fillcolor="#FFF2D9",color="#DAB266"];
+DRAFT -> VALID [label="validate"];
+VALID -> PUB [label="publish"];
+PUB -> ACTIVE [label="activate"];
+ACTIVE -> SNAP [label="new run"];
+ACTIVE -> DEPREC [label="supersede"];
+DEPREC -> RETIRED [label="retire"];
+ACTIVE -> ROLL [label="rollback"];
+ROLL -> PUB [label="select prior revision"];
 }

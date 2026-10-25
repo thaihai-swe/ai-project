@@ -1,31 +1,19 @@
-%% Universal Agent Kernel — Internal Architecture
+%% Original presentation-series authoritative editable source, refreshed for unified configuration and pluggability
 flowchart TB
- subgraph CALL[Callers]
- direction LR
- CLI[CLI] WEB["Web UI"] SDK[SDK] AUTO[Automation]
+ CALL["Callers: CLI · SDK · Web UI · Automation"] --> RESOLVE["Extensions: Profile Registry + Configuration Resolver + Capability/Plugin Registry"]
+ RESOLVE --> PIN["Validate and pin effective configuration / capability manifest"]
+ subgraph CORE["Universal Agent Kernel — agent-harness-core"]
+ RC["Run Controller"] --> SM["13-state Lifecycle State Machine"]
+ SM --> CB["Context Builder"]
+ SM --> PR["Provider Router + Capability Negotiation"]
+ SM --> TD["Tool Dispatcher → Mandatory Policy Gate"]
+ SM --> ES["Typed Event Stream"]
+ SM --> CP["Checkpoint Coordinator + Run Journal Interface"]
+ RC --> SQ["Steering + Cancellation"]
+ RC --> ERR["Schema Registry + Error Mapping"]
  end
- subgraph RUNTIME["Agent Runtime — agent-harness-core"]
- direction TB
- RC["Run Controller"] SM["Lifecycle State Machine"] CB["Context Builder"] PR["Provider Router"] TD["Tool Dispatcher"] PE["Policy Enforcement Boundary"] ES["Event Stream Engine"] SQ["Steering Queue"] CC["Cancellation Controller"] CP["Checkpoint Coordinator"] JR["Run Journal Interface"] CAP["Capability Negotiation"] ERR["Error Mapper"] REG["Schema Registry"]
- end
- subgraph CONTRACTS["Kernel Contracts"]
- direction LR
- RT["AgentRuntime API"] PC["Provider Contract"] TC["Tool Contract"] POL["Policy Contract"] EV["Event Schema"] MSG["Message Schema"]
- end
- CALL --> RC
- RC --> SM
- SM --> CB
- CB --> PR
- PR --> CAP
- SM --> TD
- TD --> PE
- SM --> ES
- RC --> SQ
- RC --> CC
- SM --> CP
- CP --> JR
- RC --> ERR
- CB --> REG
- RUNTIME -. "implements and consumes" .-> CONTRACTS
- classDef kernel fill:#eaf3ff,stroke:#77a8e9,color:#152638
- class RC,SM,CB,PR,TD,PE,ES,SQ,CC,CP,JR,CAP,ERR,REG kernel
+ PIN --> RC
+ CONTRACT["Kernel Public Contracts: Runtime, Provider, Tool, Policy, Event, Message, EffectiveConfig"]
+ CORE -. "implements / consumes" .-> CONTRACT
+ ADAPTERS["Pluggable implementations: Memory · Skills · Tools · LLM · Storage · Sandbox"]
+ CONTRACT -.-> ADAPTERS

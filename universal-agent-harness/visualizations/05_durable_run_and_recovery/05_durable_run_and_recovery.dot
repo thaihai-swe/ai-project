@@ -1,1 +1,22 @@
-digraph G {graph[rankdir=LR,bgcolor="#fcfaf7",fontname="Arial"];node[shape=box,style="rounded,filled",fillcolor=white,color="#ccc",fontname="Arial"];subgraph cluster_j{label="Run & Journal";style=rounded;run[label="Run Record"];log[label="Event Log"];checkpoint[label="Checkpoint"];intent[label="Tool Intent"];approval[label="Approval Record"];context[label="Context Manifest"];}subgraph cluster_e{label="Execution";style=rounded;start[label="Start Run"];attempt[label="Model Attempt"];authorize[label="Authorize"];persist[label="Commit Intent"];dispatch[label="Dispatch Tool"];outcome[label="Commit Outcome"];commit[label="Checkpoint Commit"];pub[label="Publish Events"];start->attempt->authorize->persist->dispatch->outcome->commit->pub;}subgraph cluster_r{label="Recovery & Replay";style=rounded;lease[label="Lease / Fence"];resume[label="Resume Eligible Run"];replay[label="Replay Journal"];reconcile[label="Reconcile Uncertain Effects"];gap[label="Cursor Gap / Snapshot"];lease->resume->replay->reconcile;}persist->intent[style=dashed];outcome->log[style=dashed];commit->checkpoint[style=dashed];checkpoint->resume[style=dashed];log->replay[style=dashed];pub->gap[style=dashed];}
+digraph G {graph [rankdir=TB, bgcolor="#F8FAFC", pad="0.30", nodesep="0.24", ranksep="0.50", fontname="DejaVu Sans", fontsize=20, labelloc=t, labeljust=c, compound=true, splines=polyline, outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#CBD5E1", penwidth=1.2, fontname="DejaVu Sans", fontsize=11, fontcolor="#18283A", margin="0.20,0.13"];
+edge [color="#91A2B6", arrowsize=0.68, penwidth=1.45, fontname="DejaVu Sans", fontsize=9, fontcolor="#526273"];
+
+label="05  |  DURABLE RUN, CONFIGURATION SNAPSHOT & RECOVERY";
+profile [label="PROFILE REGISTRY + RESOLVER\nSelect provider adapters, validate authority and freeze effective config",fillcolor="#F2ECFF",color="#B8A3DB",width=8.1];
+subgraph cluster_run {label="AUTHORITATIVE DURABLE RUN RECORDS";style="rounded,filled";bgcolor="#EEF5F8";color="#BDD0DA";margin=15;
+run [label="Run / Session Identity"];
+config [label="Effective configuration digest\nVersioned profile + capability manifest\nImmutable artifact references",fillcolor="#D6E8FF",color="#80B5F2"];
+journal [label="Ordered event journal"];
+intent [label="Effect intent / outcome"];
+check [label="Checkpoint / context manifest"];
+approve [label="Approval record"];
+{rank=same;run;config;} {rank=same;journal;intent;} {rank=same;check;approve;}
+run -> journal [style=invis]; journal -> check [style=invis];config -> intent [style=invis]; intent -> approve [style=invis];}
+exec [label="EXECUTE\nAuthorize → commit intent → tool → classify result → checkpoint",fillcolor="#E8F2FF",color="#80B5F2",width=8.1];
+crash [label="CRASH / SUSPEND / RESTART",fillcolor="#FFF2D9",width=8.1];
+recovery [label="RECOVER\nAcquire lease/fence → replay journal → verify pinned configuration / adapters",fillcolor="#E8F2FF",color="#80B5F2",width=8.1];
+reconcile [label="RECONCILE UNCERTAIN SIDE EFFECTS\nNever blindly repeat an ambiguous external operation",fillcolor="#FFF2D9",width=8.1];
+resume [label="RESUME AT SAFE BOUNDARY\nKeep original configuration; controlled migration requires approval",fillcolor="#E8F7EE",color="#9BCFAF",width=8.1];
+profile -> run;config -> exec;exec -> crash -> recovery -> reconcile -> resume;
+}

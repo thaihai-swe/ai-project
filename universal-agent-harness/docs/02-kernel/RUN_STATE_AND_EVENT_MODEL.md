@@ -280,8 +280,16 @@ Metrics to define: checkpoint/commit latency, journal failures, lease conflicts,
 | DOC-016 Observability | Recovery and replay measurements without sensitive payloads |
 | DOC-020 Compatibility | Journal migrations, schema versions, cursor/event contract evolution |
 
-## v0.8.0 consolidation — recommended ordering and replay resolution (pending approval)
+## Additional operational invariants
+
 - Public subscription proposes `CursorGapFrame` rather than a thrown cursor-gap exception; `subscribe()` is observational, `resume()` is executable.
 - Authoritative events are emitted to subscribers only after journal commit, with one monotonic per-run sequence. Transient text deltas/progress are live-only by default and must never be used as durability evidence.
 - Durable model request preflight records `attempt_id`, context-manifest digest, authorization/config version and intent before external provider dispatch.
 - A worker that acquires an expired lease must validate fencing epoch before any further authoritative append. Ambiguous external effects suspend in reconciliation rather than being repeated.
+
+## Pinned configuration and reproducible recovery
+
+Before first model dispatch or side-effecting tool action, the run stores the immutable validated `EffectiveConfig`, its canonical digest, profile version, resolved capability/version manifest, policy-decision references, and content-addressed prompt/context references when required. The journal and config snapshot together explain **what executed and under which settings**.
+
+On recovery, compare pinned adapter capabilities and grants with the resumed execution environment. If unavailable or revoked, suspend with a typed incompatibility/authorization error rather than substituting a different profile. Configuration snapshot identity alone does not guarantee deterministic model output or exactly-once external effects; preserve original journal fencing, intent-before-dispatch, and unknown-outcome reconciliation.
+

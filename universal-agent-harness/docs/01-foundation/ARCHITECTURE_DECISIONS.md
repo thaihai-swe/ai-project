@@ -2,7 +2,7 @@
 
 **Document ID:** DOC-004  
 **Version:** 0.1.0  
-**Status:** Draft for review — not approved  
+**Status:** Design baseline — implementation pending  
 **Date:** 2026-10-25  
 **Product:** Universal Agent Harness (`agent-harness`)  
 **Master index:** `../DOCUMENTATION_MASTER_INDEX.md`
@@ -52,11 +52,4 @@ Create proposal; identify affected documents/interfaces; record two credible alt
 ## 5. Open conflicts
 
 Original PRD forbids nearly all third-party dependencies while proposing `httpx`, Pydantic and provider integrations. Decide exactly which third-party libraries are allowed. Original architecture calls host subprocesses a sandbox: rename to ProcessExecutor unless a genuine isolation boundary is installed.
-
-## Source lineage and claim classification
-
-- **Legacy source-derived:** The three files in `docs/legacy/` document the original pure-Python coroutine loop, provider separation, tool contracts, permissions, context pruning, persistence and planned domain applications. They remain preserved verbatim.
-- **Proposed redesign:** Three-layer/three-package boundaries, refined durable execution, tenant-aware policy, provenance and capability composition are architectural recommendations pending explicit approval.
-- **Not verified:** Repository source, test output, referenced prior implementation plan and the nineteen ADR files were not supplied. Statements about production readiness, actual completed features and performance are not independently validated.
-- **External inspiration:** Pi's small agent core and Google Research Harness²'s evaluation/improvement ideas inform the direction, but exact third-party feature compatibility is not asserted here.
 

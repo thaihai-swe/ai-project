@@ -22,6 +22,25 @@ Deliver the complete Universal Agent Harness in thin, independently verifiable s
 
 > These are dependency phases, **not calendar estimates**. Parallel work is allowed when interface and security dependencies are satisfied. P09 begins in P01 and runs continuously. P11 does not imply release approval until evidence exists.
 
+## Configuration and unified-services integration
+
+The existing P00–P11 sequence remains authoritative. Configuration extends—not duplicates—the original platform services.
+
+| Phase | Integrated deliverable | Required evidence |
+|---|---|---|
+| P00 | Freeze owners and reconcile all duplicate contracts | One source of truth per subsystem |
+| P01 | Type `CapabilityConfig`, profile references, `EffectiveConfig` and provenance | schema, inheritance and permission tests |
+| P02 | Bind immutable effective configuration to ephemeral runs | runtime mock-provider tests |
+| P03 | Configured tool loadout + mandatory policy on every dispatch | denied/unknown tool negative tests |
+| P04 | Prompt selection, context strategies and trust protections | context reconstruction and injection tests |
+| P05 | Run snapshot digest, journal reference and resume compatibility | crash/recovery with profile version change |
+| P06 | One capability resolver, profile registry and extension lifecycle | conflict, cycle, activation rollback |
+| P07 | Configurable storage/memory/skills/MCP/adapters | backend and skill conformance |
+| P08 | Scoped subagents, diagnostics and policy-preserving controls | cancellation and scope attenuation |
+| P09 | One eval runner with profile comparison and optional optimizer | paired experiments, held-out regression |
+| P10 | RAG/coding/workflow profiles use identical kernel | cross-profile integration tests |
+| P11 | Profile compatibility, migrations, rollout, rollback | release compatibility matrix |
+
 ## 3. Progressive release targets
 - **M0 Contracts Alpha:** P00–P01: importable typed model interfaces, deterministic mock fixtures and schema snapshot evidence.
 - **M1 Ephemeral Alpha:** P02–P04: bounded streaming agent capable of policy-gated tools and correct context projections.

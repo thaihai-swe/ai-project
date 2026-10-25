@@ -1,15 +1,25 @@
-# Universal Agent Harness — Consolidated Design Candidate v0.8.0
+# Universal Agent Harness — Consolidated Design v1.6.0
 
-**Documentation-only**. No code, `packages/` or `examples/` directories.
+**Documentation-only design baseline. No implementation code or production verification is included.**
 
-- `docs/DOCUMENTATION_MASTER_INDEX.md` — documentation library
-- `docs/01-foundation/` — product and architecture
-- `docs/02-kernel/` — kernel lifecycle, API, journal, context
-- `docs/03-platform/` — extension design and security
-- `docs/04-quality/` — evaluation, operations and integrations
-- `docs/05-delivery/` — new proposed DOC-018–020
-- `docs/adr/DECISION_REGISTER_v0.8.0.md` — candidate decisions requiring approval
-- `docs/visualizations/` — 20 editable Mermaid views
-- `docs/reviews/` — audit findings and design-freeze checklist
+This edition integrates v1.5 configuration/profile/optimization requirements **into the original owning specifications** rather than adding chronological addenda. The five original architecture sections, six kernel responsibility groups, twelve platform services, six infrastructure adapter categories and three packages remain intact.
 
-**Implementation is on hold.** A complete draft library is not an approved architecture baseline. The user-provided historical ADRs and prior reconciliation files were not in the latest input ZIP; they were not invented.
+## Read first
+1. `docs/01-foundation/UNIVERSAL_AGENT_HARNESS_PRD.md`
+2. `docs/01-foundation/SYSTEM_ARCHITECTURE.md`
+3. `docs/02-kernel/PUBLIC_API_AND_CONTRACTS.md`
+4. `docs/03-platform/EXTENSION_AND_PLUGIN_SYSTEM.md`
+5. `docs/05-delivery/IMPLEMENTATION_ROADMAP.md`
+6. `docs/05-delivery/IMPLEMENTATION_PLAN.md`
+7. `docs/CONSOLIDATION_VALIDATION.md`
+
+The 3 supporting specification documents remain as detailed companion references. Existing ADRs remain preserved for architectural decisions. Individual normative documents no longer use release history sections; repository changes are summarized in `CHANGELOG.md`.
+
+The 39 diagrams and their editable files are preserved from the uploaded archive. Diagram renderings are design aids and may not be pixel-accurate Mermaid exports.
+
+Review diagrams: `visualizations/CONTACT_SHEET_39.png` and `visualizations/VISUAL_REGENERATION_REVIEW.md`.
+
+
+## Architecture visualization quick review
+
+The six original presentation-series diagrams in `visualizations/01_*` through `visualizations/06_*` have refreshed `.mmd`, `.dot`, `.svg`, and `.png` files. See `visualizations/CONTACT_SHEET_ORIGINAL_6_REFRESHED.png` and `visualizations/ORIGINAL_VISUALS_REFRESH_NOTES.md`.

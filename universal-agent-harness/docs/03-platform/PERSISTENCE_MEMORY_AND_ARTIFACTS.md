@@ -2,7 +2,7 @@
 
 **Document ID:** DOC-013  
 **Version:** 0.1.0  
-**Status:** Draft for review — not approved  
+**Status:** Design baseline — implementation pending  
 **Date:** 2026-10-25  
 **Product:** Universal Agent Harness (`agent-harness`)  
 **Master index:** `../DOCUMENTATION_MASTER_INDEX.md`
@@ -37,13 +37,14 @@ Document tier-specific TTL, export, deletion, encryption key rotation and backup
 
 Schema migration and rollback, concurrent append conflict, truncated JSONL, lost dual-write event, inaccessible artifact link, cross-tenant fetch, retention expiry, large tool output, checkpoint rehydrate and memory deletion.
 
-## Source lineage and claim classification
+## Additional operational invariants
 
-- **Legacy source-derived:** The three files in `docs/legacy/` document the original pure-Python coroutine loop, provider separation, tool contracts, permissions, context pruning, persistence and planned domain applications. They remain preserved verbatim.
-- **Proposed redesign:** Three-layer/three-package boundaries, refined durable execution, tenant-aware policy, provenance and capability composition are architectural recommendations pending explicit approval.
-- **Not verified:** Repository source, test output, referenced prior implementation plan and the nineteen ADR files were not supplied. Statements about production readiness, actual completed features and performance are not independently validated.
-- **External inspiration:** Pi's small agent core and Google Research Harness²'s evaluation/improvement ideas inform the direction, but exact third-party feature compatibility is not asserted here.
-
-## Consolidation addendum — authoritative and derived storage (v0.8.0)
 Run journal and checkpoints are authoritative in durable mode; context projections, long-term memory and external artifacts are derived or independently governed. Every artifact has stable ID, digest, owner/tenant scope, classification, provenance, retention policy and access checks. Never embed unbounded tool output in the message journal; references must resolve or report an explicit unavailable artifact state. Persisted conversation state does not confer permission to access content after a principal's authorization is revoked. Durable run continuation requires validated journal integrity and fenced exclusive ownership. Memory writes are non-authoritative suggestions unless separately approved.
 **Negative tests:** orphan artifact, deleted evidence, wrong-tenant pointer, digest mismatch, retention expiry, restoration against revoked principal.
+
+## Unified configurable memory service
+
+There is exactly one optional Memory Service with typed access, scoped backend adapters and selectable modes: disabled, session-scoped, persistent or external provider. Inheritance and overrides use the standard capability configuration resolution rules. Retention, deletion, classification, tenant permissions and provenance remain enforceable constraints.
+
+Disabling memory must not erase live conversation history, authoritative run events or checkpoints. Session history, journal state, model-visible context, long-term memory and artifact storage remain separate data products. Memory writes are untrusted data until validated, never implicit permissions. Persist only safe memory configuration references and redacted provenance; encryption, TTL and principal scoping apply to every backend. Backends must pass the same Memory Service conformance tests.
+

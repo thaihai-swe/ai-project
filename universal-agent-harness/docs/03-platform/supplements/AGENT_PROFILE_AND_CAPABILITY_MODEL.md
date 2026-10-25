@@ -1,4 +1,4 @@
-# Agent Profile and Capability Model — Design v1.5.0
+# Agent Profile and Capability Model
 **Status:** Adopted design direction; pending verification  
 **Owners:** DOC-006, DOC-009, DOC-017, DOC-020  
 **Requirement group:** PROF/CAP
@@ -50,3 +50,6 @@ Maintain separate version axes for SDK, plugin interface, profile schema, event 
 | PRM-001 | Prompt source configuration | All supported source modes test |
 | PRM-002 | Template validation | Missing/unknown variables fail explicitly |
 | PRM-003 | Prompt provenance | Prompt source and version recorded in run snapshot |
+
+## Provider selection and configuration contracts
+Published profile revisions request stable capability IDs and optional compatible provider versions. Selection must be resolved from registered provider descriptors, with schema-validated settings, dependency checks and policy intersections. Profile activation does not create a second skills manager, memory service or tool engine. Existing runs retain provider and profile pins even if the default profile changes.

@@ -318,7 +318,7 @@ Adapters implement **ports**, not kernel subclasses: Provider, ContextBuilder, T
 | API-21 | Cost/time/model-step exhaustion | Non-success status and precise reason |
 | API-22 | Tool hook attempts to raise permissions | Kernel blocks dispatch |
 
-## 16. Cross-document reconciliation ledger
+## Additional operational invariants
 
 | Document | DOC-006 resolution | Required follow-on owner action |
 |---|---|---|
@@ -331,9 +331,17 @@ Adapters implement **ports**, not kernel subclasses: Provider, ContextBuilder, T
 | DOC-009 | Plugin registration/versioning per run scoped | Define installation/trust distribution manifest later |
 | DOC-020 | Public compatibility tiers and event schema major/minor | Formalize deprecation window and compatibility matrix |
 
-## v0.8.0 consolidation — recommended contract clarifications (pending approval)
 - `subscribe(run_id, cursor)` proposes a stream of `EventFrame | CursorGapFrame | HeartbeatFrame`. A cursor gap contains oldest retained and latest committed positions and a snapshot recovery reference. It is not a state-machine transition. This replaces the previously undecided exception-versus-frame alternative if approved.
 - `resume(run_id, ...)` is exclusively a command to restart eligible suspended durable execution, not to reconnect observers.
 - Events are scoped to authenticated principal/tenant; reconnect and replay require reauthorization.
 - Canonical `AgentMessage` and `MessageBlock` discriminators are versioned, but their complete public field list remains pending a dedicated schema sign-off.
 - All return types and event names defined earlier remain authoritative unless this pending proposal is approved and normatively incorporated.
+
+## Configuration and capability public contracts
+
+Public contracts include immutable `EffectiveConfig`, `ConfigProvenance`, `CapabilityDescriptor`, `CapabilityConfig`, `ConfigResolutionReport`, and run-bound `AgentProfileRef`. Optional feature selection uses `inherit | enabled | disabled`. The kernel accepts only validated effective configuration; it does not fetch profile data from extension storage directly.
+
+Each resolved configuration includes: immutable profile identity and version, capability/version pins, model/provider requirements, prompt references and digests, resource budgets, authorized scopes, redacted provenance, schema version and deterministic digest. Unknown fields fail validation, with intentional extension points explicitly namespaced. Values representing secrets are scoped references, not plaintext.
+
+`AgentRuntime.start()` binds a configuration snapshot. `get_run()` exposes safe references to it; `resume()` checks pinned version compatibility and never replaces it silently. Subscriptions and events must redact secret-bearing fields. Capability configuration never bypasses per-call authorization.
+

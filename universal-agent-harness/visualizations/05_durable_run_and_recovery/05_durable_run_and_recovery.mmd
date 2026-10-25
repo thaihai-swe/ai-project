@@ -1,26 +1,10 @@
-%% Run State, Event Model & Durable Recovery
-flowchart LR
- subgraph J["Run & Journal"]
- direction TB
- RUN["Run Record"] LOG["Ordered Event Log"] CHK[Checkpoint] INT["Tool Intent"] APR["Approval Record"] MAN["Context Manifest"]
+%% Original presentation-series authoritative editable source, refreshed for unified configuration and pluggability
+flowchart TB
+ PROFILE["Profile Registry + Resolver"] --> SNAP["Immutable effective config / digest / provider & capability manifest"]
+ subgraph J["Authoritative Run and Journal"]
+ RUN["Run identity"] LOG["Ordered journal"] CHK["Checkpoint"] INT["Tool intents / effects"] APR["Approval record"] MAN["Context manifest"] SNAP
  end
- subgraph X[Execution]
- direction TB
- S["1 Start Run"] --> MOD["2 Record model attempt and context manifest"] --> AU["3 Authorize tool"] --> PI["4 Commit tool intent before dispatch"] --> TOOL["5 Dispatch tool"] --> PO["6 Commit outcome / uncertain status"] --> CC["7 Commit checkpoint"] --> PUB["8 Publish committed authoritative events"]
- end
- subgraph R["Recovery & Replay"]
- direction TB
- LEASE["Acquire lease and fencing epoch"] --> RES["Load eligible run and checkpoint"] --> REPLAY["Replay ordered journal events"] --> REC["Reconcile uncertain external effects"] --> CONT["Continue at valid safe boundary"]
- GAP["Cursor gaps: emit typed gap / snapshot reference"]
- end
- PI --> INT
- PO --> LOG
- CC --> CHK
- MOD --> MAN
- AU --> APR
- S --> RUN
- CHK -. recovery .-> RES
- LOG -. replay .-> REPLAY
- PUB -. subscription .-> GAP
- classDef note fill:#eaf3ff,stroke:#7ca8e6
- class LEASE,REC,GAP note
+ RUN --> EXEC["Authorize → commit intent → dispatch → record outcome → checkpoint"]
+ EXEC --> CRASH["Crash / suspend"] --> LEASE["Acquire lease and fencing epoch"] --> REPLAY["Load checkpoint, replay journal"]
+ SNAP -. "restore same configuration" .-> REPLAY
+ REPLAY --> REC["Reconcile uncertain external effects; never blindly retry"] --> RESUME["Resume from valid safe boundary"]

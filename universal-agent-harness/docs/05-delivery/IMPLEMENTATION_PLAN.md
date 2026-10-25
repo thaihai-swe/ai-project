@@ -45,6 +45,23 @@ Build vertical slices with mock-provider-first tests. Every implementation ticke
 | REL-002 | P11 | Upgrade | journal/event/message migrations, rollback | upgrade/downgrade contract checks |
 | REL-003 | P11 | Release | secure defaults, docs, release notes, SBOM and signoff | independent quality/security review |
 
+## 2A. Integrated configuration and subsystem enhancements
+
+The following work items extend the original engines and services. They must not create second tool, memory, skill or evaluation engines.
+
+| Work ID | Phase | Component | Specific work | Required verification |
+|---|---|---|---|---|
+| CFG-001 | P01 | Configuration contracts | strict tri-state capability config, config layers, provenance and canonical digest | CFG-AT-01/02/06/09 |
+| CFG-002 | P02 | Run config binding | immutable effective configuration pinned at start | CONFIG-RUN-001 |
+| CAP-001 | P06 | Unified resolver | dependency/conflict resolution, scoped activation and rollback using existing Tool Catalog | CFG-AT-03/04/05/10 |
+| PROF-001 | P06 | Profile registry | versioned profile publish/activate/clone/deprecate/rollback | PROF-AT-01/02 |
+| PROMPT-001 | P04/P07 | Prompt management | disabled/default/file/template/dynamic prompt selection with source hash | PROMPT-AT-01/02 |
+| MEM-001 | P07 | Memory service enhancement | shared store contract, disabled/session/persistent/external modes, retention | MEM-AT-01/02 |
+| SKILL-001 | P07 | Skills enhancement | profile-selected skills, on-demand activation, non-escalation | CAP-AT-01/02 |
+| DUR-CFG-001 | P05 | Run provenance | pinned effective config digest, adapter/version compatibility on resume | RUN-AT-01 |
+| EVAL-CFG-001 | P09 | Unified profile comparisons | paired profile benchmarks on existing runner | EVAL-AT-01 |
+| OPT-001 | P09 (optional) | Harness optimizer | propose/probe/compare/compose as client of existing eval engine | EVAL-AT-02 |
+
 ## 3. Package implementation boundaries
 - `agent-harness-core` owns public contracts and orchestration primitives, not SQLite, Git, Docker, document retrieval or model-specific SDKs.
 - `agent-harness-extensions` implements adapters, contexts, governance decision policies and external capabilities via core ports; never owns a competing state machine.
@@ -78,3 +95,5 @@ Each requirement/ADR shall link to work IDs and an observable test report. Examp
 ## 8. CI gate design
 PR: static/type/schema/unit/offline mock/security lint. Merge: fuzz subset, SQLite tests and fixture integrations. Nightly: race/fault, provider capability, isolated sandbox tests. Release candidate: full adversarial/security/benchmark/upgrade and cross-domain acceptance. Any check that requires external API funding should have offline coverage and be opt-in in CI with recorded version/model metadata.
 
+## Configuration and plugin integration acceptance
+Implement a single source of truth for plugin/capability descriptors and one resolved effective-config object per run. Verify that disabling memory does not disable session history or the durable journal; skill loading does not grant tool access; switching an authorized memory provider does not introduce a second memory engine; resolved provider versions are pinned on durable resume; and configuration cannot disable kernel authorization. Regenerate affected diagram sources and image exports as part of documentation acceptance.

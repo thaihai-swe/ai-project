@@ -1,13 +1,30 @@
-stateDiagram-v2
-  [*] --> DRAFT
-  DRAFT --> VALIDATED: schema & policy validation
-  VALIDATED --> PUBLISHED: immutable digest
-  PUBLISHED --> ACTIVE: select as default
-  ACTIVE --> DEPRECATED: publish replacement
-  DEPRECATED --> RETIRED: end new use
-  ACTIVE --> PUBLISHED: deactivate selection
-  ACTIVE --> ACTIVE: new runs pinned
-  note right of ACTIVE
-    Run snapshots retain prior versions.
-    Rollback affects future selection only.
-  end note
+flowchart LR
+  DRAFT["Draft profile"]
+  VALID["Validated<br/>schema + permissions"]
+  PUB["Published revision<br/>immutable digest"]
+  ACTIVE["Active default<br/>new runs only"]
+  SNAP["Run snapshot<br/>pinned to specific revision"]
+  DEPREC["Deprecated revision"]
+  RETIRED["Retired from new use"]
+  ROLL["Rollback default selection<br/>to published compatible version"]
+  DRAFT -->|validate| VALID
+  VALID -->|publish| PUB
+  PUB -->|activate| ACTIVE
+  ACTIVE -->|new run| SNAP
+  ACTIVE -->|supersede| DEPREC
+  DEPREC -->|retire| RETIRED
+  ACTIVE -->|rollback| ROLL
+  ROLL -->|select prior revision| PUB
+  classDef core fill:#E8F2FF,stroke:#6598DB,color:#18283A,stroke-width:1.5px;
+  class ACTIVE core;
+  classDef ext fill:#F2ECFF,stroke:#9A82D2,color:#18283A,stroke-width:1.5px;
+  class VALID,PUB ext;
+  classDef security fill:#FFF2D9,stroke:#DAB266,color:#18283A,stroke-width:1.5px;
+  class ROLL security;
+  classDef data fill:#EEF5F8,stroke:#81A4B7,color:#18283A,stroke-width:1.5px;
+  class SNAP data;
+  classDef eval fill:#E8F7EE,stroke:#7BBD92,color:#18283A,stroke-width:1.5px;
+  classDef error fill:#FDE8E8,stroke:#D89292,color:#18283A,stroke-width:1.5px;
+  class RETIRED error;
+  classDef neutral fill:#F8FAFC,stroke:#A7B7C7,color:#18283A,stroke-width:1.5px;
+  class DRAFT,DEPREC neutral;
