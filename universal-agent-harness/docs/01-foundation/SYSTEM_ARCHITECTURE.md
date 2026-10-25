@@ -33,7 +33,7 @@ Core owns Run/Session identifiers, RunPolicy and ToolContext contracts, typed ev
 
 ## 4. Service boundary
 
-Extensions own context policies, persistence, policy decision adapters, artifact and memory stores, capabilities/skills, MCP integration, sandbox dispatch, workflow approvals and delegation. Deployment chooses an implementation using dependency injection; an extension is never initialized merely because it is installed.
+Extensions own context policies, persistence, policy decision adapters, artifact and memory stores, capabilities/skills, MCP integration, sandbox dispatch, workflow approvals. Deployment chooses an implementation using dependency injection; an extension is never initialized merely because it is installed.
 
 ## 5. Adapter boundary
 
@@ -121,7 +121,7 @@ sequenceDiagram
 
 ### Trust boundaries
 
-Trusted caller principal/tenant fields are bound at runtime construction; provider completions, retrieved documents and tool output are untrusted. Policy gate authority cannot be bypassed by hooks, tool registration, dynamic tools, skills, MCP or subagents. A host subprocess group is lifecycle control only, not sandbox isolation. Storage and retrieval enforce tenant checks independently.
+Trusted caller principal/tenant fields are bound at runtime construction; provider completions, retrieved documents and tool output are untrusted. Policy gate authority cannot be bypassed by hooks, tool registration, dynamic tools, skills or MCP. A host subprocess group is lifecycle control only, not sandbox isolation. Storage and retrieval enforce tenant checks independently.
 
 ## Configuration integration and dependency boundaries
 

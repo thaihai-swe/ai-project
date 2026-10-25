@@ -136,7 +136,7 @@ Persistence and artifacts
 
 Plugins, skills and MCP
 
-Subagents and approvals
+ and approvals
 
 Infrastructure adapters
 
@@ -377,19 +377,8 @@ The adapter must translate external tool descriptions, responses and failures in
 
 External MCP servers and their outputs remain subject to trust and authorization controls.
 
-## Feature 12 — Subagents
 
-Purpose: Support delegated tasks through bounded child execution.
-
-For instance, a research application might delegate document analysis to a child run while the parent coordinates the overall task.
-
-The architecture specifies delegated identity, scoped permissions, budgets, parent-child relationships and outcome handling.
-
-A subagent must not receive greater privileges than its parent is allowed to delegate.
-
-This is an optional advanced capability, not something every application must use.
-
-## Feature 13 — Human approvals
+## Feature 12 — Human approvals
 
 Purpose: Allow authorized humans to approve sensitive operations before they execute.
 
@@ -399,7 +388,7 @@ The approval must bind to the actual operation, arguments, resources and relevan
 
 Changing an operation after approval must not silently reuse an unrelated authorization.
 
-## Feature 14 — Steering and cancellation
+## Feature 13 — Steering and cancellation
 
 Purpose: Let the application control active execution.
 
@@ -409,7 +398,7 @@ The runtime must handle races—for example, a cancellation arriving while an ex
 
 It cannot claim an external action was rolled back unless that outcome is actually known.
 
-## Feature 15 — Tool scheduling and concurrency
+## Feature 14 — Tool scheduling and concurrency
 
 Purpose: Coordinate multiple tool operations while respecting dependencies and risks.
 
@@ -419,7 +408,7 @@ The scheduler considers tool effects, locks, resource conflicts, retries and exe
 
 This differs from application-level workflow scheduling; it primarily protects correctness during runtime tool dispatch.
 
-## Feature 16 — Sandboxing and infrastructure isolation
+## Feature 15 — Sandboxing and infrastructure isolation
 
 Purpose: Safely execute potentially untrusted operations using appropriate infrastructure.
 
@@ -429,7 +418,7 @@ A coding agent may need a container or similar isolated execution environment wi
 
 The developer chooses an appropriate supported adapter. The core enforces the configured requirements rather than assuming that launching a subprocess is automatically safe.
 
-## Feature 17 — Artifacts and provenance
+## Feature 16 — Artifacts and provenance
 
 Purpose: Preserve important outputs independently of the model's context window.
 
@@ -439,7 +428,7 @@ The architecture captures ownership, access scope, provenance, retention and int
 
 A tool's large output can be stored as an artifact while the model receives only a safe reference or compact summary.
 
-## Feature 18 — Events, streaming and observability
+## Feature 17 — Events, streaming and observability
 
 Purpose: Make agent execution visible and auditable.
 
@@ -451,7 +440,7 @@ This allows user interfaces and monitoring systems to display live progress whil
 
 Observability includes structured logs, traces, metrics, error classifications and redaction requirements.
 
-## Feature 19 — Evaluation and testing
+## Feature 18 — Evaluation and testing
 
 Purpose: Test whether agent runtime behavior and application configurations meet defined expectations.
 
@@ -465,7 +454,7 @@ The evaluation package supports several layers:
 
 Evaluations should distinguish problems in the harness from problems in the developer's domain-specific application.
 
-## Feature 20 — Optional Harness Optimization
+## Feature 19 — Optional Harness Optimization
 
 Purpose: Explore whether controlled configuration changes improve agent results.
 
@@ -542,7 +531,7 @@ Research agents
 
 Developers connect browser, search and source-analysis capabilities. The harness maintains tool boundaries, evidence and run events.
 
-Typical optional capabilities: web tools, subagents, artifacts, provenance.
+Typical optional capabilities: web tools, artifacts, provenance.
 
 
 
@@ -633,7 +622,7 @@ Durable execution, context services, configuration resolution, capability/plugin
 
 Build as optional capabilities
 
-Memory, skills, MCP, subagents, advanced scheduling, artifacts, additional observability integrations and comparative optimization.
+Memory, skills, MCP, advanced scheduling, artifacts, additional observability integrations and comparative optimization.
 
 The important outcome is not the number of features the library supports. It is whether developers can build a reliable agent application using a small set of clear APIs, without having to recreate complex execution infrastructure.
 

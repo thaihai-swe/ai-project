@@ -15,7 +15,7 @@ Deliver the complete Universal Agent Harness in thin, independently verifiable s
 | P05 | Durable run engine | core ports + extensions persistence | Journal/checkpoint transactions, lease fencing, resumable runs, event replay/gaps, uncertain effects, SQLite WAL adapter | P02–P04 | G05 |
 | P06 | Capability resolution and extension lifecycle | extensions | Descriptor registry, deterministic dependency resolution, provider activation, rollback, typed configuration diagnostics | P01–P05 | G06 |
 | P07 | Infrastructure and interoperability | extensions | Sandboxes, skills, MCP, memory and storage adapters; contract and compatibility conformance | P06 | G07 |
-| P08 | Subagents and operational controls | extensions | Delegation, permissions attenuation, budgets, telemetry, health diagnostics, incident/rollback procedures | P05–P07 | G08 |
+| P08 | Operational controls | extensions | Telemetry, health diagnostics, incident/rollback procedures | P05–P07 | G08 |
 | P09 | Evaluation engineering | evals | Offline fixtures, fuzz/property tests, security attacks, golden trace replay, paired A/B experiments, performance suites | Begins P01; integrated P02–P08 | G09 |
 | P10 | Cross-domain reference acceptance | all | Developer-owned RAG, coding, workflow and research/DevOps fixtures validate unchanged kernel; negative cross-tenant tests | P04–P09 | G10 |
 | P11 | RC hardening and stable release | all | Versioned wheel artifacts, docs, security assurance, upgrade/migration, compatibility, rollback, release evidence | P10 | G11 |
@@ -36,7 +36,7 @@ The existing P00–P11 sequence remains authoritative. Configuration extends—n
 | P05 | Run snapshot digest, journal reference and resume compatibility | crash/recovery with configuration digest change |
 | P06 | Resolve configured capabilities and activate adapters with scoped grants and rollback | Descriptor, dependency, isolation and failed-load tests |
 | P07 | Integrate sandbox, skills, MCP, memory and storage adapters | Protocol, sandbox, tenancy and compatibility tests |
-| P08 | Scoped subagents, diagnostics and policy-preserving controls | cancellation and scope attenuation |
+| P08 | Diagnostics and operational controls | Redaction, health reporting and incident drill evidence |
 | P09 | One eval runner with configuration comparison and optional optimizer | paired experiments, held-out regression |
 | P10 | RAG/coding/developer-owned workflow acceptance fixtures use identical kernel | cross-configuration integration tests |
 | P11 | SDK and configuration compatibility, migrations, rollout, rollback | release compatibility matrix |
@@ -45,7 +45,7 @@ The existing P00–P11 sequence remains authoritative. Configuration extends—n
 - **M0 Contracts Alpha:** P00–P01: importable typed model interfaces, deterministic mock fixtures and schema snapshot evidence.
 - **M1 Ephemeral Alpha:** P02–P04: bounded streaming agent capable of policy-gated tools and correct context projections.
 - **M2 Durable Beta:** P05: restart/replay, fenced leases, approval survival and uncertain effects with reproducible crash tests.
-- **M3 Extension Beta:** P06–P08: plugin activation, sandbox isolation, memory, skills, MCP, subagents, telemetry.
+- **M3 Extension Beta:** P06–P08: plugin activation, sandbox isolation, memory, skills, MCP, telemetry.
 - **M4 Product RC:** P09–P10: multi-application compatibility and evaluation evidence.
 - **M5 Stable:** P11: compatibility/operational/security gates passed.
 
@@ -75,7 +75,7 @@ The existing P00–P11 sequence remains authoritative. Configuration extends—n
 | G05 | Crash at every journal boundary; fencing epochs; unknown effect not retried; cursor-gap and snapshot tests |
 | G06 | Plugin isolation and scope attenuation; incompatible dependency rejection; rollback after failed activation |
 | G07 | Untrusted commands tested in real isolation, not setsid alone; protocol compliance and token/permission budgets |
-| G08 | Subagent isolation, budget propagation, structured tracing, incident runbook drills |
+| G08 | Structured tracing, redaction, operational health diagnostics, incident runbook drills |
 | G09 | Zero-token CI tests; evaluated baseline vs candidate; security and latency regressions disclosed |
 | G10 | Same kernel runs at least RAG, coding and enterprise workflow acceptance fixtures; no core domain import |
 | G11 | Release reproducibility, migrations, compatibility checks, SBOM/secret review, rollback exercise |

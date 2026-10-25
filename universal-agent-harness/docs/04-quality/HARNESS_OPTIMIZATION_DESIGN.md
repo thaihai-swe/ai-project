@@ -12,7 +12,7 @@ An optional Harness²-inspired evaluation workflow improves versioned developer 
 - **manual:** Suggest immutable `HarnessConfig` candidate snapshots and reports; adoption remains an explicit developer/application decision.
 - **automatic_evaluation:** Automatically generate and evaluate bounded configuration candidates within an explicitly authorized offline evaluation environment; never deploy or promote a candidate to production. The host application owns any adoption and rollback.
 
-Editable scope is an allowlisted subset of `system_prompt`, `tool_guidance`, `skills`, `memory_strategy`, `subagent_configuration`, `scripts` and `plugin_selection`. Scripts and plugins require isolated execution and unchanged capability-grant boundaries. The optimizer may never edit kernel code, platform permissions, sandbox isolation, tenant access, audit retention or active durable run snapshots.
+Editable scope is an allowlisted subset of `system_prompt`, `tool_guidance`, `skills`, `memory_strategy`, `scripts` and `plugin_selection`. Scripts and plugins require isolated execution and unchanged capability-grant boundaries. The optimizer may never edit kernel code, platform permissions, sandbox isolation, tenant access, audit retention or active durable run snapshots.
 
 ## 3. Pipeline
 1. Pin a baseline immutable `EffectiveConfig` snapshot, task corpus, datasets, adapter versions, random seeds where possible and budget.

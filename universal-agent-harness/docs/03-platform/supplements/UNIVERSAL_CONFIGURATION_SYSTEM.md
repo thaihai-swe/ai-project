@@ -21,7 +21,7 @@ Universal Agent Harness is a **library**, not an agent-type or profile managemen
 5. Validate declared grants and caller/tenant scope; no config option may disable mandatory kernel policy, isolation or authoritative audit semantics.
 6. Produce `EffectiveConfig` and manifest; atomically associate them with run identity before provider dispatch or external effects.
 7. Activate selected providers via the existing plugin lifecycle. Activation is distinct from successful resolution.
-8. Reauthorize sensitive operations at the kernel Tool Dispatch & Policy Gate, including after suspension and delegated execution.
+8. Reauthorize sensitive operations at the kernel Tool Dispatch & Policy Gate, including after suspension and recovery.
 
 Reject unknown keys, ambiguous providers and incompatible versions with typed errors. Secret values must never be embedded in serialized snapshots. A fallback may be used only if expressly requested and independently authorized.
 
@@ -33,8 +33,7 @@ model:
 capabilities:
   memory: {state: disabled}
   skills: {state: enabled, settings: {allow: [citation-verification]}}
-  subagents: {state: disabled}
-  optimization: {state: disabled}
+    optimization: {state: disabled}
 prompt:
   mode: file
   ref: prompts/assistant.md

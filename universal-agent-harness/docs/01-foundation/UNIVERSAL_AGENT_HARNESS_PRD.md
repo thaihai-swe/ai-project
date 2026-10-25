@@ -33,7 +33,6 @@ Consumers include application developers, platform maintainers, security reviewe
 | FR-010 | P1 | Discover and mount optional tools and skills with bounded schemas | Load/unload tests |
 | FR-011 | P1 | Store provenance for external evidence and outputs | Grounded RAG fixture |
 | FR-012 | P1 | Expose typed approval wait/resume flow | Browserless approval integration |
-| FR-013 | P1 | Support isolated child runs with inherited least-privilege authority | Delegation tests |
 | FR-014 | P1 | Expose structured metrics and event correlation | Trace assertion |
 | FR-015 | P2 | Compare configuration variants on paired deterministic tasks | Offline eval runner |
 

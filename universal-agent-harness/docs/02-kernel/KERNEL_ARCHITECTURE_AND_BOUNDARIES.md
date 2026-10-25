@@ -62,7 +62,7 @@ Arrows from the kernel to ports mean runtime calls against interfaces; extension
 
 ### 3.1 Explicit exclusions
 
-Excluded from core: filesystem tools; `bash`; `git`; MCP transports; retrieval/chunking/vector storage; source document parsers; business connectors; skills parsing/discovery; long-term memory storage; artifact storage backends; Docker/microVM management; LSP; scheduling and cron; subagent policy/orchestration; UI components; tracing exporters; benchmarks; and Harness²-inspired optimization. Each can be implemented as an optional extension or host-owned capability.
+Excluded from core: filesystem tools; `bash`; `git`; MCP transports; retrieval/chunking/vector storage; source document parsers; business connectors; skills parsing/discovery; long-term memory storage; artifact storage backends; Docker/microVM management; LSP; scheduling and cron;  policy/orchestration; UI components; tracing exporters; benchmarks; and Harness²-inspired optimization. Each can be implemented as an optional extension or host-owned capability.
 
 ## 4. Composition and dependency rules
 

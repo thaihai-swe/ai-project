@@ -11,7 +11,7 @@
 
 ## 1. Telemetry data model
 
-Every event/tracing span carries run/session IDs, parent-child relation, step index, tool call ID, provider model, correlation ID, trace sampling hint and redaction classification. Emit a consistent state summary at completion, cancellation, failure or suspension.
+Every event/tracing span carries run/session IDs, step index, tool call ID, provider model, correlation ID, trace sampling hint and redaction classification. Emit a consistent state summary at completion, cancellation, failure or suspension.
 
 ## 2. Operational metrics
 

@@ -106,7 +106,7 @@
 <path fill="#f2ecff" stroke="#b8a3db" stroke-width="1.2" d="M636,-312C636,-312 12,-312 12,-312 6,-312 0,-306 0,-300 0,-300 0,-270 0,-270 0,-264 6,-258 12,-258 12,-258 636,-258 636,-258 642,-258 648,-264 648,-270 648,-270 648,-300 648,-300 648,-306 642,-312 636,-312"/>
 <text text-anchor="middle" x="324" y="-294.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">PLUGGABLE PLATFORM SERVICES &#160;| &#160;agent&#45;harness&#45;extensions</text>
 <text text-anchor="middle" x="324" y="-282.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">Context &#160;· &#160;Memory &#160;· &#160;Persistence &#160;· &#160;Security Policy &#160;· &#160;Tool Catalog &#160;· &#160;Skills</text>
-<text text-anchor="middle" x="324" y="-270.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">MCP &#160;· &#160;Subagents &#160;· &#160;Artifacts &#160;· &#160;Compaction &#160;· &#160;Approval &#160;· &#160;Scheduling</text>
+<text text-anchor="middle" x="324" y="-270.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">MCP &#160;· &#160;Artifacts &#160;· &#160;Compaction &#160;· &#160;Approval &#160;· &#160;Scheduling</text>
 </g>
 <!-- config -->
 <g id="node10" class="node">

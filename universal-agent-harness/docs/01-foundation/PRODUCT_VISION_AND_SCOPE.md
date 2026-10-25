@@ -17,7 +17,7 @@ The **core is not itself a RAG platform, coding assistant, or autonomous DevOps 
 
 ### 1.1 Source basis and design status
 
-**From the three supplied legacy specifications:** Pure Python `asyncio` agent loop, typed event streaming, a rich internal `AgentMessage` separate from provider wire messages, model abstraction, Pydantic tools, steering, cancellation, deterministic mocked providers, permission modes, tool result offload, JSONL/SQLite session designs, dynamic tools, skills, MCP, and subagents are part of the documented existing proposal. The PRD labels a subset as completed in v0.1.0; this document **does not verify their implementation**.
+**From the three supplied legacy specifications:** Pure Python `asyncio` agent loop, typed event streaming, a rich internal `AgentMessage` separate from provider wire messages, model abstraction, Pydantic tools, steering, cancellation, deterministic mocked providers, permission modes, tool result offload, JSONL/SQLite session designs, dynamic tools, skills and MCP are part of the documented existing proposal. The PRD labels a subset as completed in v0.1.0; this document **does not verify their implementation**.
 
 **Proposed redesign:** Split the architecture into Universal Agent Kernel, Pluggable Platform Services, Infrastructure Adapters, with three deliverable Python packages. Make domain tools optional, strengthen capability security, separate context and memory, define durable run recovery, and introduce evidence-driven evaluations.
 
@@ -101,7 +101,7 @@ Ownership: an asynchronous model/tool loop, execution state machine, run identif
 
 ### 6.2 Layer B — Pluggable Platform Services
 
-Ownership: policy engine integrations, context management and compaction, persistence/checkpoints, memory, artifacts/provenance, tool discovery, skills, MCP, subagent coordination, approval handling, metrics, and execution scheduling/sandbox orchestration. Some services are optional; **security controls required by the chosen execution profile must not be silently disabled merely because extensions are optional**.
+Ownership: policy engine integrations, context management and compaction, persistence/checkpoints, memory, artifacts/provenance, tool discovery, skills, MCP, approval handling, metrics, and execution scheduling/sandbox orchestration. Some services are optional; **security controls required by the chosen execution profile must not be silently disabled merely because extensions are optional**.
 
 ### 6.3 Layer C — Infrastructure Adapters
 
@@ -116,7 +116,7 @@ Ownership: concrete network provider transports, SQLite/event backends, containe
 | Distribution | Includes | Explicit exclusion |
 |---|---|---|
 | `agent-harness-core` | Minimal run loop, shared contracts, event types, provider abstractions, basic validation | Domain tools, database, container runtime, orchestration frameworks, app UI |
-| `agent-harness-extensions` | Optional policy/context/store/sandbox/MCP/skills/subagent components and adapters | Mandatory import by core; mandatory activation of all components |
+| `agent-harness-extensions` | Optional policy/context/store/sandbox/MCP/skills components and adapters | Mandatory import by core; mandatory activation of all components |
 | `agent-harness-evals` | Offline mocks, fixtures, integration/security benchmarks, comparative eval tools | Production runtime critical path; silently changing deployed policies |
 
 **Dependency invariant:** `core` imports neither `extensions` nor `evals`; `extensions` depends on stable `core` contracts; `evals` may test both. Concrete infra adapters may depend on third-party client libraries. Package grouping is conceptual and must be refined in DOC-003 and DOC-006 before declaring stable Python distribution names or import paths.
@@ -143,7 +143,7 @@ Ownership: concrete network provider transports, SQLite/event backends, containe
 - Policy and approval integration contracts, including denial/error behavior.
 - Cancellation, steering, limits, explicit completion/error states.
 - Extensible context building, storage and checkpoint interfaces.
-- Optional persistence, memory, artifacts, skills, MCP, subagents and execution adapters.
+- Optional persistence, memory, artifacts, skills, MCP and execution adapters.
 - Offline and comparative evaluation infrastructure with reproducible measurements.
 - Public SDK examples demonstrating domain-independent composition.
 

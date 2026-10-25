@@ -12,7 +12,7 @@
 This index defines the planned documentation for a composable, model-agnostic agent runtime. It is the navigation and governance document, **not** a substitute for the PRD or detailed technical specifications. The proposed design has three architectural layers:
 
 1. **Universal Agent Kernel** — execution loop, lifecycle, provider and tool contracts, events, run identifiers, cancellation, steering.
-2. **Pluggable Platform Services** — persistence, context, security/policy, sandbox coordination, skills, MCP, memory, artifacts, delegation, evaluation integration.
+2. **Pluggable Platform Services** — persistence, context, security/policy, sandbox coordination, skills, MCP, memory, artifacts, evaluation integration.
 3. **Infrastructure Adapters** — concrete provider transports, durable stores, isolated executors, external service integrations, with dependencies pointing inward toward contracts.
 
 The proposed distributable Python packages are `agent-harness-core`, `agent-harness-extensions`, and `agent-harness-evals`. `agent-harness-core` MUST NOT import the other two. Infrastructure adapters live inside extensions or separately installable add-ons; they are **not** a mandatory fourth distribution. External applications compose capabilities, rather than modifying the kernel.
@@ -34,7 +34,7 @@ The proposed distributable Python packages are `agent-harness-core`, `agent-harn
 | DOC-011 | Platform | `03-platform/SECURITY_AND_GOVERNANCE.md` | Identity, authorization, isolation and trust boundaries | Draft — awaiting approval |
 | DOC-012 | Platform | `03-platform/SANDBOX_AND_INFRASTRUCTURE_ADAPTERS.md` | Process and container execution, transports, stores | Draft — awaiting approval |
 | DOC-013 | Platform | `03-platform/PERSISTENCE_MEMORY_AND_ARTIFACTS.md` | Storage, durable memory, artifacts and provenance | Draft — awaiting approval |
-| DOC-014 | Platform | `03-platform/SKILLS_MCP_AND_SUBAGENTS.md` | Optional skills, MCP and delegated runs | Draft — awaiting approval |
+| DOC-014 | Platform | `03-platform/SKILLS_AND_MCP.md` | Optional skills and MCP integration | Draft — awaiting approval |
 | DOC-015 | Quality | `04-quality/EVALUATION_AND_TEST_STRATEGY.md` | Unit/integration/security evals and A/B tests | Draft — awaiting approval |
 | DOC-016 | Quality | `04-quality/OBSERVABILITY_AND_OPERATIONS.md` | Telemetry, supportability, resource limits, recovery | Draft — awaiting approval |
 | DOC-017 | Quality | `04-quality/APPLICATION_INTEGRATION_GUIDE.md` | RAG, coding, workflow and SRE application composition | Draft — awaiting approval |
@@ -89,3 +89,5 @@ The original documents refer to `IMPLEMENTATION_PLAN.md` and **19 ADRs**; these 
 - Prefer first-principles Python orchestration rather than a required high-level agent framework. Revisit blanket dependency prohibitions with documented rationale.
 - Keep evals independent of production runtime and publish measurements with reproducible methodology.
 
+
+**Scope decision:** ADR-014 removes built-in subagent/delegation orchestration. FR-013 and EXT-003 are retired identifiers. VIS-016 was removed; its identifier is intentionally not reassigned.

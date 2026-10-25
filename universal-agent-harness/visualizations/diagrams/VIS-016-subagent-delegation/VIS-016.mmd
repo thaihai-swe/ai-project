@@ -1,7 +1,0 @@
-flowchart TD
- P[Parent run] --> G[Delegation policy and budget gate]
- G --> CH[Child run with narrower scopes]
- CH --> CT[Child context and tools]
- CH --> REP[Bounded structured result]
- REP --> P
- P -.cancellation propagates.-> CH

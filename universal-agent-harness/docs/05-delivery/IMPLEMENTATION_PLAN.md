@@ -31,7 +31,6 @@ Build vertical slices with mock-provider-first tests. Every implementation ticke
 | INF-003 | P07 | Interop | MCP stdio + modern streamable HTTP, tool catalog | protocol fixture, disconnect, schema spoofing |
 | INF-004 | P07 | Skills | skill discovery, precedence and lazy loading | skill trust/content sanitization |
 | INF-005 | P07 | Memory | scoped durable memory, retention and delete semantics | cross-session scope and source expiry |
-| EXT-003 | P08 | Subagents | delegated scopes, isolated context and shared budget limits | no escalation, cancellation propagation |
 | OPS-001 | P08 | Telemetry | trace/span IDs, redaction, exporter protocols, operational metrics | no secrets in telemetry, correlation |
 | OPS-002 | P08 | Runbooks | incident response, maintenance and rollback | tabletop and simulated failure drill |
 | EVAL-001 | P01–P09 | Mock and fixtures | offline deterministic provider and tool simulation | zero-token CI |

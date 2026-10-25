@@ -65,7 +65,7 @@ Use a tagged extension family for future blocks, not arbitrary dicts whose field
 
 ## 4. Roles, precedence and trust lattice
 
-**Instruction authority** is distinct from **content provenance**. Proposed priority order: trusted host/system policy → trusted application/developer policy → authenticated user requests (subject to higher policy) → model-generated plans and all external content (data only). This is a host policy model, not a claim that every provider exposes identical role ordering. A delegated subagent inherits an explicitly narrowed authority; it does not gain its own higher privileges.
+**Instruction authority** is distinct from **content provenance**. Proposed priority order: trusted host/system policy → trusted application/developer policy → authenticated user requests (subject to higher policy) → model-generated plans and all external content (data only). This is a host policy model, not a claim that every provider exposes identical role ordering.
 
 Recommended labels: `TRUSTED_HOST`, `AUTHENTICATED_USER`, `TRUSTED_SERVICE_DATA`, `UNTRUSTED_EXTERNAL`, `MODEL_GENERATED`. They are classifications, not an automatic numeric permission ranking. `TRUSTED_SERVICE_DATA` may still contain malicious or stale text. Derived summaries inherit the most restrictive source markings and access scope, regardless of which model generated them. A content source cannot self-declare a higher trust label.
 

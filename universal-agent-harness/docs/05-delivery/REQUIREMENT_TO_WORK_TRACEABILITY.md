@@ -12,7 +12,7 @@ The normative 20 documents and accepted ADRs remain the authoritative sources. T
 | DOC-011 + ADR-006 | fail-closed policy and approvals | SEC-001–002 | G03 | adversarial auth |
 | DOC-012 | sandbox and infrastructure boundaries | INF-001–002 | G07 | isolation/adapter tests |
 | DOC-013 | memory, persistence, artifacts | INF-002, INF-005 | G07 | retention and tenancy |
-| DOC-014 | MCP, skills, subagents | INF-003–004, EXT-003 | G07–08 | protocol/delegation |
+| DOC-014 | MCP and skills | INF-003–004 | G07 | protocol compatibility, instruction trust, authorization |
 | DOC-015 | evaluation design | EVAL-001–003 | G09 | reproducible reports |
 | DOC-016 | observability | OPS-001–002 | G08 | telemetry/runbook drills |
 | DOC-017 | multi-domain interoperability | APP-001–004 | G10 | scenario fixtures |

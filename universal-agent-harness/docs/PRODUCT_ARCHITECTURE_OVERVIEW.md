@@ -39,7 +39,7 @@ The kernel must start with **zero domain tools** and no mandatory Git, shell, ve
 
 ## 4. Pluggable platform services (`agent-harness-extensions`)
 
-Optional services include context assembly/compaction, durable journaling, long-term memory, artifacts and provenance, permission-decision policy engines, interactive approvals, capability catalogs, skills, MCP, subagents and orchestration services. Installation of an extension does not mean automatic initialization or privilege.
+Optional services include context assembly/compaction, durable journaling, long-term memory, artifacts and provenance, permission-decision policy engines, interactive approvals, capability catalogs, skills, MCP and operational services. Installation of an extension does not mean automatic initialization or privilege.
 
 ## 5. Infrastructure adapters
 
@@ -95,7 +95,7 @@ sequenceDiagram
 |---|---|---|
 | RAG | Retrieval, reranking, provenance, citation checks, tenant-aware data access | Same run/tool/event lifecycle without shell or Git |
 | Coding | Filesystem, Git, search, test runner, sandbox, diff artifacts | Bounded inspect/edit/test loop and cancellation |
-| Research | Web/browser tools, evidence, artifacts, limited delegation | Reproducible multi-step investigation |
+| Research | Web/browser tools, evidence, artifacts, tool-scoped execution | Reproducible multi-step investigation |
 | DevOps/SRE | Telemetry, runbooks, approvals, locked-down execution | Permissioned diagnostic/remediation steps |
 | Enterprise workflow | External business APIs, approval, durable journal, reconciler | Recoverable effectful work with auditable state |
 
@@ -124,7 +124,7 @@ sequenceDiagram
 
 - DOC-001–004: product vision, PRD, architecture, ADRs.
 - DOC-005–008: kernel behavior, APIs, run states, context.
-- DOC-009–014: extensions, tool scheduling, security, sandboxes, persistence, skills/MCP/subagents.
+- DOC-009–014: extensions, tool scheduling, security, sandboxes, persistence, skills/MCP.
 - DOC-015–017: evaluation, operations, application integration.
 - DOC-018–020: roadmap, implementation plan (documentation only), release compatibility.
 

@@ -7,7 +7,7 @@ flowchart TB
  LOOP["Agent Loop & State Machine"] PROVIDER["Model Provider Contracts"] DISPATCH["Tool Dispatch & Policy Gate"] ID["Run / Session Identity"] EVENTS["Typed Events & Streaming"] STEER["Steering & Cancellation"] CFGCON["Configuration Contracts + Immutable Run Snapshot Reference"]
  end
  subgraph S["Pluggable Platform Services — agent-harness-extensions"]
- CTX[Context] MEM[Memory] PERSIST[Persistence] POLICY["Security Policy"] CAT["Tool Catalog"] SKILL[Skills] MCP[MCP] SUB[Subagents] ART[Artifacts] COMPACT[Compaction] APPROVE[Approval] SCHED[Scheduling]
+ CTX[Context] MEM[Memory] PERSIST[Persistence] POLICY["Security Policy"] CAT["Tool Catalog"] SKILL[Skills] MCP[MCP] ART[Artifacts] COMPACT[Compaction] APPROVE[Approval] SCHED[Scheduling]
  CFG["Shared Configuration Management: Resolver + Capability Registry + Capability/Plugin Registry + Prompt Management"]
  end
  subgraph A["Infrastructure Adapters"]
