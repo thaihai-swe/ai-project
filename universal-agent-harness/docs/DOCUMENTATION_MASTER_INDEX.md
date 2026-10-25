@@ -129,3 +129,6 @@ DOC-007 now specifies journal transactions, fenced leases, checkpoint integrity,
 ## v0.7.0 milestone — DOC-008
 
 DOC-008 now owns the candidate normative context/message/provenance specification and 24 future acceptance scenarios. 13 related documents contain explicitly labeled reconciliation notes. No stable public schema is silently approved; DOC-006 sign-off remains required. See `reviews/DOC008_CONTEXT_RECONCILIATION_v0.7.0.md`. Remaining authoring target: DOC-009 extension and plugin system. Implementation remains on hold.
+
+## Consolidated design release v0.8.0
+The latest uploaded archive was missing DOC-018–020; proposed replacements were drafted under `05-delivery/`. This is not recovery of missing historical originals. See `adr/DECISION_REGISTER_v0.8.0.md`, `reviews/DESIGN_CONSOLIDATION_v0.8.0.md`, and `visualizations/VISUALIZATION_MASTER_PLAN.md`. Twenty editable Mermaid views exist, all design candidates. Formal approval and source implementation verification remain outstanding.

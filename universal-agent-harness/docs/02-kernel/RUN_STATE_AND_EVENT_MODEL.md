@@ -279,3 +279,9 @@ Metrics to define: checkpoint/commit latency, journal failures, lease conflicts,
 | DOC-015 Evals | Fault-injection DR-01..DR-24, recovery test cases |
 | DOC-016 Observability | Recovery and replay measurements without sensitive payloads |
 | DOC-020 Compatibility | Journal migrations, schema versions, cursor/event contract evolution |
+
+## v0.8.0 consolidation — recommended ordering and replay resolution (pending approval)
+- Public subscription proposes `CursorGapFrame` rather than a thrown cursor-gap exception; `subscribe()` is observational, `resume()` is executable.
+- Authoritative events are emitted to subscribers only after journal commit, with one monotonic per-run sequence. Transient text deltas/progress are live-only by default and must never be used as durability evidence.
+- Durable model request preflight records `attempt_id`, context-manifest digest, authorization/config version and intent before external provider dispatch.
+- A worker that acquires an expired lease must validate fencing epoch before any further authoritative append. Ambiguous external effects suspend in reconciliation rather than being repeated.

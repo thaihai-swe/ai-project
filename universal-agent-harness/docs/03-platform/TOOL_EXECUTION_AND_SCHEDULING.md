@@ -65,3 +65,7 @@ External writes require stable idempotency keys or a reconciliation plan. Retry 
 - [ ] API owner checks consistency with DOC-006 and other cross-references.
 - [ ] Engineering owner supplies tests or implementation evidence for claims of completion.
 - [ ] Document status changed to Approved only after explicit review.
+
+## Consolidation addendum — dispatch and concurrency (v0.8.0)
+The kernel must validate schema, bind trusted principal/scope, authorize the requested effect, resolve approval, and only then dispatch. Tool effect descriptors must include `READ`, `WRITE`, `EXTERNAL_EFFECT`, or `UNKNOWN`, with resource/concurrency keys and retry safety classification. Unknown is treated as effectful. Parallelism is permitted only for compatible resource keys and policies; a read-only label is not itself proof of safety. A durable external effect requires committed intent before dispatch; after an ambiguous failure the outcome is `UNCERTAIN` and requires reconciliation or operator intervention. Tool output is untrusted data even if a tool implementation is trusted.
+**Negative tests:** duplicate dispatch after crash, preflight mutated arguments, concurrent writes to same resource, approval reuse, misleading read-only tool, tool output prompt injection.

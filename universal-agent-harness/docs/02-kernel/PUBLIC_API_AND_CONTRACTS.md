@@ -331,3 +331,9 @@ Adapters implement **ports**, not kernel subclasses: Provider, ContextBuilder, T
 | DOC-009 | Plugin registration/versioning per run scoped | Define installation/trust distribution manifest later |
 | DOC-020 | Public compatibility tiers and event schema major/minor | Formalize deprecation window and compatibility matrix |
 
+## v0.8.0 consolidation — recommended contract clarifications (pending approval)
+- `subscribe(run_id, cursor)` proposes a stream of `EventFrame | CursorGapFrame | HeartbeatFrame`. A cursor gap contains oldest retained and latest committed positions and a snapshot recovery reference. It is not a state-machine transition. This replaces the previously undecided exception-versus-frame alternative if approved.
+- `resume(run_id, ...)` is exclusively a command to restart eligible suspended durable execution, not to reconnect observers.
+- Events are scoped to authenticated principal/tenant; reconnect and replay require reauthorization.
+- Canonical `AgentMessage` and `MessageBlock` discriminators are versioned, but their complete public field list remains pending a dedicated schema sign-off.
+- All return types and event names defined earlier remain authoritative unless this pending proposal is approved and normatively incorporated.

@@ -234,3 +234,6 @@ Exactly one authoritative `run_finished` record is committed for each terminal r
 | DOC-007 Run/Event | Journal/replay/checkpoint semantics implement transitions without weakening them. |
 | DOC-010 Tool Execution | Tool attempt states and effect taxonomy remain separate from run states. |
 | DOC-011 Security | Fail-closed authorization, scoped approval and no bypass by hooks/tools. |
+
+## v0.8.0 consolidation — no new lifecycle states
+The 13 canonical states remain unchanged. A cursor gap is subscriber transport state, not run state; transient provider deltas are not completion evidence. `RECOVERING` must verify checkpoint/journal integrity, lease fencing and unresolved effects before returning to execution. A durable model call may start only after committing its attempt/context manifest and relevant intent. Failure to persist or authorize must not dispatch an external operation.

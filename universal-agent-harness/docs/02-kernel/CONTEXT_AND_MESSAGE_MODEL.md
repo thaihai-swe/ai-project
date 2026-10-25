@@ -236,3 +236,10 @@ No exactly-once provider invocation or external effect guarantee is asserted. Th
 6. **P1: Token estimation.** Select allowed tokenizer/heuristic strategies and provider error recovery policy (DOC-006/DOC-012).
 7. **P1: Lossy media translation.** Approve optional multimodal degradation and transparency rules with provider owners.
 8. **P1: Cache optimization measurements.** Define metrics before claiming improvements, replacing legacy hard-coded savings targets with measured data.
+
+## v0.8.0 consolidation — projection invariants (pending approval)
+- Context projection is a derived view; an unchanged source cannot be omitted from a stateless request merely because a hash matches an earlier request.
+- Every source span carries origin/trust/classification and resolvable evidence/artifact pointer subject to authorization and retention.
+- Prompt caching is optimization only, never a substitute for actual model-visible context.
+- The projected context digest, message references and model attempt ID must be journal-associated before durable dispatch.
+- A proposed typed content schema requires standalone contract/schema review before API freeze.

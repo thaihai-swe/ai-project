@@ -47,3 +47,7 @@ Malicious skill frontmatter requesting privileged tools, MCP schema mutation, tr
 - [ ] API owner checks consistency with DOC-006 and other cross-references.
 - [ ] Engineering owner supplies tests or implementation evidence for claims of completion.
 - [ ] Document status changed to Approved only after explicit review.
+
+## Consolidation addendum — delegated capability controls (v0.8.0)
+SKILL.md instructions and external MCP metadata are untrusted configuration inputs until origin and permissions are validated. Loading a skill may request capabilities, but cannot grant them. MCP discovery returns descriptors subject to allowlists, trust review and runtime authorization. Each child agent receives a separately scoped identity, bounded token/tool budget and explicit parent-child relationship. Child permissions are a strict subset of parent permissions unless an authenticated independent principal separately authorizes escalation. Cancellation propagates to descendants and unresolved child effects are recorded.
+**Negative tests:** recursive spawn limits, forged skill frontmatter, MCP schema mutation, child privilege escalation, orphaned child after parent cancel.
