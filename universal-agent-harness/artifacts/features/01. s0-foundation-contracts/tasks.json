@@ -1,0 +1,162 @@
+{
+  "source": "tasks.md",
+  "generated_at": "2026-10-25T23:44:42",
+  "errors": [],
+  "task_count": 8,
+  "tasks": [
+    {
+      "id": "T-001",
+      "header": "- [x] T-001 Core-only package skeleton and import gate",
+      "status": "Done",
+      "done": true,
+      "depends": [],
+      "evidence": [
+        "`PYTHONPATH=packages/agent-harness-core/src uv run --no-project --offline --python .venv/bin/python python -m unittest tests.architecture.test_core_import_boundary -v` passes and core imports without extensions or evals. Package metadata records CPython 3.12+ and the build-only backend.",
+        "CPython 3.12.14 offline unittest passed both architecture checks (2 tests); parsed all three package metadata files and confirmed requires-python >=3.12, empty runtime dependencies, and setuptools.build_meta.",
+        "CPython 3.15.1 uv-venv architecture checks passed; the isolated subprocess blocks and exercises socket denial before importing core, then confirms extensions/evals remain unloaded."
+      ],
+      "acceptance_criteria": [
+        "AC-006",
+        "AC-007"
+      ]
+    },
+    {
+      "id": "T-002",
+      "header": "- [x] T-002 Core-only factory and deny-all default",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-001"
+      ],
+      "evidence": [
+        "`PYTHONPATH=packages/agent-harness-core/src uv run --no-project --offline --python .venv/bin/python python -m unittest tests.contracts.test_public_api tests.unit.test_policy -v` passes with no provider credentials or network calls; a missing policy resolves to deny-all and the API exposes `start(RunInput) -> RunReceipt` separately from subscription/query/control methods.",
+        "CPython 3.12.14 offline unittest passed the public API and policy contracts (4 tests); direct HarnessConfig creates a runtime with DenyAllPolicy, the typed API keeps start/query/subscription/control/resume separate, and ephemeral resume raises ResumeUnsupported.",
+        "CPython 3.15.1 uv-venv review check passed seven public API/policy tests; PolicyEngine and DenyAllPolicy return typed PolicyDecision values, and RunInput uses tuple text parts plus copied immutable safe-scalar metadata.",
+        "CPython 3.15.1 uv-venv check passed nine public API/policy tests; RunInput rejects string-as-capabilities, non-safe metadata values, more than 64 metadata entries, and serialized metadata over 4096 UTF-8 bytes."
+      ],
+      "acceptance_criteria": [
+        "AC-001",
+        "AC-002"
+      ]
+    },
+    {
+      "id": "T-003",
+      "header": "- [x] T-003 Host-owned run/session identity",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-002"
+      ],
+      "evidence": [
+        "`PYTHONPATH=packages/agent-harness-core/src uv run --no-project --offline --python .venv/bin/python python -m unittest tests.unit.test_identity -v` passes; forged user content/metadata leaves principal and tenant unchanged, and repeated fixed IDs/clocks yield repeatable observations.",
+        "CPython 3.12.14 offline identity unittest passed (2 tests): forged content/metadata did not change the host Principal, fixed ID sources repeated the same opaque run/session IDs, and the prepared configuration snapshot remained bound to RunIdentity.",
+        "CPython 3.15.1 uv-venv review check passed both identity tests; RunIdentity accepts only host Principal and EffectiveConfig, binds a config snapshot to its generated run_id, and rejects empty host session IDs.",
+        "CPython 3.15.1 uv-venv identity check passed three tests; malformed or empty host subject/tenant claims, string-as-scope input, and non-string attributes reject, while claim mappings are copied and immutable."
+      ],
+      "acceptance_criteria": [
+        "AC-003",
+        "AC-004"
+      ]
+    },
+    {
+      "id": "T-004",
+      "header": "- [x] T-004 Immutable effective configuration and validation",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-003"
+      ],
+      "evidence": [
+        "`PYTHONPATH=packages/agent-harness-core/src uv run --no-project --offline --python .venv/bin/python python -m unittest tests.unit.test_configuration tests.unit.test_policy -v` passes for invalid configuration, immutability, equivalent digests, secret redaction, no profile ID, and run binding.",
+        "CPython 3.12.14 offline configuration/policy unittest passed (5 tests): invalid values reject; nested values are frozen; insertion-order and list/tuple-equivalent inputs hash equally; SecretRef output is redacted; EffectiveConfig has no profile identity and rejects rebinding to a different run.",
+        "CPython 3.15.1 uv-venv review check passed five configuration tests. EffectiveConfig freezes and validates direct construction, computes its digest internally, and rejects plaintext values under secret-bearing keys; secret refs remain redacted in serialized output.",
+        "CPython 3.15.1 uv-venv configuration check passed five tests; plaintext values under openai_api_key, client_secret, and token are rejected, while SecretRef values serialize redacted.",
+        "CPython 3.15.1 uv-venv configuration tests pass; plaintext values and nested containers under credentials, api_key, and camel-case clientSecret reject unless supplied as SecretRef."
+      ],
+      "acceptance_criteria": [
+        "AC-001",
+        "AC-004"
+      ]
+    },
+    {
+      "id": "T-005",
+      "header": "- [x] T-005 [P] Capability descriptor contract without activation",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-001"
+      ],
+      "evidence": [
+        "`PYTHONPATH=packages/agent-harness-core/src uv run --no-project --offline --python .venv/bin/python python -m unittest tests.contracts.test_capabilities -v` passes; descriptor construction has no activation/authorization side effect and requires no registry.",
+        "CPython 3.12.14 offline capability contract unittest passed (3 tests): descriptors express validated identity/version/capability/dependency/compatibility data, provider requirements remain declarative, invalid IDs/version bounds/self-dependencies reject, and values expose no activation/authorization operation.",
+        "CPython 3.15.1 uv-venv review check passed all three capability tests; strings cannot be misread as collections of characters, provider requirements accept only X.Y.Z or MAJOR.x, and malformed descriptor/version inputs reject."
+      ],
+      "acceptance_criteria": [
+        "AC-005"
+      ]
+    },
+    {
+      "id": "T-006",
+      "header": "- [x] T-006 Deterministic and network-free S0 contract suite",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-004",
+        "T-005"
+      ],
+      "evidence": [
+        "`PYTHONPATH=packages/agent-harness-core/src uv run --no-project --offline --python .venv/bin/python tests/run_s0.py` passes with network disabled and credentials absent; repeated runs with fixed IDs/clocks report the same contract outcomes.",
+        "Two CPython 3.12.14 offline runs passed the full discovered suite (17 tests each) with socket denial and an empty provider environment.",
+        "Two CPython 3.15.1 uv-venv runs passed the full JSON gate (20 tests each, identical summaries); a shared DeterministicProvider and deterministic_config fixture are consumed by public API contract tests.",
+        "Final CPython 3.15.1 uv-venv gate passed 22 tests with OPENAI_API_KEY=probe in the parent process; the runner cleared it, network was disabled, and provider_environment_isolated was true."
+      ],
+      "acceptance_criteria": [
+        "AC-006",
+        "AC-007",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-001"
+      ]
+    },
+    {
+      "id": "T-007",
+      "header": "- [x] T-007 JSON result runner and final public exports",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-006"
+      ],
+      "evidence": [
+        "`PYTHONPATH=packages/agent-harness-core/src uv run --no-project --offline --python .venv/bin/python tests/run_s0.py` emits a machine-readable JSON summary with zero failures and exits successfully; an injected failing test produces a nonzero exit and JSON failure count.",
+        "CPython 3.15.1 uv-venv gate passed 20 tests with zero failures; package-root imports expose ContentParts and PolicyDecision; injected failure yields valid JSON with failure_count=1 and exit 1. Network denial and empty environment wrap test discovery/import and execution.",
+        "Final CPython 3.15.1 uv-venv gate passed 22 tests with OPENAI_API_KEY=probe in the parent process; the runner cleared it and reported provider_environment_isolated=true. Importing the runner bootstrap left agent_harness_core unloaded before isolation. Injected failure still produced JSON failure_count=1 and exit 1."
+      ],
+      "acceptance_criteria": [
+        "AC-007",
+        "AC-005"
+      ]
+    },
+    {
+      "id": "T-008",
+      "header": "- [x] T-008 CI invocation of the S0 offline gate",
+      "status": "Done",
+      "done": true,
+      "depends": [
+        "T-007"
+      ],
+      "evidence": [
+        "The same venv-backed offline gate emits zero-failure JSON locally; the workflow uploads `s0-result.json` even on failure and propagates the gate's nonzero exit for test or import-boundary failures.",
+        "CPython 3.15.1 uv-venv gate passed locally (22 tests; zero failures); workflow YAML parsed and configures Python 3.15.1, venv-local setuptools, offline gate invocation, pipefail, and upload of `s0-result.json` on success or failure. GitHub-hosted CI itself has not run in this workspace.",
+        "Restored ; Ruby YAML parsing confirms Python 3.15.1, venv-local setuptools provisioning, offline gate execution, pipefail, and JSON artifact upload. Final CPython 3.15.1 uv-venv gate passed 22 tests (zero failures) with network/credential isolation, and failure injection returned exit 1 with failure_count=1. GitHub-hosted CI itself has not run in this workspace.",
+        "Restored .github/workflows/s0-offline.yml; Ruby YAML parsing confirms Python 3.15.1, venv-local setuptools provisioning, offline gate execution, pipefail, and JSON artifact upload. Final CPython 3.15.1 uv-venv gate passed 22 tests (zero failures) with network/credential isolation, and failure injection returned exit 1 with failure_count=1. GitHub-hosted CI itself has not run in this workspace."
+      ],
+      "acceptance_criteria": [
+        "AC-006",
+        "AC-007"
+      ]
+    }
+  ],
+  "markdown_hash": "33f7b06f0e3f2d52331fa3052c8132302c26c1b77136eaf4741bd21e6e533320"
+}

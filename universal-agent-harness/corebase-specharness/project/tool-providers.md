@@ -1,0 +1,87 @@
+---
+providers:
+  review:
+    active: none
+    mode: optional
+  code-intelligence:
+    active: none
+    mode: optional
+---
+
+# Tool Providers
+
+CoreBase SpecHarness routes specialized work through optional local tool providers. The installer does not install, authenticate, index, or enable providers. An adopter explicitly selects a provider after setup. Providers remain optional (`mode: optional`) and disabled (`active: none`) by default.
+
+CoreBase SpecHarness supports its provider registry and recorded adapter outcomes. Provider installation, credentials, model selection, MCP setup, vendor output, and vendor availability remain adopter/vendor responsibilities.
+
+## Why providers are opt-in by default
+
+- **Zero hard dependencies**: The base CoreBase SpecHarness runtime requires only Python 3.10+ and standard tools. It works immediately without requiring npm, global node binaries, external provider accounts, or API keys.
+- **Independent manual review**: `/harness-verify` reviews standards and spec alignment. External tools are optional.
+- **Adopter control**: Repositories select providers for explicit commands.
+
+## Configuration
+
+- `providers.review.active`: review provider ID, normally `open-code-review` or `none` (default: `none`).
+- `providers.code-intelligence.active`: code intelligence provider ID, such as `gitnexus`, `codebase-memory-mcp`, or `none` (default: `none`).
+- `mode`:
+  - `optional` (default): records unavailable providers as `deferred`.
+  - `required`: reports an unavailable or failed provider command as `failed`. It does not change manual closeout.
+
+Provider IDs and supported local actions are listed in `corebase-specharness/references/tool-providers-registry.json`.
+
+## Review provider (OpenCodeReview)
+
+### 1. Opt-in setup
+
+Install OpenCodeReview:
+
+```bash
+npm install -g @alibaba-group/open-code-review
+```
+
+Choose an operating mode:
+- **Mode A (OCR-managed LLM)**: Configure provider credentials (`ocr config provider` and `ocr config model`).
+- **Mode B (Delegation mode)**: Zero external OCR API keys required. The host agent drives the review using deterministic boundaries from `ocr delegate preview` and rules from `ocr delegate rule`.
+
+### 2. Enable in this project
+
+Set the active provider in this file's frontmatter:
+
+```yaml
+providers:
+  review:
+    active: open-code-review
+    mode: optional # use "required" to fail explicit provider commands
+```
+
+### 3. Usage
+
+- Check provider status: `python3 corebase-specharness/scripts/core/cli.py provider-check --category review --json`
+- Manual diff review: `ocr review --audience agent` (or `ocr review --audience agent --from <base> --to <head>` for branch range)
+- Review guide and detailed rules: `corebase-specharness/project/providers/open-code-review.md`.
+
+## Code intelligence providers
+
+Setup and capability maps:
+
+- OpenCodeReview: `corebase-specharness/project/providers/open-code-review.md`
+- GitNexus: `corebase-specharness/project/providers/gitnexus.md`
+- codebase-memory-mcp: `corebase-specharness/project/providers/codebase-memory-mcp.md`
+
+```bash
+npm install -g gitnexus
+gitnexus analyze && gitnexus setup
+```
+
+The codebase memory MCP provider can be configured through its own MCP integration and indexed with `codebase-memory-mcp index <repository>`.
+
+Use capability intents rather than provider-specific names: concept exploration, symbol context, upstream/downstream impact, changed-symbol detection, and safe rename. GitNexus and codebase-memory MCP semantic queries run through their own agent/MCP integrations; `python3 corebase-specharness/scripts/core/cli.py provider-run --category code-intelligence --action refresh` only runs a declared local refresh action.
+
+## Adding a provider
+
+1. Add the provider to `corebase-specharness/references/tool-providers-registry.json`.
+2. Add setup and capability mapping guidance under `corebase-specharness/project/providers/<id>.md`.
+3. Add registry validation and an argv-safe local action to the provider handler when execution is required.
+4. Document whether the provider is optional or required and its failure behavior.
+5. Check the provider with `provider-check` and run the installer dry-run before shipping.

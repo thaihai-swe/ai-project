@@ -1,0 +1,71 @@
+---
+id: skill-spec-tasks
+name: spec-tasks
+description: "Turn an approved technical design into a sequenced, traceable, executable task graph using canonical T-NNN IDs."
+tags: ['spec', 'planning', 'tasks']
+triggers: ['task', 'breakdown', 'estimate', 'milestone']
+---
+# Spec Tasks
+
+## At a Glance
+
+| | |
+|---|---|
+| **Reads** | `code-design.md`, `spec.md`, `plan.md`, `status.md` |
+| **Writes** | Required: `tasks.md`. Optional: `status.md` (`TaskPlanning` → `PlanApproved`) |
+| **Key CLI** | `python3 corebase-specharness/scripts/core/cli.py skill-enter --skill spec-tasks --feature <slug>`, `python3 corebase-specharness/scripts/core/cli.py task-check --feature <slug>`, `python3 corebase-specharness/scripts/core/cli.py skill-exit --skill spec-tasks --feature <slug> --handoff spec-implement` |
+| **Handoff** | `/spec-implement` |
+| **Session** | `.corebase-specharness/sessions/<slug>/session.md` |
+
+## Overview
+
+Convert `plan.md` into `tasks.md`: `T-NNN` nodes, `Covers: AC-*`, `Depends on: T-NNN`, then lock `PlanApproved`. Each task is a tracer bullet — a narrow complete path, not a layer-only slice. Use for executable breakdown from approved `plan.md`, or to re-sequence after a design change.
+
+## Execution Modes & Profiles
+
+| Mode | Condition | Output |
+|---|---|---|
+| `mvp-first` | Multi-story; default | P1 story before P2; review each story |
+| `incremental` | Sequential / coupled slices | P1 → P2 → P3 → Polish |
+| `parallel-team` | Clean subsystem boundaries | Setup first, then concurrent story tasks |
+
+## Step-by-Step Execution Workflow
+
+1. **Pre-flight**:
+   - `python3 corebase-specharness/scripts/core/cli.py skill-enter --skill spec-tasks --feature <slug> --intent "<request>"`.
+   - Pass `--full` only when reloading. See `skills/_shared/context-protocol.md`.
+   - Confirm `plan.md` exists. Do not hand-edit `- Phase:`.
+
+2. **Breakdown**:
+   - Create `tasks.md` via `references/tasks-template.md`.
+   - Vertical tracer-bullet slices with end-to-end verifiable behavior.
+   - Wide mechanical refactors use expand–contract: (1) add new beside old, (2) migrate call sites in batches, (3) delete old last.
+   - Moderate/Complex: group under Setup, US1/P1, US2/P2, Polish.
+   - Each task: `T-001` IDs (never `TASK-*`); goal; module-map paths; expected observation; `Covers: AC-*`; `Depends on: T-NNN`; 2–4 hour target.
+
+3. **Traceability**:
+   - Every `AC-*` maps to ≥1 task.
+   - Check granularity: one vertical slice per task; blocking edges only when necessary.
+
+4. **Graph validation**:
+   - `python3 corebase-specharness/scripts/core/cli.py task-check --feature <slug>` — zero cycles, valid IDs.
+   - Record first ready task under `## Resume Notes`.
+   - Optional: `python3 corebase-specharness/scripts/core/cli.py task-start/task-done/task-block --feature <slug> --task <T-NNN>`.
+
+5. **Ready & handoff**:
+   - Apply `../spec-plan/references/definition-of-ready.md`.
+   - Mark `Plan approved` `[x]`, then `python3 corebase-specharness/scripts/core/cli.py skill-exit --skill spec-tasks --feature <slug> --handoff spec-implement`.
+
+## Anti-Patterns & Red Flags
+
+- `TASK-001` instead of `T-001`.
+- Inventing architecture during breakdown.
+- Tasks without `Covers: AC-*`.
+- Fake `[P]` on tasks that share mutable files.
+
+## Core Rules
+
+- IDs MUST be `T-NNN`.
+- No spec re-opening.
+- Graph MUST pass `task-check`.
+- Every task MUST name an observable completion result.
