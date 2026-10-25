@@ -4,7 +4,7 @@ edge [color="#91A2B6", arrowsize=0.68, penwidth=1.45, fontname="DejaVu Sans", fo
 
 label="02  |  UNIVERSAL AGENT KERNEL — INTERNAL ARCHITECTURE";
 call [label="CALLERS  |  CLI · SDK · Web UI · Automation", fillcolor="#F1F5F9",width=8.4];
-resolve [label="PRE-RUN ASSEMBLY (extension services)\nResolve profile inheritance + provider selections + policy constraints\nAuthorize capabilities; freeze effective config, manifest and digest",fillcolor="#F2ECFF",color="#B8A3DB",width=8.4];
+resolve [label="PRE-RUN ASSEMBLY (extension services)\nResolve developer config + providers + policy constraints\nAuthorize capabilities; freeze effective config, manifest and digest",fillcolor="#F2ECFF",color="#B8A3DB",width=8.4];
 subgraph cluster_core {label="AGENT RUNTIME  |  agent-harness-core";style="rounded,filled";bgcolor="#E8F2FF";color="#93BFF5";margin=18;
 run [label="Run Controller\nRun identity · resolved config reference",fillcolor="#D6E8FF"];
 state [label="13-state lifecycle\nSteering · cancellation"];

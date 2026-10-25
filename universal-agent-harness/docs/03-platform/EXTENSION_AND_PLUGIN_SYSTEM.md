@@ -33,7 +33,7 @@ A manifest describes requested scopes; it never grants them. The host must indep
 
 ## 4. Tool discovery
 
-`tool_search` and `skill` are optional application-level meta-tools. Search returns bounded descriptors; mounting tools modifies only the requesting run/profile scope. Version and permission changes invalidate provider schema caches as required.
+`tool_search` and `skill` are optional application-level meta-tools. Search returns bounded descriptors; mounting tools modifies only the requesting run and developer-authorized capability scope. Version and permission changes invalidate provider schema caches as required.
 
 ## 5. Isolation and secrets
 

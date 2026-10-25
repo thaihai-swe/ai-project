@@ -6,7 +6,7 @@ flowchart TB
   REG["Capability / Plugin Registry<br/>available implementations + schemas"]
   RES["Single Configuration Resolver<br/>merge | validate | dependencies | provider selection"]
   AUTH["Authorize requested scopes<br/>fail closed"]
-  EFF["Immutable EffectiveConfig<br/>profile | provider versions | digest"]
+  EFF["Immutable EffectiveConfig<br/>capabilities | provider versions | digest"]
   INIT["Run initialization<br/>pinned snapshot"]
   ERR["Typed error / safe suspension"]
   PLAT -->|boundaries| RES

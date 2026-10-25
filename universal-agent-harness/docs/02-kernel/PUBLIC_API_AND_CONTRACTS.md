@@ -84,7 +84,7 @@ class AgentRuntime(Protocol):
     async def start(self, input: RunInput) -> RunReceipt: ...
     async def get_run(self, run_id: str, *, principal: Principal) -> RunSnapshot: ...
     def subscribe(self, run_id: str, *, principal: Principal,
-                  after_sequence: int = 0) -> AsyncIterator[AgentEvent]: ...
+                  after_sequence: int = 0) -> AsyncIterator[SubscriptionFrame]: ...
     async def steer(self, run_id: str, guidance: SteeringInput,
                     *, principal: Principal) -> CommandReceipt: ...
     async def cancel(self, run_id: str, *, principal: Principal,
@@ -107,6 +107,25 @@ class AgentRuntime(Protocol):
 | `resolve_approval` | Resolve exact pending approval with authorized principal and scope | Bound to approval/version/digest; reject expired, already resolved, or mismatched |
 
 **Design decision:** The previous `resume(run_id, after_sequence)` conflated **execution resume** and **event replay**. They are now separate operations. `subscribe(after_sequence)` replays observations; `resume(request_id)` restarts a safely suspended computation. A terminated run is never restarted in place; start a new run if necessary. `RunHandle` may be a thin convenience, not an alternate state owner.
+
+### Runtime composition (normative public factory contract)
+
+`make_runtime(config: HarnessConfig) -> AgentRuntime` is the sole canonical composition factory. The factory validates the supplied trusted provider, tool registry, context builder, policy engine, limits, optional journal and adapters; resolves any enabled optional capabilities into an immutable `EffectiveConfig`; and returns an `AgentRuntime` bound to those injected implementations. Invalid configurations raise a typed `ConfigurationError` **before** accepting a run. The factory does not create a principal, issue permission grants, download plugins implicitly or call a model. Run identity is provided on every `RunInput` by the authenticated host. The optional `AgentRuntime(...)` concrete class constructor is an internal implementation detail; do not document an independent conflicting public constructor. Runtime creation is synchronous and performs no asynchronous network activation; asynchronous plugin setup, if needed, is an explicit operation before factory completion.
+
+```python
+# Normative interface shape; pseudocode, not a shipped implementation.
+def make_runtime(config: HarnessConfig) -> AgentRuntime: ...
+```
+
+### Subscription frames (normative public discriminated union)
+
+`subscribe()` yields a `SubscriptionFrame` union, **never a bare `AgentEvent`**. Variants have mutually exclusive `kind` discriminators:
+
+- `EventFrame(kind="event", event: AgentEvent)` contains a committed authoritative event with a monotonically increasing per-run sequence. In durable mode events replay with stable `event_id` and `sequence`.
+- `GapFrame(kind="gap", requested_after: int, earliest_available_sequence: int, snapshot_sequence: int)` reports missing retained events. It has no event ID or authoritative sequence. On receiving a gap, the subscriber must obtain an authorized snapshot and resubscribe from an available cursor; the stream does not silently continue beyond the gap.
+- `SupplementFrame(kind="supplement", supplement_type: str, payload: SafePayload)` is an unsequenced, live-only observation, e.g. text delta or tool progress; it is neither journaled nor replayable and cannot be used as execution proof.
+
+For the initial baseline, model deltas and progress are live-only supplements, **not** durable `AgentEvent` entries. A deployment may optionally record a summary as a distinct, versioned authoritative event, but may not assign journal sequence numbers to ephemeral frames. All state transitions, effect outcomes, approvals and terminal facts needed for durable recovery remain authoritative events. A subscription whose requested cursor is greater than the last committed sequence fails with typed `InvalidCursor`; a cursor below the retention floor receives `GapFrame` first. Backpressure closes the subscription with a typed cursor-recovery signal rather than silently dropping authoritative events. Subscriber authorization and redaction follow DOC-011.
 
 ## 5. Inputs and receipts
 
@@ -231,13 +250,13 @@ class PolicyEngine(Protocol):
 | `run_started` | `profile`, `policy_ref` | One accepted run creation |
 | `run_state_changed` | `from`, `to`, `reason_code?` | Must represent legal DOC-005 transition; internal state events may be coalesced only if authoritative state reconstructible |
 | `model_step_started` | `model_step_id`, `provider_capability_ref` | Each model attempt |
-| `model_delta` | `model_step_id`, `content_kind`, `delta` | May be redacted/aggregated by subscription policy |
+| `model_delta` (reserved, not emitted as authoritative in v1) | `model_step_id`, `content_kind`, `delta` | v1 streaming uses unsequenced `SupplementFrame`; do not persist a fictitious event |
 | `model_step_finished` | `model_step_id`, `stop_reason`, `usage?` | No runnable partial tool arguments |
 | `tool_preflight` | `tool_call_id`, `tool_id`, `decision_class` | No raw secrets |
 | `approval_requested` | `approval_id`, `deadline`, `safe_summary` | Tied to exact canonical intent |
 | `approval_resolved` | `approval_id`, `decision`, `resolution_reason` | No grant reuse |
 | `tool_started` | `tool_call_id`, `tool_attempt_id`, `tool_id` | Only after grants and durable intent journal |
-| `tool_progress` | `tool_attempt_id`, `preview_ref` | Best effort; may be coalesced |
+| `tool_progress` (reserved, not emitted as authoritative in v1) | `tool_attempt_id`, `preview_ref` | v1 uses unsequenced `SupplementFrame` |
 | `tool_finished` | `tool_attempt_id`, `status`, `result_ref?` | `UNCERTAIN` distinct from ERROR |
 | `checkpoint_committed` | `checkpoint_ref`, `last_sequence` | Durable only |
 | `run_suspended` | `reason_code`, `resume_prerequisites` | Nonterminal durable |
@@ -246,11 +265,11 @@ class PolicyEngine(Protocol):
 | `capability_fallback` | `capability`, `strategy` | Only after opt-in and safe fallback |
 | `stream_gap` | `requested_after`, `earliest_available` | Stream control signal; not a persisted lifecycle event |
 
-**Event-contract distinction:** `stream_gap` is a **subscription control frame** rather than an `AgentEvent` with sequence, avoiding a fictitious durable record; all other listed types are run-event candidates. `tool_progress` may be delivered as a best-effort supplemental signal but must not break per-run authoritative ordering. Model delta retention may be configurable; DOC-007 must explain which events are persisted to guarantee replay, what cursor gaps mean, and how a final authoritative snapshot can reconstruct outcome.
+**Event-contract distinction:** `stream_gap` is a `GapFrame`, not an authoritative `AgentEvent`; `model_delta` and `tool_progress` are live-only `SupplementFrame` observations in v1. DOC-007 owns retention/recovery. Only persisted events consume authoritative per-run sequence numbers.
 
 ## 11. Subscriber behavior and event retention
 
-`after_sequence=0` requests all available events. Positive cursors request events with `sequence > after_sequence`. For a durable journal, if the sequence is outside retention, subscription emits an explicit `stream_gap` control result and caller uses `get_run()` plus a fresh available cursor; no silent skip. Stream termination (subscriber cancellation, network failure, server restart) does **not** imply `CANCELLED` or `FAILED`. Subscriptions must respect tenant authorizations and redact payloads. Bounded buffering/backpressure is required; overflow follows explicit gap/disconnect policy, never unbounded buffering.
+`after_sequence=0` requests all available events. Positive cursors request events with `sequence > after_sequence`. For a durable journal, if the sequence is outside retention, subscription yields a `GapFrame` and caller uses `get_run()` plus a fresh available cursor; no silent skip. Stream termination (subscriber cancellation, network failure, server restart) does **not** imply `CANCELLED` or `FAILED`. Subscriptions must respect tenant authorizations and redact payloads. Bounded buffering/backpressure is required; overflow follows explicit gap/disconnect policy, never unbounded buffering.
 
 ## 12. Public errors, outcomes and idempotency
 
@@ -348,6 +367,6 @@ Each resolved configuration includes: configuration schema version and digest, c
 
 ## Canonical direct-configuration SDK boundary
 
-`HarnessConfig` is the developer-supplied configuration contract. `EffectiveConfig` is the immutable, validated, redacted, run-bound result. `RunProfile` above refers **only** to the ephemeral/durable execution mode and is not a published agent profile. No `AgentProfile`, `AgentProfileRef`, registry, profile promotion, or application publishing API exists. `AgentRuntime` is constructed with a validated `HarnessConfig` and injected implementations; its canonical command is `start(RunInput) -> RunReceipt`, while `subscribe`, `get_run`, `steer`, `cancel`, and `resume` remain separate. The concrete constructor is specified during P01 and must not conflict with these contracts. All example SDK signatures in DOC-017 are illustrative until that constructor is approved.
+`HarnessConfig` is the developer-supplied configuration contract. `EffectiveConfig` is the immutable, validated, redacted, run-bound result. `RunProfile` above refers **only** to the ephemeral/durable execution mode and is not a published agent profile. No `AgentProfile`, `AgentProfileRef`, registry, profile promotion, or application publishing API exists. `AgentRuntime` is constructed with a validated `HarnessConfig` and injected implementations; its canonical command is `start(RunInput) -> RunReceipt`, while `subscribe`, `get_run`, `steer`, `cancel`, and `resume` remain separate. The canonical runtime construction contract is defined in Section 4. Implementation in P01 must conform to this contract. DOC-017 uses the same construction and identity binding; no alternative implicit identity source is permitted.
 
 **Capability control:** Registration of descriptors is side-effect-free. Tool Catalog is authoritative for executable tool metadata; the capability registry describes optional implementation availability and dependencies. Enabling a capability grants no execution authority. Plugin activation occurs after compatibility and privilege checks; every sensitive dispatch still passes the kernel policy gate. Disabled optional services cause no implicit fallback or permission expansion. Secrets appear only as opaque references in the snapshot.

@@ -167,7 +167,7 @@ DOC-006 is authoritative for the exact **snake_case** public names: `run_started
 
 **Transient events:** `model_delta` and `tool_progress` are candidate lossy, high-volume observations. To avoid replay holes, choose one of two modes explicitly per run: (A) **persisted** deltas/progress get committed ordinary public sequence numbers; or (B) **live-only supplemental frames** are unsequenced, not journal events, and never consume durable `sequence`. A mixed policy must not emit a sequenced live-only event then leave a permanent silent hole. DOC-006 currently lists delta/progress as public event candidates; this choice must be approved in its API registry before freeze. Required state/tool/approval/terminal events are always persisted in DURABLE.
 
-**Subscription frames:** transport distinguishes authoritative `AgentEvent` from `stream_gap` and optional live-only supplement. DOC-006's `AsyncIterator[AgentEvent]` sketch is insufficient if it emits `stream_gap`; amend it to `AsyncIterator[SubscriptionFrame]` or clearly return a typed subscription exception. **Proposed:** a tagged `SubscriptionFrame` union with `event`, `gap` and `supplement` variants; this is a pending API-level reconciliation, not yet approved.
+**Subscription frames:** transport distinguishes authoritative `AgentEvent` from `stream_gap` and optional live-only supplement. DOC-006 §4 defines `AsyncIterator[SubscriptionFrame]`; `GapFrame` is never an authoritative event. **Approved contract for the design baseline:** `SubscriptionFrame` is a tagged union with `event`, `gap` and `supplement` variants as defined in DOC-006 §4; `subscribe()` yields this union, not bare `AgentEvent`.
 
 ## 10. Event retention, gap signaling and snapshots
 

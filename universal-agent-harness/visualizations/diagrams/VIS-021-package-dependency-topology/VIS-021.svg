@@ -36,7 +36,7 @@
 <title>EXT</title>
 <path fill="#f2ecff" stroke="#9a82d2" stroke-width="1.4" d="M207,-172C207,-172 12,-172 12,-172 6,-172 0,-166 0,-160 0,-160 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 207,-124 207,-124 213,-124 219,-130 219,-136 219,-136 219,-160 219,-160 219,-166 213,-172 207,-172"/>
 <text text-anchor="middle" x="109.5" y="-151.2" font-family="Arial" font-size="11.00">agent&#45;harness&#45;extensions</text>
-<text text-anchor="middle" x="109.5" y="-139.2" font-family="Arial" font-size="11.00">resolver | profiles | memory | tools | skills</text>
+<text text-anchor="middle" x="109.5" y="-139.2" font-family="Arial" font-size="11.00">resolver | plugins | memory | tools | skills</text>
 </g>
 <!-- APP&#45;&gt;EXT -->
 <g id="edge2" class="edge">
@@ -71,7 +71,7 @@
 <title>EVAL</title>
 <path fill="#e8f7ee" stroke="#7bbd92" stroke-width="1.4" d="M240.5,-296C240.5,-296 66.5,-296 66.5,-296 60.5,-296 54.5,-290 54.5,-284 54.5,-284 54.5,-260 54.5,-260 54.5,-254 60.5,-248 66.5,-248 66.5,-248 240.5,-248 240.5,-248 246.5,-248 252.5,-254 252.5,-260 252.5,-260 252.5,-284 252.5,-284 252.5,-290 246.5,-296 240.5,-296"/>
 <text text-anchor="middle" x="153.5" y="-275.2" font-family="Arial" font-size="11.00">agent&#45;harness&#45;evals</text>
-<text text-anchor="middle" x="153.5" y="-263.2" font-family="Arial" font-size="11.00">tests | profile comparison | optimizer</text>
+<text text-anchor="middle" x="153.5" y="-263.2" font-family="Arial" font-size="11.00">tests | config comparison | optimizer</text>
 </g>
 <!-- EVAL&#45;&gt;CORE -->
 <g id="edge4" class="edge">

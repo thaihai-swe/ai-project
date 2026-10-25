@@ -2,7 +2,7 @@
 **Baseline:** library design baseline v2.2.0 | **Status:** Implementation roadmap, not implemented | **Scope:** core, extensions, evals and reference application validation
 
 ## 1. Mission and authority
-Deliver the complete Universal Agent Harness in thin, independently verifiable slices. The uploaded DOC-005 (lifecycle), DOC-006 (public API), DOC-007 (durability), DOC-008 (context), DOC-009–014 (platform), DOC-015–017 (quality/applications), ADR-001–010, and DOC-020 (compatibility) remain normative. This roadmap schedules work; it does not silently change public contracts. Where specifications conflict, record a change request and resolve before coding that interface.
+Deliver the complete Universal Agent Harness in thin, independently verifiable slices. The uploaded DOC-005 (lifecycle), DOC-006 (public API), DOC-007 (durability), DOC-008 (context), DOC-009–014 (platform), DOC-015–017 (quality/applications), ADR-001–013, and DOC-020 (compatibility) remain normative. This roadmap schedules work; it does not silently change public contracts. Where specifications conflict, record a change request and resolve before coding that interface.
 
 ## 2. Dependency-driven program roadmap
 | Phase | Name | Package focus | Required capabilities and tangible output | Depends on | Exit gate |
@@ -34,8 +34,8 @@ The existing P00–P11 sequence remains authoritative. Configuration extends—n
 | P03 | Configured tool loadout + mandatory policy on every dispatch | denied/unknown tool negative tests |
 | P04 | Prompt selection, context strategies and trust protections | context reconstruction and injection tests |
 | P05 | Run snapshot digest, journal reference and resume compatibility | crash/recovery with configuration digest change |
-| P06 | Capability resolution and extension lifecycle | extensions | Descriptor registry, deterministic dependency resolution, provider activation, rollback, typed configuration diagnostics | P01–P05 | G06 |
-| P07 | Infrastructure and interoperability | extensions | Sandboxes, skills, MCP, memory and storage adapters; contract and compatibility conformance | P06 | G07 |
+| P06 | Resolve configured capabilities and activate adapters with scoped grants and rollback | Descriptor, dependency, isolation and failed-load tests |
+| P07 | Integrate sandbox, skills, MCP, memory and storage adapters | Protocol, sandbox, tenancy and compatibility tests |
 | P08 | Scoped subagents, diagnostics and policy-preserving controls | cancellation and scope attenuation |
 | P09 | One eval runner with configuration comparison and optional optimizer | paired experiments, held-out regression |
 | P10 | RAG/coding/developer-owned workflow acceptance fixtures use identical kernel | cross-configuration integration tests |

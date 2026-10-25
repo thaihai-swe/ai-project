@@ -49,7 +49,7 @@ sequenceDiagram
  participant Provider
  participant Tool
  participant Journal
- App->>Core: run(input, profile)
+ App->>Core: start(RunInput(principal, user_content, ...))
  Core->>Journal: persist run start (if configured)
  Core->>Provider: stream(messages, tool schemas)
  Provider-->>Core: text/tool intent

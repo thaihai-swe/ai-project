@@ -1,8 +1,8 @@
 flowchart TB
   APP["Applications<br/>RAG | Coding | DevOps"]
   CORE["agent-harness-core<br/>contracts | state | policy gates"]
-  EXT["agent-harness-extensions<br/>resolver | profiles | memory | tools | skills"]
-  EVAL["agent-harness-evals<br/>tests | profile comparison | optimizer"]
+  EXT["agent-harness-extensions<br/>resolver | plugins | memory | tools | skills"]
+  EVAL["agent-harness-evals<br/>tests | config comparison | optimizer"]
   INF["Infrastructure SDKs<br/>model | storage | sandbox"]
   APP -->|uses| CORE
   APP -->|configures| EXT

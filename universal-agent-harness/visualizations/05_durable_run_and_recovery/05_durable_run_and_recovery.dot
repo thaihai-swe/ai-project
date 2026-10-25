@@ -6,7 +6,7 @@ label="05  |  DURABLE RUN, CONFIGURATION SNAPSHOT & RECOVERY";
 profile [label="Capability Registry + RESOLVER\nSelect provider adapters, validate authority and freeze effective config",fillcolor="#F2ECFF",color="#B8A3DB",width=8.1];
 subgraph cluster_run {label="AUTHORITATIVE DURABLE RUN RECORDS";style="rounded,filled";bgcolor="#EEF5F8";color="#BDD0DA";margin=15;
 run [label="Run / Session Identity"];
-config [label="Effective configuration digest\nVersioned profile + capability manifest\nImmutable artifact references",fillcolor="#D6E8FF",color="#80B5F2"];
+config [label="Effective configuration digest\nPinned configuration + capability manifest\nImmutable artifact references",fillcolor="#D6E8FF",color="#80B5F2"];
 journal [label="Ordered event journal"];
 intent [label="Effect intent / outcome"];
 check [label="Checkpoint / context manifest"];

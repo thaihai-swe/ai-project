@@ -2,14 +2,14 @@ digraph G {
 graph [rankdir=TB,bgcolor="#F8FAFC",pad="0.4",nodesep="0.55",ranksep="0.9",fontname="Arial",label="Evaluation framework with optional Harness2-inspired optimization",labelloc=t,fontsize=18,fontcolor="#18283A"];
 node [shape=box,style="rounded,filled",fontname="Arial",fontsize=11,margin="0.18,0.16",penwidth=1.4];
 edge [color="#91A2B6",fontname="Arial",fontsize=9,fontcolor="#43566B",arrowsize=0.7];
-BASE [label="Baseline profile + test suite",fillcolor="#F8FAFC",color="#A7B7C7"];
-MODE [label="Optimization configured?\noff | evaluate | manual | auto",fillcolor="#F2ECFF",color="#9A82D2"];
+BASE [label="Baseline config + test suite",fillcolor="#F8FAFC",color="#A7B7C7"];
+MODE [label="Optimization configured?\noff | evaluate_only | manual | automatic_evaluation",fillcolor="#F2ECFF",color="#9A82D2"];
 PROP [label="Propose allowlisted edits\nprompt | guidance | skill settings",fillcolor="#F2ECFF",color="#9A82D2"];
 PROBE [label="Probe via shared evaluation engine\nisolated runs",fillcolor="#E8F7EE",color="#7BBD92"];
 COMP [label="Compare metrics + behavior\nquality | latency | safety | cost",fillcolor="#E8F7EE",color="#7BBD92"];
 GATE [label="Held-out + policy gates",fillcolor="#FFF2D9",color="#DAB266"];
-COMPOSE [label="Compose new profile candidate\nversioned, not current run",fillcolor="#F2ECFF",color="#9A82D2"];
-PROM [label="Review / controlled promotion\nrollback supported",fillcolor="#FFF2D9",color="#DAB266"];
+COMPOSE [label="Compose immutable config candidate\nnew digest, not current run",fillcolor="#F2ECFF",color="#9A82D2"];
+PROM [label="Return recommendation to developer\napp owns adoption / rollback",fillcolor="#FFF2D9",color="#DAB266"];
 LESS [label="Evidence-backed lesson registry",fillcolor="#EEF5F8",color="#81A4B7"];
 END [label="No optimization",fillcolor="#F8FAFC",color="#A7B7C7"];
 REJECT [label="Reject; preserve experiment evidence",fillcolor="#FDE8E8",color="#D89292"];
@@ -21,6 +21,6 @@ PROBE -> COMP [label="results"];
 COMP -> GATE [label="comparison"];
 GATE -> REJECT [label="failed"];
 GATE -> COMPOSE [label="passed"];
-COMPOSE -> PROM [label="promotion policy"];
-PROM -> LESS [label="adopted"];
+COMPOSE -> PROM [label="evaluation result"];
+PROM -> LESS [label="reviewed"];
 }

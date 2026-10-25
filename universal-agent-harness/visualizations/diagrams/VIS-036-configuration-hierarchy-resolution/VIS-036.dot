@@ -9,7 +9,7 @@ RUN [label="Allowlisted run overrides",fillcolor="#F8FAFC",color="#A7B7C7"];
 REG [label="Capability / Plugin Registry\navailable implementations + schemas",fillcolor="#F2ECFF",color="#9A82D2"];
 RES [label="Single Configuration Resolver\nmerge | validate | dependencies | provider selection",fillcolor="#F2ECFF",color="#9A82D2"];
 AUTH [label="Authorize requested scopes\nfail closed",fillcolor="#FFF2D9",color="#DAB266"];
-EFF [label="Immutable EffectiveConfig\nprofile | provider versions | digest",fillcolor="#E8F2FF",color="#6598DB"];
+EFF [label="Immutable EffectiveConfig\ncapabilities | provider versions | digest",fillcolor="#E8F2FF",color="#6598DB"];
 INIT [label="Run initialization\npinned snapshot",fillcolor="#EEF5F8",color="#81A4B7"];
 ERR [label="Typed error / safe suspension",fillcolor="#FDE8E8",color="#D89292"];
 PLAT -> RES [label="boundaries"];

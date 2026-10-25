@@ -3,7 +3,7 @@ node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#CBD5E1", p
 edge [color="#91A2B6", arrowsize=0.68, penwidth=1.45, fontname="DejaVu Sans", fontsize=9, fontcolor="#526273"];
 
 label="04  |  TOOL EXECUTION & SECURITY FLOW";
-profile [label="PROFILE + EFFECTIVE CONFIGURATION\nAllowed tools / enabled capabilities / implementation selections",fillcolor="#F2ECFF",color="#B8A3DB",width=7.2];
+profile [label="DEVELOPER CONFIG + EFFECTIVE CONFIGURATION\nAllowed tools / enabled capabilities / implementation selections",fillcolor="#F2ECFF",color="#B8A3DB",width=7.2];
 model [label="Model requests tool call"];
 validate [label="Schema validation / bounded repair"];
 registry [label="Existing Tool Catalog + Capability / Plugin Registry\nResolve versioned implementation (never authorize here)",fillcolor="#F2ECFF",color="#B8A3DB"];

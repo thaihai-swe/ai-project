@@ -4,8 +4,8 @@ node [shape=box,style="rounded,filled",fontname="Arial",fontsize=11,margin="0.18
 edge [color="#91A2B6",fontname="Arial",fontsize=9,fontcolor="#43566B",arrowsize=0.7];
 APP [label="Applications\nRAG | Coding | DevOps",fillcolor="#F8FAFC",color="#A7B7C7"];
 CORE [label="agent-harness-core\ncontracts | state | policy gates",fillcolor="#E8F2FF",color="#6598DB"];
-EXT [label="agent-harness-extensions\nresolver | profiles | memory | tools | skills",fillcolor="#F2ECFF",color="#9A82D2"];
-EVAL [label="agent-harness-evals\ntests | profile comparison | optimizer",fillcolor="#E8F7EE",color="#7BBD92"];
+EXT [label="agent-harness-extensions\nresolver | plugins | memory | tools | skills",fillcolor="#F2ECFF",color="#9A82D2"];
+EVAL [label="agent-harness-evals\ntests | config comparison | optimizer",fillcolor="#E8F7EE",color="#7BBD92"];
 INF [label="Infrastructure SDKs\nmodel | storage | sandbox",fillcolor="#EEF5F8",color="#81A4B7"];
 APP -> CORE [label="uses"];
 APP -> EXT [label="configures"];

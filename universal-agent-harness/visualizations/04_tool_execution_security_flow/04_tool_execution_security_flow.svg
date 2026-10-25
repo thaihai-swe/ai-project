@@ -109,7 +109,7 @@
 <g id="node1" class="node">
 <title>profile</title>
 <path fill="#f2ecff" stroke="#b8a3db" stroke-width="1.2" d="M506,-759C506,-759 12,-759 12,-759 6,-759 0,-753 0,-747 0,-747 0,-729 0,-729 0,-723 6,-717 12,-717 12,-717 506,-717 506,-717 512,-717 518,-723 518,-729 518,-729 518,-747 518,-747 518,-753 512,-759 506,-759"/>
-<text text-anchor="middle" x="259" y="-741.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">PROFILE + EFFECTIVE CONFIGURATION</text>
+<text text-anchor="middle" x="259" y="-741.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">DEVELOPER CONFIG + EFFECTIVE CONFIGURATION</text>
 <text text-anchor="middle" x="259" y="-729.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">Allowed tools / enabled capabilities / implementation selections</text>
 </g>
 <!-- model -->

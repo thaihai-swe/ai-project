@@ -52,7 +52,7 @@
 <path fill="#e8f2ff" stroke="#80b5f2" stroke-width="1.2" d="M578,-582C578,-582 12,-582 12,-582 6,-582 0,-576 0,-570 0,-570 0,-540 0,-540 0,-534 6,-528 12,-528 12,-528 578,-528 578,-528 584,-528 590,-534 590,-540 590,-540 590,-570 590,-570 590,-576 584,-582 578,-582"/>
 <text text-anchor="middle" x="295" y="-564.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">M0 &#160;| &#160;CONTRACTS ALPHA</text>
 <text text-anchor="middle" x="295" y="-552.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">P00 Foundations &amp; design verification</text>
-<text text-anchor="middle" x="295" y="-540.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">P01 Schemas: effective config, profiles, capability descriptors</text>
+<text text-anchor="middle" x="295" y="-540.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">P01 Schemas: effective config, config snapshots, capability descriptors</text>
 </g>
 <!-- p01 -->
 <g id="node2" class="node">
@@ -68,7 +68,7 @@
 <path fill="#e8f2ff" stroke="#80b5f2" stroke-width="1.2" d="M578,-402C578,-402 12,-402 12,-402 6,-402 0,-396 0,-390 0,-390 0,-360 0,-360 0,-354 6,-348 12,-348 12,-348 578,-348 578,-348 584,-348 590,-354 590,-360 590,-360 590,-390 590,-390 590,-396 584,-402 578,-402"/>
 <text text-anchor="middle" x="295" y="-384.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">M2 &#160;| &#160;DURABLE BETA</text>
 <text text-anchor="middle" x="295" y="-372.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">P04 Tools, mandatory policy &amp; configurable context</text>
-<text text-anchor="middle" x="295" y="-360.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">P05 Journal + immutable profile / implementation references</text>
+<text text-anchor="middle" x="295" y="-360.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">P05 Journal + pinned config / implementation refs</text>
 </g>
 <!-- p03 -->
 <g id="node4" class="node">
@@ -91,7 +91,7 @@
 <title>p05</title>
 <path fill="#e8f7ee" stroke="#9bcfaf" stroke-width="1.2" d="M578,-132C578,-132 12,-132 12,-132 6,-132 0,-126 0,-120 0,-120 0,-90 0,-90 0,-84 6,-78 12,-78 12,-78 578,-78 578,-78 584,-78 590,-84 590,-90 590,-90 590,-120 590,-120 590,-126 584,-132 578,-132"/>
 <text text-anchor="middle" x="295" y="-114.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">M5 &#160;| &#160;STABLE</text>
-<text text-anchor="middle" x="295" y="-102.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">P10 RAG / Coding / Workflow profiles on same kernel</text>
+<text text-anchor="middle" x="295" y="-102.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">P10 RAG / Coding / Workflow apps on same kernel</text>
 <text text-anchor="middle" x="295" y="-90.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">P11 Compatibility, migrations, security, rollback</text>
 </g>
 <!-- notes -->

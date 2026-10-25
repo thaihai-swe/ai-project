@@ -16,7 +16,7 @@ App creates a `RunPolicy`, model adapter, zero or more Tool instances, optional 
 ## 2. Minimal developer-owned agent
 
 ```python
-# Design sketch only; exact constructor signature is a P01 sign-off item.
+# Design sketch reflecting the normative DOC-006 public composition factory.
 config = HarnessConfig(
     provider=my_provider,
     tools=empty_tool_registry,
@@ -25,13 +25,19 @@ config = HarnessConfig(
     run_policy=RunPolicy(max_model_steps=2),
     profile=RunProfile.EPHEMERAL,  # execution mode, NOT an agent profile
 )
-runtime = make_runtime(config)  # illustrative composition factory
-receipt = await runtime.start(RunInput(session_id=None, user_content="Hello"))
-async for event in runtime.subscribe(receipt.run_id, principal=trusted_principal):
-    render(event)
+runtime = make_runtime(config)  # canonical synchronous factory; validates before run
+receipt = await runtime.start(RunInput(principal=trusted_principal, session_id=None, user_content="Hello"))
+async for frame in runtime.subscribe(receipt.run_id, principal=trusted_principal):
+    if frame.kind == "event":
+        render_event(frame.event)
+    elif frame.kind == "supplement":
+        render_live_preview(frame.payload)  # never authoritative
+    elif frame.kind == "gap":
+        snapshot = await runtime.get_run(receipt.run_id, principal=trusted_principal)
+        resubscribe_from_snapshot(snapshot)  # caller closes/reopens subscription
 ```
 
-No `AgentProfile` or managed registry exists. Applications supply the actual provider, tools, policy, identity and optional services. `start`, `subscribe`, and `get_run` are distinct operations per DOC-006.
+`trusted_principal` is created by the authenticated host (not the model or library); it is mandatory on `start` and on run reads/subscriptions. No `AgentProfile` or managed registry exists. Applications supply the actual provider, tools, policy, identity and optional services. `start`, `subscribe`, and `get_run` are distinct operations per DOC-006.
 
 ## 3. developer-owned RAG acceptance fixture
 

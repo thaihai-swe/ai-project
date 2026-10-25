@@ -3,12 +3,12 @@ node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#CBD5E1", p
 edge [color="#91A2B6", arrowsize=0.68, penwidth=1.45, fontname="DejaVu Sans", fontsize=9, fontcolor="#526273"];
 
 label="06  |  IMPLEMENTATION ROADMAP — EXISTING P00–P11";
-p00 [label="M0  |  CONTRACTS ALPHA\nP00 Foundations & design verification\nP01 Schemas: effective config, profiles, capability descriptors",fillcolor="#E8F2FF",color="#80B5F2",width=8.2];
+p00 [label="M0  |  CONTRACTS ALPHA\nP00 Foundations & design verification\nP01 Schemas: effective config, config snapshots, capability descriptors",fillcolor="#E8F2FF",color="#80B5F2",width=8.2];
 p01 [label="M1  |  EPHEMERAL ALPHA\nP02 Runtime receives frozen configuration\nP03 Provider / events / streaming",fillcolor="#E8F2FF",color="#80B5F2",width=8.2];
-p02 [label="M2  |  DURABLE BETA\nP04 Tools, mandatory policy & configurable context\nP05 Journal + immutable profile / implementation references",fillcolor="#E8F2FF",color="#80B5F2",width=8.2];
+p02 [label="M2  |  DURABLE BETA\nP04 Tools, mandatory policy & configurable context\nP05 Journal + pinned config / implementation refs",fillcolor="#E8F2FF",color="#80B5F2",width=8.2];
 p03 [label="M3  |  EXTENSIONS BETA\nP06 One resolver, Capability Registry, capability/plugin registry\nP07 Memory, skills and adapter implementation choices",fillcolor="#F2ECFF",color="#B8A3DB",width=8.2];
 p04 [label="M4  |  PRODUCT RC\nP08 Advanced services, approval, scheduling, diagnostics\nP09 Unified evaluation + optional optimization",fillcolor="#E8F7EE",color="#9BCFAF",width=8.2];
-p05 [label="M5  |  STABLE\nP10 RAG / Coding / Workflow profiles on same kernel\nP11 Compatibility, migrations, security, rollback",fillcolor="#E8F7EE",color="#9BCFAF",width=8.2];
+p05 [label="M5  |  STABLE\nP10 RAG / Coding / Workflow apps on same kernel\nP11 Compatibility, migrations, security, rollback",fillcolor="#E8F7EE",color="#9BCFAF",width=8.2];
 p00->p01->p02->p03->p04->p05;
 notes [label="DESIGN RULE: update existing subsystems; no second Memory, Skills, Tool or Evaluation engine.\nAdvanced Harness²-style optimization is optional and cannot weaken execution policy.",fillcolor="#FFF2D9",width=8.2];p05->notes [style=dashed];
 }
