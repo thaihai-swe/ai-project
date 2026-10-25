@@ -93,7 +93,7 @@
 <path fill="#f2ecff" stroke="#b8a3db" stroke-width="1.2" d="M842.5,-464C842.5,-464 261.5,-464 261.5,-464 255.5,-464 249.5,-458 249.5,-452 249.5,-452 249.5,-422 249.5,-422 249.5,-416 255.5,-410 261.5,-410 261.5,-410 842.5,-410 842.5,-410 848.5,-410 854.5,-416 854.5,-422 854.5,-422 854.5,-452 854.5,-452 854.5,-458 848.5,-464 842.5,-464"/>
 <text text-anchor="middle" x="552" y="-446.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">PRE&#45;RUN ASSEMBLY (extension services)</text>
 <text text-anchor="middle" x="552" y="-434.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">Resolve profile inheritance + provider selections + policy constraints</text>
-<text text-anchor="middle" x="552" y="-422.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">Freeze effective configuration / capability manifest and digest</text>
+<text text-anchor="middle" x="552" y="-422.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">Authorize capabilities; freeze effective config, manifest and digest</text>
 </g>
 <!-- run -->
 <g id="node3" class="node">

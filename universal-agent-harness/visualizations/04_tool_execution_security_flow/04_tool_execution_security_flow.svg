@@ -127,9 +127,9 @@
 <!-- registry -->
 <g id="node4" class="node">
 <title>registry</title>
-<path fill="#f2ecff" stroke="#b8a3db" stroke-width="1.2" d="M442,-680C442,-680 98,-680 98,-680 92,-680 86,-674 86,-668 86,-668 86,-650 86,-650 86,-644 92,-638 98,-638 98,-638 442,-638 442,-638 448,-638 454,-644 454,-650 454,-650 454,-668 454,-668 454,-674 448,-680 442,-680"/>
+<path fill="#f2ecff" stroke="#b8a3db" stroke-width="1.2" d="M432,-680C432,-680 108,-680 108,-680 102,-680 96,-674 96,-668 96,-668 96,-650 96,-650 96,-644 102,-638 108,-638 108,-638 432,-638 432,-638 438,-638 444,-644 444,-650 444,-650 444,-668 444,-668 444,-674 438,-680 432,-680"/>
 <text text-anchor="middle" x="270" y="-662.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">Existing Tool Catalog + Capability / Plugin Registry</text>
-<text text-anchor="middle" x="270" y="-650.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">Resolve registered implementation (not a second dispatcher)</text>
+<text text-anchor="middle" x="270" y="-650.2" font-family="DejaVu Sans" font-size="11.00" fill="#18283a">Resolve versioned implementation (never authorize here)</text>
 </g>
 <!-- policy -->
 <g id="node5" class="node">
