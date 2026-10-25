@@ -1,0 +1,33 @@
+%% Kernel Lifecycle & State Machine
+stateDiagram-v2
+ [*] --> CREATED
+ CREATED --> PREPARING
+ PREPARING --> MODEL_STREAMING
+ MODEL_STREAMING --> TOOL_PREFLIGHT: tool requests
+ MODEL_STREAMING --> COMPLETED: final answer
+ TOOL_PREFLIGHT --> WAITING_APPROVAL: approval required
+ TOOL_PREFLIGHT --> EXECUTING: authorized
+ TOOL_PREFLIGHT --> PREPARING: denied result recorded
+ WAITING_APPROVAL --> EXECUTING: approved and revalidated
+ WAITING_APPROVAL --> PREPARING: denied or expired
+ EXECUTING --> CHECKPOINTING: settled result
+ CHECKPOINTING --> PREPARING: further model step
+ CHECKPOINTING --> COMPLETED: finished
+ PREPARING --> SUSPENDED: durable pause
+ WAITING_APPROVAL --> SUSPENDED: durable suspension
+ SUSPENDED --> RECOVERING: resume
+ RECOVERING --> PREPARING: reconstructed at safe boundary
+ PREPARING --> CANCELLING: cancel
+ MODEL_STREAMING --> CANCELLING: cancel
+ TOOL_PREFLIGHT --> CANCELLING: cancel
+ WAITING_APPROVAL --> CANCELLING: cancel
+ EXECUTING --> CANCELLING: cancel
+ CHECKPOINTING --> CANCELLING: cancel
+ CANCELLING --> CANCELLED: cleanup settled
+ PREPARING --> FAILED: unrecoverable fault
+ MODEL_STREAMING --> FAILED: unrecoverable fault
+ EXECUTING --> FAILED: unrecoverable fault
+ RECOVERING --> FAILED: unrecoverable fault
+ COMPLETED --> [*]
+ FAILED --> [*]
+ CANCELLED --> [*]

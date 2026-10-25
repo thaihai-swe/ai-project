@@ -1,32 +1,79 @@
-# DOC-018 — Implementation Roadmap
-**Design release:** v0.8.0 | **Status:** Proposed, implementation on hold | **Owner:** Architecture / Engineering
+# DOC-018 — End-to-End Product Implementation Roadmap
+**Baseline:** v1.1.0 planning supplement to uploaded design baseline v1.0.0 | **Status:** Implementation roadmap, not implemented | **Scope:** core, extensions, evals and reference application validation
 
-## Purpose and boundaries
-Order delivery by dependency and verifiable risk, without modifying the approved public design contracts. Milestones are conditional; dates and effort estimates are intentionally not invented.
+## 1. Mission and authority
+Deliver the complete Universal Agent Harness in thin, independently verifiable slices. The uploaded DOC-005 (lifecycle), DOC-006 (public API), DOC-007 (durability), DOC-008 (context), DOC-009–014 (platform), DOC-015–017 (quality/applications), ADR-001–010, and DOC-020 (compatibility) remain normative. This roadmap schedules work; it does not silently change public contracts. Where specifications conflict, record a change request and resolve before coding that interface.
 
-## Release sequence and gates
-| Gate | Dependency | Deliverable | Acceptance evidence (future) |
+## 2. Dependency-driven program roadmap
+| Phase | Name | Package focus | Required capabilities and tangible output | Depends on | Exit gate |
+|---|---|---|---|---|---|
+| P00 | Contract verification & repository baseline | All | Freeze schema IDs, API signatures, wire/event versions, accepted ADRs; project scaffolding & test harness plan | Design baseline | G00 |
+| P01 | Typed contracts & model provider foundations | core | Canonical message/content, RunPolicy, principal, ToolDescriptor, errors, event frames; mock provider; provider capability matrix | P00 | G01 |
+| P02 | Ephemeral execution kernel | core | 13-state run loop, run ownership, model streaming, termination limits, steering, cancel, subscriptions | P01 | G02 |
+| P03 | Secure tool execution | core + extensions | Tool registry, schemas, policy enforcement, approvals, effect classes, scheduler; allow/deny auditing | P02 | G03 |
+| P04 | Context composition | core contracts + extensions service | Projection manifest, token budgets, trusted/untrusted labels, compaction, evidence refs, provider adaptation | P01–P03 | G04 |
+| P05 | Durable run engine | core ports + extensions persistence | Journal/checkpoint transactions, lease fencing, resumable runs, event replay/gaps, uncertain effects, SQLite WAL adapter | P02–P04 | G05 |
+| P06 | Capability/extension foundation | extensions | Capability registration, scoped service containers, validation, activation, plugin lifecycle, dependency resolver | P03–P05 | G06 |
+| P07 | Infrastructure and interoperability | extensions | Sandboxes, subprocess executor (trusted only), files/artifacts, MCP, skills, memory, provider/storage integrations | P06 | G07 |
+| P08 | Subagents and operational controls | extensions | Delegation, permissions attenuation, budgets, telemetry, health diagnostics, incident/rollback procedures | P05–P07 | G08 |
+| P09 | Evaluation engineering | evals | Offline fixtures, fuzz/property tests, security attacks, golden trace replay, paired A/B experiments, performance suites | Begins P01; integrated P02–P08 | G09 |
+| P10 | Cross-domain reference acceptance | all | RAG, coding, workflow and research/DevOps profiles validate unchanged kernel; negative cross-tenant tests | P04–P09 | G10 |
+| P11 | RC hardening and stable release | all | Versioned wheel artifacts, docs, security assurance, upgrade/migration, compatibility, rollback, release evidence | P10 | G11 |
+
+> These are dependency phases, **not calendar estimates**. Parallel work is allowed when interface and security dependencies are satisfied. P09 begins in P01 and runs continuously. P11 does not imply release approval until evidence exists.
+
+## 3. Progressive release targets
+- **M0 Contracts Alpha:** P00–P01: importable typed model interfaces, deterministic mock fixtures and schema snapshot evidence.
+- **M1 Ephemeral Alpha:** P02–P04: bounded streaming agent capable of policy-gated tools and correct context projections.
+- **M2 Durable Beta:** P05: restart/replay, fenced leases, approval survival and uncertain effects with reproducible crash tests.
+- **M3 Extension Beta:** P06–P08: plugin activation, sandbox isolation, memory, skills, MCP, subagents, telemetry.
+- **M4 Product RC:** P09–P10: multi-application compatibility and evaluation evidence.
+- **M5 Stable:** P11: compatibility/operational/security gates passed.
+
+## 4. Package responsibility and dependency matrix
+| Functional capability | core owns | extensions owns | evals owns |
 |---|---|---|---|
-| G0 — Design sign-off | DOC-001–020 and ADRs | Accepted normative contract set | 0 blocking decisions, signed architecture review |
-| G1 — Kernel contracts | G0 | immutable message, run, event, tool and provider contracts | type/schema compatibility and mock-provider tests |
-| G2 — Agent runtime | G1 | DOC-005 lifecycle, event emission, steering, cancel | deterministic state-transition matrix tests |
-| G3 — Secure tools | G2 | authorization gate, tool scheduler, policy-failure behavior | negative authorization and non-bypass tests |
-| G4 — Durable runtime | G3 | journal adapter, transactions, leases, replay and recovery | crash-injection, fencing and UNCERTAIN effect tests |
-| G5 — Extension services | G1–G4 | context, tools, memory, MCP, skills, subagents | contract tests and privilege-boundary tests |
-| G6 — Application profiles | G5 | RAG, coding, workflow compatibility demonstrations | same kernel, isolated tool catalogs, no domain imports in core |
-| G7 — Production readiness | G6 | observability, release and compatibility evidence | load, security, operational and rollback reviews |
+| Model | provider port and capability semantics | concrete REST/native adapters | provider contract fixtures |
+| Run | state machine, invariants, controls | persistence adapter, lease/storage deployment | crash / race matrix |
+| Tool | dispatch and non-bypassable policy checkpoint | concrete policies, tool suites, sandbox adapters | adversarial tests |
+| Context | canonical contracts, hooks/invocation boundary | projection, compaction and evidence services | context loss/injection suites |
+| Observability | typed emissions | exporters, sampling, retention | tracing assertions and SLO suites |
+| Plugins | capability interface and scoped access | plugin loader/catalog and MCP/skills | lifecycle, permission regression |
+| Memory/artifacts | reference contracts if required | storage, lifecycle, retrieval, encryption | leakage/provenance and retention tests |
+| User interaction | control API, approval semantics | specific UIs/brokers if applicable | approval timeout and replay fixtures |
 
-## Dependencies and risk register
-1. No durable effectful tool execution before intent journaling and unknown-effect handling are designed and tested.
-2. No untrusted code execution without stronger sandbox controls than POSIX process groups.
-3. No multi-tenant launch without per-tenant authorization and provenance enforcement.
-4. No automated harness optimization in production without evaluation gates, version pinning and rollback.
+## 5. Critical path
+`P00 → P01 → P02 → P03 → P04 → P05 → P06 → P07 → P08 → P10 → P11`. Evaluation P09 runs across every phase. P04 and elements of P06 can proceed concurrently after stable interfaces are frozen. Do not ship external-effect durability before G05.
 
-## Exit criteria
-Each gate requires owner, reviewer, reproducible evidence, versioned change log and a go/no-go decision. Failing one gate does not imply other features are approved.
+## 6. Quality gates (non-negotiable)
+| Gate | Evidence required before next dependency unblocks |
+|---|---|
+| G00 | Requirements-to-ADR crosswalk; no unresolved contract collision; schema-owner signoff recorded |
+| G01 | Canonical serialization round-trips; semver/schema snapshots; no framework imports in kernel; deterministic mock |
+| G02 | All lifecycle transitions including 13 states exercised; exactly one terminal outcome; cancellation races handled |
+| G03 | Denial cannot be bypassed; reauthorization on resume; approval expiry; secret/exfiltration tests |
+| G04 | Provider projection reproducible; mandatory instruction preservation; evidence trust and source citation tests |
+| G05 | Crash at every journal boundary; fencing epochs; unknown effect not retried; cursor-gap and snapshot tests |
+| G06 | Plugin isolation and scope attenuation; incompatible dependency rejection; rollback after failed activation |
+| G07 | Untrusted commands tested in real isolation, not setsid alone; protocol compliance and token/permission budgets |
+| G08 | Subagent isolation, budget propagation, structured tracing, incident runbook drills |
+| G09 | Zero-token CI tests; evaluated baseline vs candidate; security and latency regressions disclosed |
+| G10 | Same kernel runs at least RAG, coding and enterprise workflow acceptance fixtures; no core domain import |
+| G11 | Release reproducibility, migrations, compatibility checks, SBOM/secret review, rollback exercise |
 
-## Cross-document and verification rules
-- Normative lifecycle: DOC-005; public API: DOC-006; authoritative journal: DOC-007; messages and context: DOC-008.
-- Kernel authorization occurs before any external tool invocation; reauthorization occurs after resume or security-context changes (DOC-011).
-- Persistence of an intent does not prove its external side effect succeeded. Unknown results are reconciled or suspended, never blindly retried.
-- All acceptance criteria in this library are **design specifications**, not evidence of passing implementation tests.
+## 7. Suggested workstreams and staffing roles (not personnel assignments)
+Architecture/contracts; kernel runtime; security/policy; data/durability; extensions/adapters; eval/quality; developer experience/release. One owner and one independent reviewer for each gate. Avoid assuming headcount, durations or budget without project-specific evidence.
+
+## 8. Delivery risks and mitigations
+| Risk | Why material | Guardrail |
+|---|---|---|
+| API drift | downstream implementations couple to unstable contracts | schema snapshots and compatibility gate |
+| Unsafe host execution | POSIX groups only terminate processes | trusted-only host runner; hardened sandbox for untrusted |
+| Side-effect duplication | crashes after dispatch | durable intent, idempotency/reconcile or UNCERTAIN suspension |
+| Tenant leakage | agents process retrieved untrusted text | verified principal/scopes, source provenance and policy gate |
+| Provider disparities | structured content/stream differ | capability negotiation and explicit unsupported errors |
+| Cost/latency creep | tool discovery and compaction add calls | per-run cost envelope and measured benchmarks |
+| Design overreach | many features before base loop stable | milestone gates with vertical slices |
+
+## 9. Change control
+Any normative interface change requires a tracked decision, affected documents, migration consequence, compatibility review, security review (if relevant), and re-baselined acceptance cases. Completion of planning documents is **not** proof of implementation. Preserve prior milestone evidence, never rewrite histories to imply a test passed.

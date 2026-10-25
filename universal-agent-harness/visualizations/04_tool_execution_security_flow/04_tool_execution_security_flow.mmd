@@ -1,0 +1,30 @@
+%% Tool Execution & Security Flow
+flowchart TB
+ M["1 Model emits tool call"] --> V["2 Strict schema validation; bounded repair only"]
+ V --> C["3 Capability lookup"]
+ C --> A["4 Authorization and policy enforcement"]
+ A --> D{"5 Policy decision"}
+ D -- Allow --> I["6a Persist intent if durable / effectful"]
+ D -- Approval required --> H["Approval broker"]
+ H -- Approved and reauthorized --> I
+ H -- Denied or timeout --> BLOCK["Record denial; do not execute"]
+ D -- Deny --> BLOCK
+ I --> EX["6b Execute through constrained adapter"]
+ EX --> O["7 Classify outcome: success / error / uncertain"]
+ O --> P["8 Commit outcome, checkpoint and authoritative events"]
+ P --> E["9 Publish committed events; continue run"]
+ BLOCK --> E
+ subgraph G[Security Guardrails]
+ T["Tenant isolation and principal scopes"]
+ PATH["Path / network / resource permissions"]
+ SBOX["Sandbox and resource limits"]
+ CLOSED["Fail-closed enforcement"]
+ end
+ G -. constrains .-> A
+ G -. constrains .-> EX
+ classDef gate fill:#eaf3ff,stroke:#78a8e8
+ classDef reject fill:#ffeaea,stroke:#dc8585
+ classDef approval fill:#fff4da,stroke:#d8a648
+ class A,D gate
+ class BLOCK reject
+ class H approval

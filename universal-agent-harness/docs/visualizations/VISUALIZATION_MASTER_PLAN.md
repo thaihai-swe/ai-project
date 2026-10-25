@@ -1,5 +1,5 @@
 # Controlled Architecture Visualization Registry
-**Design version:** 0.8.0 | **Status:** Draft for review
+**Design version:** 1.1.0 planning supplement | **Status:** Review-controlled diagrams
 
 | ID | View | Normative owner | Source |
 |---|---|---|---|
@@ -26,3 +26,24 @@
 
 ## Diagram governance
 Diagrams are editable Mermaid; no image-render outputs are required for normative review. Final approval requires checking every edge against owning documents, tagging the approval status, and recording revisions. These drafts are NOT proof of a functioning system.
+
+## Added detailed design and delivery views (VIS-021–035)
+| ID | Visualization | Owner | Source |
+|---|---|---|---|
+| VIS-021 | Package dependency topology | DOC-003/DOC-009 | `sources/VIS-021.md` |
+| VIS-022 | Phase dependency and critical path | DOC-018 | `sources/VIS-022.md` |
+| VIS-023 | Product milestone release train | DOC-018 | `sources/VIS-023.md` |
+| VIS-024 | Provider capability negotiation | DOC-006 | `sources/VIS-024.md` |
+| VIS-025 | Execution policy trust-boundary sequence | DOC-010/DOC-011 | `sources/VIS-025.md` |
+| VIS-026 | Crash windows and side-effect uncertainty | DOC-007 | `sources/VIS-026.md` |
+| VIS-027 | Evidence and trust provenance | DOC-008 | `sources/VIS-027.md` |
+| VIS-028 | Context compaction and artifact offloading | DOC-008/DOC-013 | `sources/VIS-028.md` |
+| VIS-029 | Plugin install/activation failure modes | DOC-009 | `sources/VIS-029.md` |
+| VIS-030 | Infrastructure deployment modes | DOC-012 | `sources/VIS-030.md` |
+| VIS-031 | Observability data plane | DOC-016 | `sources/VIS-031.md` |
+| VIS-032 | Continuous evaluation and release evidence | DOC-015/DOC-018 | `sources/VIS-032.md` |
+| VIS-033 | RAG and coding app capability boundary | DOC-017 | `sources/VIS-033.md` |
+| VIS-034 | Approval survives durable suspension | DOC-005/DOC-007/DOC-011 | `sources/VIS-034.md` |
+| VIS-035 | Versioning and migration matrix | DOC-020 | `sources/VIS-035.md` |
+
+**Render rule:** Editable Mermaid is source of truth; PNG overviews are convenience images. Source diagrams are design sketches until reviewed against normative contracts.

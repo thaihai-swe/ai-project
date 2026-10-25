@@ -1,0 +1,29 @@
+%% Universal Agent Harness — Product Architecture
+flowchart TB
+ subgraph AP["AI Applications"]
+ direction LR
+ RAG[RAG] COD[Coding] RES[Research] DEV[DevOps] WF[Workflow] CUSTOM[Custom]
+ end
+ subgraph K["Universal Agent Kernel — agent-harness-core"]
+ direction TB
+ LOOP["Agent Loop & State Machine"] PROVIDER["Model Provider Contracts"] DISPATCH["Tool Dispatch & Policy Gate"] ID["Run / Session Identity"] EVENTS["Typed Events & Streaming"] STEER["Steering & Cancellation"]
+ end
+ subgraph S["Pluggable Platform Services — agent-harness-extensions"]
+ direction LR
+ CTX[Context] MEM[Memory] PERSIST[Persistence] POLICY["Security Policy"] CAT["Tool Catalog"] SKILL[Skills] MCP[MCP] SUB[Subagents] ART[Artifacts] COMPACT[Compaction] APPROVE[Approval] SCHED[Scheduling]
+ end
+ subgraph A["Infrastructure Adapters"]
+ direction LR
+ LLM["LLM APIs"] DB["SQLite / JSONL"] SAN[Sandbox] SERVER["MCP Servers"] OBJECT["Object Storage"] API["External APIs"]
+ end
+ EVAL["Evaluation & Quality — agent-harness-evals"]
+ AP <--> K
+ K <--> S
+ S <--> A
+ EVAL -. "evaluates all layers" .-> K
+ EVAL -.-> S
+ EVAL -.-> A
+ classDef kernel fill:#eaf3ff,stroke:#77a8e9,color:#14243a
+ classDef neutral fill:#f7f6f3,stroke:#c7c9cc,color:#20252c
+ class LOOP,PROVIDER,DISPATCH,ID,EVENTS,STEER kernel
+ class EVAL neutral

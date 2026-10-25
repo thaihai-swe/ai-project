@@ -1,0 +1,31 @@
+%% Universal Agent Kernel — Internal Architecture
+flowchart TB
+ subgraph CALL[Callers]
+ direction LR
+ CLI[CLI] WEB["Web UI"] SDK[SDK] AUTO[Automation]
+ end
+ subgraph RUNTIME["Agent Runtime — agent-harness-core"]
+ direction TB
+ RC["Run Controller"] SM["Lifecycle State Machine"] CB["Context Builder"] PR["Provider Router"] TD["Tool Dispatcher"] PE["Policy Enforcement Boundary"] ES["Event Stream Engine"] SQ["Steering Queue"] CC["Cancellation Controller"] CP["Checkpoint Coordinator"] JR["Run Journal Interface"] CAP["Capability Negotiation"] ERR["Error Mapper"] REG["Schema Registry"]
+ end
+ subgraph CONTRACTS["Kernel Contracts"]
+ direction LR
+ RT["AgentRuntime API"] PC["Provider Contract"] TC["Tool Contract"] POL["Policy Contract"] EV["Event Schema"] MSG["Message Schema"]
+ end
+ CALL --> RC
+ RC --> SM
+ SM --> CB
+ CB --> PR
+ PR --> CAP
+ SM --> TD
+ TD --> PE
+ SM --> ES
+ RC --> SQ
+ RC --> CC
+ SM --> CP
+ CP --> JR
+ RC --> ERR
+ CB --> REG
+ RUNTIME -. "implements and consumes" .-> CONTRACTS
+ classDef kernel fill:#eaf3ff,stroke:#77a8e9,color:#152638
+ class RC,SM,CB,PR,TD,PE,ES,SQ,CC,CP,JR,CAP,ERR,REG kernel

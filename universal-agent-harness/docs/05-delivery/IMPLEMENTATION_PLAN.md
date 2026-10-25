@@ -1,35 +1,79 @@
-# DOC-019 — Implementation Plan and Verification Work Breakdown
-**Version:** v0.8.0 design | **Status:** Proposed; no implementation started by this release
+# DOC-019 — Complete Implementation Work Breakdown and Verification Plan
+**Planning version:** v1.1.0 | **Status:** Ready for engineering estimation; not implemented | **Governed by:** DOC-005–020 and accepted ADR-001–010
 
-## Work item template
-Each work item shall declare `ID`, requirement IDs, contract/ADR refs, dependencies, owner, acceptance scenarios, security implications and verification evidence. File paths and classes below are conceptual; no repository implementation is prescribed.
+## 1. Delivery method
+Build vertical slices with mock-provider-first tests. Every implementation ticket MUST contain: ID, phase, package, parent requirements, normative document section, acceptance test IDs, effect/security classification, prerequisites, observability evidence, and reviewer. For implementation details not fixed by a normative contract, record a short ADR before making an irreversible choice.
 
-## Design-to-work breakdown
-| Workstream | Responsibilities | Prerequisites | Tests that must exist before completion |
-|---|---|---|---|
-| WI-01 Contract models | identities, run policy, events, content blocks | DOC-005–008 approved | roundtrip and schema-version tests |
-| WI-02 Provider adapters | streaming, capability checks, cancellation | WI-01 | partial stream, unsupported capability, retry classification |
-| WI-03 Core loop | all legal state transitions, limits, cancellation | WI-01–02 | state matrix, out-of-order controls, terminal uniqueness |
-| WI-04 Authorization | scope validation, policy decision, approval broker | WI-03, DOC-011 | fail closed, privilege escalation, expiry |
-| WI-05 Tool engine | dispatch barriers, idempotency, effect classification | WI-04 | duplicate tool call, uncertain side effects, race tests |
-| WI-06 Journal | append transaction, checkpoints, lease fencing, replay | WI-03, DOC-007 | crash matrix, stale epoch rejection, cursor gap |
-| WI-07 Context | projection, budgets, trust, provenance, offload | WI-01, DOC-008 | omission/overflow/injection and source-integrity tests |
-| WI-08 Extensions | registration, scope, lifecycle, plugin version checks | WI-01, DOC-009 | bad plugin rollback, independent application config |
-| WI-09 Sandboxes | execution adapters and resource governance | WI-05, DOC-012 | escape prevention and kill behavior |
-| WI-10 Operational controls | traces, events, errors, release/version policy | all above | SLO, retention, rollback and incident exercise |
+## 2. Executable work-item backlog (IDs are planning identifiers)
+| Work ID | Phase | Component | Specific work | Required verification |
+|---|---|---|---|---|
+| CORE-001 | P01 | Schemas | Pydantic canonical messages, content blocks, evidence/projection references and versioned errors | round-trip, validation, unknown-field and schema snapshot |
+| CORE-002 | P01 | Configuration | RunPolicy, Principal, identity provenance, run/session IDs and immutable config | untrusted identity injection rejected |
+| CORE-003 | P01 | Providers | ModelProvider port, capabilities, wire adapters, deterministic mock | provider contract suite and partial-stream tests |
+| CORE-004 | P02 | Runtime | State machine (13 states), transition guards, timeout/limits | complete legal/illegal transition matrix |
+| CORE-005 | P02 | Events | Persistable vs live-only event frames, ordered subscriptions and finality | reordering, terminal uniqueness, slow consumer |
+| CORE-006 | P02 | Control | start/get_run/subscribe/steer/cancel/resume/resolve_approval (resume gated) | concurrent control and cancellation race tests |
+| SEC-001 | P03 | Auth | fail-closed policy enforcement at every dispatch | deny-by-default, scope/tenant tests |
+| SEC-002 | P03 | Approvals | scoped, expiring approval broker with persistence hooks | expiration, invalid actor, duplicate resolution |
+| TOOL-001 | P03 | Tools | tool descriptors, arguments, error/result shape, safe argument parsing | schema validation, ambiguous JSON rejection |
+| TOOL-002 | P03 | Scheduler | effect classes, concurrency keys, locks and mutation barriers | conflicting operations never overlap |
+| CTX-001 | P04 | Message context | stable projection assembler, prompt hierarchy, history selection | reconstructed projection equivalence |
+| CTX-002 | P04 | Budget | model-aware tokens, reserved headroom, overflow policy and caching | deterministic budget boundary matrix |
+| CTX-003 | P04 | Evidence | typed trust/provenance, offload handles, pruning and compaction lineage | injection, source preservation, expiry |
+| DUR-001 | P05 | Journal | append transaction, checksums, event order and checkpoints | crash fault injection at each commit boundary |
+| DUR-002 | P05 | Ownership | lease acquisition, fencing epoch, stale-writer rejection | competing owner and failed heartbeat tests |
+| DUR-003 | P05 | Recovery | suspended/abandoned recovery, model-attempt markers, unknown effects | never blind retry non-idempotent action |
+| DUR-004 | P05 | Replay | resumable cursor protocol, gap and snapshots, retention | gap, replay, schema migration |
+| EXT-001 | P06 | Loader | extension metadata, dependency resolution, compatibility | cycle rejection, incompatible version |
+| EXT-002 | P06 | Capability | principal-scoped tool/service grants, activation/teardown | privilege attenuation and failed-load cleanup |
+| INF-001 | P07 | Execution | trusted host executor + untrusted container sandbox adapter | mount/network/UID and process cleanup tests |
+| INF-002 | P07 | Data | SQLite WAL single-host and artifact store adapters | multi-process serialization and rollback |
+| INF-003 | P07 | Interop | MCP stdio + modern streamable HTTP, tool catalog | protocol fixture, disconnect, schema spoofing |
+| INF-004 | P07 | Skills | skill discovery, precedence and lazy loading | skill trust/content sanitization |
+| INF-005 | P07 | Memory | scoped durable memory, retention and delete semantics | cross-session scope and source expiry |
+| EXT-003 | P08 | Subagents | delegated scopes, isolated context and shared budget limits | no escalation, cancellation propagation |
+| OPS-001 | P08 | Telemetry | trace/span IDs, redaction, exporter protocols, operational metrics | no secrets in telemetry, correlation |
+| OPS-002 | P08 | Runbooks | incident response, maintenance and rollback | tabletop and simulated failure drill |
+| EVAL-001 | P01–P09 | Mock and fixtures | offline deterministic provider and tool simulation | zero-token CI |
+| EVAL-002 | P02–P09 | Property/fault tests | state-machine fuzzing, injection, crash/race harness | reproducible seeds and counterexamples |
+| EVAL-003 | P09 | A/B | paired case runner, cost/tokens latency/quality metrics, isolation | sample-size/reporting and no silent blocked pairs |
+| APP-001 | P10 | RAG profile | indexed evidence/search tool adapters and citations as app-owned services | permission, provenance, abstention fixtures |
+| APP-002 | P10 | Coding profile | filesystem/Git/sandbox external tool pack | workspace limits, patch tests |
+| APP-003 | P10 | Workflow profile | external action+approval+recovery | controlled side-effect and crash reconciliation |
+| APP-004 | P10 | Research/DevOps | optional exploration and triage fixture | narrow scoped tools, no hidden privileges |
+| REL-001 | P11 | Packaging | dependency isolation, API compatibility, build artifacts | clean install and reproducible build |
+| REL-002 | P11 | Upgrade | journal/event/message migrations, rollback | upgrade/downgrade contract checks |
+| REL-003 | P11 | Release | secure defaults, docs, release notes, SBOM and signoff | independent quality/security review |
 
-## Common definition of done
-- Normative design and ADRs approved; negative and positive tests are automated.
-- Tests cover ephemeral and durable profiles where applicable.
-- Authenticated caller identity and tenant scope cannot be supplied by the model or plugin.
-- All emitted persistent events have commit order and schema version.
-- Documentation, behavior, and failure modes are reviewed together.
+## 3. Package implementation boundaries
+- `agent-harness-core` owns public contracts and orchestration primitives, not SQLite, Git, Docker, document retrieval or model-specific SDKs.
+- `agent-harness-extensions` implements adapters, contexts, governance decision policies and external capabilities via core ports; never owns a competing state machine.
+- `agent-harness-evals` imports/contracts with core and extensions as test subjects; runtime production packages do not import evals.
+- Domain application profiles are acceptance **scenarios**, not required folders or modules in this documentation release.
 
-## Delivery constraints
-Do not infer engineering completion from documentation milestones. Existing PRD v0.1.0 claims require source/test verification. Avoid committing to fixed estimates until designs are signed.
+## 4. Required test layers
+1. **Static/schema:** type compatibility, schemas, forward/backward parsing, dependency direction.
+2. **Unit:** each transition, hook, effect classifier, cancellation, authorization, context budget.
+3. **Property/fuzz:** malformed event inputs, JSON tool args, concurrent control requests, path encodings.
+4. **Integration:** real provider sandbox in non-production environment, SQLite WAL, selected MCP servers.
+5. **Recovery/fault injection:** process killed before/after journal write, dispatch, result, checkpoint and event publish.
+6. **Security adversarial:** prompt injection, tenant boundary, symlink/TOCTOU, command escape, secrets/telemetry exposure.
+7. **Acceptance:** RAG/coding/workflow unchanged-core fixtures, reproducible output requirements.
+8. **Operational/performance:** bounded memory, p95 latency, token budget, saturation/backpressure, retention and rollback.
 
-## Cross-document and verification rules
-- Normative lifecycle: DOC-005; public API: DOC-006; authoritative journal: DOC-007; messages and context: DOC-008.
-- Kernel authorization occurs before any external tool invocation; reauthorization occurs after resume or security-context changes (DOC-011).
-- Persistence of an intent does not prove its external side effect succeeded. Unknown results are reconciled or suspended, never blindly retried.
-- All acceptance criteria in this library are **design specifications**, not evidence of passing implementation tests.
+## 5. Traceability rules
+Each requirement/ADR shall link to work IDs and an observable test report. Examples: ADR-001→CORE-005/DUR-004; ADR-004→DUR-001/003; ADR-006→SEC-001; ADR-008→CTX-003/APP-001; ADR-010→EXT-001/002. For comprehensive traceability maintain a machine-readable matrix (separate file below). No item is complete solely because code exists.
+
+## 6. Security and recovery invariants
+- Never derive Principal or tenant solely from model/tool-generated content.
+- Every effectful tool passes a kernel-owned authorization checkpoint, even in AUTO mode.
+- Tool intent is committed before external effect in the durable profile; unknown external outcomes suspend/reconcile.
+- A stale lease owner cannot write authoritative state after fencing epoch changes.
+- Streaming event transport is not itself authoritative durable storage.
+- Untrusted commands cannot share the developer host's unrestricted filesystem, network and credentials.
+
+## 7. Definition of ready / done
+**Ready:** upstream contracts stable; tests defined; threat model impact reviewed; owner assigned; performance budget specified if relevant. **Done:** code/tests/integration evidence; negative safety tests; version compatibility; docs and diagram updated; telemetry visible; gate reviewer acknowledges evidence. No time forecast is implied.
+
+## 8. CI gate design
+PR: static/type/schema/unit/offline mock/security lint. Merge: fuzz subset, SQLite tests and fixture integrations. Nightly: race/fault, provider capability, isolated sandbox tests. Release candidate: full adversarial/security/benchmark/upgrade and cross-domain acceptance. Any check that requires external API funding should have offline coverage and be opt-in in CI with recorded version/model metadata.
