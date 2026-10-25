@@ -1,8 +1,0 @@
-flowchart LR
- CFG[Versioned candidate config] --> TEST[Deterministic fixtures]
- TEST --> SEC[Security and failure tests]
- SEC --> EVAL[Paired behavioral evaluation]
- EVAL --> GATE{Acceptance gates met?}
- GATE -->|Yes| REVIEW[Human design/release approval]
- GATE -->|No| REWORK[Rework]
- REVIEW --> REG[Configuration registry]

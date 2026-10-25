@@ -1,9 +1,0 @@
-flowchart TB
- UI[CLI or UI] --> APP[Application host]
- APP --> K[In-process kernel]
- K --> DB[(SQLite WAL single-host)]
- K --> PROVIDER[LLM API]
- K --> SBOX[Restricted sandbox adapter]
- SBOX --> TOOL[Tools]
- APP --> OBS[Observability collector]
- NOTE[Distributed deployment not approved] -.-> DB

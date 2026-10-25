@@ -1,8 +1,0 @@
-flowchart LR
- RUN[Run events] --> LOG[Structured audit log]
- RUN --> TRACE[Distributed traces]
- RUN --> MET[Metrics and cost]
- LOG --> OPS[Operations dashboard]
- TRACE --> OPS
- MET --> OPS
- OPS --> ALERT[Alerts and incident response]

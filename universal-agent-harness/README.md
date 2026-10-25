@@ -16,15 +16,18 @@ This edition integrates v1.5 configuration/profile/optimization requirements **i
 
 The 3 supporting specification documents remain as detailed companion references. Existing ADRs remain preserved for architectural decisions. Individual normative documents no longer use release history sections; repository changes are summarized in `CHANGELOG.md`.
 
-The 39 diagrams and their editable files are preserved from the uploaded archive. Diagram renderings are design aids and may not be pixel-accurate Mermaid exports.
-
-Review diagrams: `visualizations/CONTACT_SHEET_39.png` and `visualizations/VISUAL_REGENERATION_REVIEW.md`.
+The visualization library contains 38 active numbered VIS diagrams (VIS-016 is retired) and six original presentation-series diagrams. Each diagram is maintained exclusively as a self-contained `*.source.md` file with embedded Mermaid code. Other visualization formats and rendered assets are intentionally excluded.
 
 
 ## Architecture visualization quick review
 
-The six original presentation-series diagrams in `visualizations/01_*` through `visualizations/06_*` have refreshed `.mmd`, `.dot`, `.svg`, and `.png` files. See `visualizations/CONTACT_SHEET_ORIGINAL_6_REFRESHED.png` and `visualizations/ORIGINAL_VISUALS_REFRESH_NOTES.md`.
+The six original presentation-series diagrams in `visualizations/01_*` through `visualizations/06_*` are retained as `*.source.md` files with Mermaid code. For numbered diagrams, open `visualizations/diagrams/VIS-XXX-*/VIS-XXX.source.md`. Render diagrams on demand from their Markdown Mermaid blocks.
 
 ## Product scope — embeddable library
 
 The harness is a reusable model-agnostic runtime library. RAG, coding, research, DevOps and workflow agents are **developer-built applications**, not built-in agent products. Developers pass direct `HarnessConfig` to the runtime and may supply optional capability implementations. The SDK does not own agent profiles, publication, inheritance, registry, promotion or rollback. Each run still pins an immutable resolved configuration for auditability, recovery and evaluation. See `docs/FINAL_LIBRARY_ARCHITECTURE_BASELINE.md`.
+
+
+## Engineering kickoff
+
+Project teams should begin with [docs/05-delivery/START_HERE.md](docs/05-delivery/START_HERE.md), then use the phase playbooks and tracking CSVs before implementation.

@@ -1,8 +1,0 @@
-flowchart TB
- U[Authenticated principal] --> P[Kernel policy enforcement]
- MODEL[Model generated arguments: untrusted] --> P
- RET[Retrieved content: untrusted] --> CTX[Context builder]
- CTX --> MODEL
- P -->|authorized| T[Scoped tool execution]
- T --> DATA[Tenant restricted data]
- P -->|deny| BLOCK[Fail closed]
