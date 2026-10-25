@@ -265,5 +265,3 @@ A kernel architecture baseline can be approved when all the following are accept
 - `CONTEXT_AND_MESSAGE_MODEL.md` — canonical context/wire separation.
 - `../03-platform/TOOL_EXECUTION_AND_SCHEDULING.md` — tool-effect scheduling.
 - `../03-platform/SECURITY_AND_GOVERNANCE.md` — identity and authorization.
-
-**Design-phase invariant:** no `packages/` directory, no `examples/` directory, and no executable implementation is introduced by this document.

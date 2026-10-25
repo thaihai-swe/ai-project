@@ -44,10 +44,3 @@ Existing PRD reports specific v0.1.0 timing and tool registry measurements. Trea
 - **Not verified:** Repository source, test output, referenced prior implementation plan and the nineteen ADR files were not supplied. Statements about production readiness, actual completed features and performance are not independently validated.
 - **External inspiration:** Pi's small agent core and Google Research Harness²'s evaluation/improvement ideas inform the direction, but exact third-party feature compatibility is not asserted here.
 
-## Review and approval checklist
-
-- [ ] Product owner confirms scope and terminology.
-- [ ] Security reviewer checks privileges, data handling and failure modes where relevant.
-- [ ] API owner checks consistency with DOC-006 and other cross-references.
-- [ ] Engineering owner supplies tests or implementation evidence for claims of completion.
-- [ ] Document status changed to Approved only after explicit review.

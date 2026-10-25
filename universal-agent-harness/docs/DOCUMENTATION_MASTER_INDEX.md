@@ -1,7 +1,7 @@
 # Universal Agent Harness — Documentation Master Index
 
 **Document ID:** DOC-000  
-**Version:** 0.2.0  
+**Version:** 0.7.0
 **Status:** Draft for review  
 **Date:** 2026-10-25  
 **Product:** Universal Agent Harness (`agent-harness`)  
@@ -25,10 +25,10 @@ The proposed distributable Python packages are `agent-harness-core`, `agent-harn
 | DOC-002 | Foundation | `01-foundation/UNIVERSAL_AGENT_HARNESS_PRD.md` | Normative functional/non-functional requirements and acceptance | Planned |
 | DOC-003 | Foundation | `01-foundation/SYSTEM_ARCHITECTURE.md` | Layers, dependencies, diagrams, ownership | Planned |
 | DOC-004 | Foundation | `01-foundation/ARCHITECTURE_DECISIONS.md` | ADR governance and decision index | Planned |
-| DOC-005 | Kernel | `02-kernel/KERNEL_DESIGN.md` | Loop and lifecycle state machine | Planned |
-| DOC-006 | Kernel | `02-kernel/PUBLIC_API_AND_CONTRACTS.md` | Public interfaces and compatibility | Planned |
-| DOC-007 | Kernel | `02-kernel/RUN_STATE_AND_EVENT_MODEL.md` | Run/session state, checkpoint and event semantics | Planned |
-| DOC-008 | Kernel | `02-kernel/CONTEXT_AND_MESSAGE_MODEL.md` | Message transformations and context budgets | Planned |
+| DOC-005 | Kernel | `02-kernel/KERNEL_DESIGN.md` | Loop and lifecycle state machine | Design-complete draft v0.4.0; awaiting approval |
+| DOC-006 | Kernel | `02-kernel/PUBLIC_API_AND_CONTRACTS.md` | Public interfaces and compatibility | Design-complete draft v0.5.0; awaiting approval |
+| DOC-007 | Kernel | `02-kernel/RUN_STATE_AND_EVENT_MODEL.md` | Run/session state, checkpoint and event semantics | Design-complete draft v0.6.0; awaiting approval |
+| DOC-008 | Kernel | `02-kernel/CONTEXT_AND_MESSAGE_MODEL.md` | Message transformations and context budgets | Design-complete draft v0.7.0; awaiting approval |
 | DOC-009 | Platform | `03-platform/EXTENSION_AND_PLUGIN_SYSTEM.md` | Composition, discovery, lifecycle, dependency handling | Planned |
 | DOC-010 | Platform | `03-platform/TOOL_EXECUTION_AND_SCHEDULING.md` | Dispatch, concurrency, effects, retries, idempotency | Planned |
 | DOC-011 | Platform | `03-platform/SECURITY_AND_GOVERNANCE.md` | Identity, authorization, isolation and trust boundaries | Planned |
@@ -109,3 +109,23 @@ DOC-002, DOC-003, DOC-005, DOC-006, DOC-007, DOC-010 and DOC-011 have proposed v
 ## 0.3.0 design review supplement
 
 A new supplemental document, [`02-kernel/KERNEL_ARCHITECTURE_AND_BOUNDARIES.md`](02-kernel/KERNEL_ARCHITECTURE_AND_BOUNDARIES.md), defines proposed Universal Agent Kernel responsibility boundaries, dependency invariants, trust gates and acceptance tests. It is **not a 21st primary document**; the planned library remains 20 primary specifications plus cross-cutting/supporting records. Its proposed decisions require review and ADR reconciliation. No code, package scaffolding or examples are included.
+
+
+## v0.4.0 documentation-only lifecycle finalization
+
+DOC-005 was rewritten as a normative proposed state-machine specification with legal transitions, durable/ephemeral recovery, cancellation, approvals, tool-effect uncertainty and 18 acceptance scenarios. Seven related specifications received **clearly labeled reconciliation notes**, rather than silent full rewrites. See `reviews/DOC005_LIFECYCLE_RECONCILIATION_v0.4.0.md`. All designs remain unapproved and no code is included.
+
+
+## v0.5.0 design milestone — DOC-006
+
+DOC-006 Public API and Stable Contracts is design-complete for review with canonical `start`/`subscribe`/`resume` separation, event naming, access control and error taxonomy. DOC-005 states are unchanged. See `reviews/DOC006_PUBLIC_API_RECONCILIATION_v0.5.0.md`. Approval and implementation verification remain pending.
+
+
+## DOC-007 milestone — v0.6.0 (2026-10-25)
+
+DOC-007 now specifies journal transactions, fenced leases, checkpoint integrity, effect uncertainty, replay retention and acceptance tests DR-01..DR-24. DOC-005 and DOC-006 remain authoritative for lifecycle and public API; two public stream-contract choices and recovery transition approval remain open. See `reviews/DOC007_DURABLE_RECOVERY_RECONCILIATION_v0.6.0.md`. Design only; approval pending.
+
+
+## v0.7.0 milestone — DOC-008
+
+DOC-008 now owns the candidate normative context/message/provenance specification and 24 future acceptance scenarios. 13 related documents contain explicitly labeled reconciliation notes. No stable public schema is silently approved; DOC-006 sign-off remains required. See `reviews/DOC008_CONTEXT_RECONCILIATION_v0.7.0.md`. Remaining authoring target: DOC-009 extension and plugin system. Implementation remains on hold.
