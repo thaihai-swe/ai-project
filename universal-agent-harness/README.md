@@ -12,3 +12,8 @@ This ZIP intentionally contains **no `packages/` or `examples/` directories**. P
 - `agent-harness-evals`: quality, security testing, comparative evaluations, and optimization.
 
 The existing 20 design documents are preserved with the legacy source documents and review notes. They remain **draft specifications**; source code and tests were not reviewed.
+
+
+## Latest design deliverable
+
+The architecture remains documentation-only. The newest review draft is [`docs/02-kernel/KERNEL_ARCHITECTURE_AND_BOUNDARIES.md`](docs/02-kernel/KERNEL_ARCHITECTURE_AND_BOUNDARIES.md). The archive intentionally includes **no `packages/` or `examples/` directories**.

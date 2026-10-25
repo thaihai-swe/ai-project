@@ -147,3 +147,8 @@ Typed public failures: `ConfigError`, `ValidationFailure`, `AccessDenied`, `Appr
 - [ ] API owner checks consistency with DOC-006 and other cross-references.
 - [ ] Engineering owner supplies tests or implementation evidence for claims of completion.
 - [ ] Document status changed to Approved only after explicit review.
+
+
+## Kernel boundary reconciliation note (review pending)
+
+The companion [`KERNEL_ARCHITECTURE_AND_BOUNDARIES.md`](KERNEL_ARCHITECTURE_AND_BOUNDARIES.md) records core-owned versus injected capabilities and unresolved `RunHandle`, approval/replay and authorization questions. DOC-006 continues to own precise API signatures; the supplement must not be interpreted as a finalized API.

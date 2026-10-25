@@ -87,3 +87,8 @@ Model steps and tool calls are separate counters. Hooks cannot bypass authorizat
 - [ ] API owner checks consistency with DOC-006 and other cross-references.
 - [ ] Engineering owner supplies tests or implementation evidence for claims of completion.
 - [ ] Document status changed to Approved only after explicit review.
+
+
+## Kernel boundary alignment (0.3.0 proposed supplement)
+
+Read [KERNEL_ARCHITECTURE_AND_BOUNDARIES.md](KERNEL_ARCHITECTURE_AND_BOUNDARIES.md) for authoritative **proposed** component ownership and exclusions. This document remains the owner of lifecycle transitions; detailed public signatures remain in DOC-006. Do not treat this cross-reference as approval or proof of implementation.

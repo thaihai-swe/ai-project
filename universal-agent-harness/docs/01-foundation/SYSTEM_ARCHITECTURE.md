@@ -137,3 +137,8 @@ Trusted caller principal/tenant fields are bound at runtime construction; provid
 - [ ] API owner checks consistency with DOC-006 and other cross-references.
 - [ ] Engineering owner supplies tests or implementation evidence for claims of completion.
 - [ ] Document status changed to Approved only after explicit review.
+
+
+## Kernel architecture boundary supplement (review pending)
+
+The proposed kernel ownership matrix, inbound dependency rules and explicit excluded domain capabilities are documented in [`../02-kernel/KERNEL_ARCHITECTURE_AND_BOUNDARIES.md`](../02-kernel/KERNEL_ARCHITECTURE_AND_BOUNDARIES.md). It supplements rather than replaces DOC-003 until reviewed and approved.

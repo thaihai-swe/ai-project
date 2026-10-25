@@ -104,3 +104,8 @@ The original documents refer to `IMPLEMENTATION_PLAN.md` and **19 ADRs**; these 
 ## v0.2.0 review status
 
 DOC-002, DOC-003, DOC-005, DOC-006, DOC-007, DOC-010 and DOC-011 have proposed v0.2.0 updates. Other documents remain at draft v0.1.0; all require review before approval. See `reviews/ARCHITECTURE_BASELINE_V0_2_0.md` for change mapping, open decisions and release gates.
+
+
+## 0.3.0 design review supplement
+
+A new supplemental document, [`02-kernel/KERNEL_ARCHITECTURE_AND_BOUNDARIES.md`](02-kernel/KERNEL_ARCHITECTURE_AND_BOUNDARIES.md), defines proposed Universal Agent Kernel responsibility boundaries, dependency invariants, trust gates and acceptance tests. It is **not a 21st primary document**; the planned library remains 20 primary specifications plus cross-cutting/supporting records. Its proposed decisions require review and ADR reconciliation. No code, package scaffolding or examples are included.

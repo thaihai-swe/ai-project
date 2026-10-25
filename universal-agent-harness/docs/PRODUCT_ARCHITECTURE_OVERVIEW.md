@@ -133,3 +133,8 @@ Refer to `DOCUMENTATION_MASTER_INDEX.md` for the exact filenames. `docs/legacy/`
 ## 12. Documentation-only scope
 
 This archive deliberately excludes empty `examples/` and `packages/` scaffolding. Future package names above are architectural targets only. No runnable SDK, package code, tests or deployment artifacts are being delivered in this phase.
+
+
+## 0.3.0 kernel boundary review supplement
+
+See [`02-kernel/KERNEL_ARCHITECTURE_AND_BOUNDARIES.md`](02-kernel/KERNEL_ARCHITECTURE_AND_BOUNDARIES.md) for the kernel ownership matrix, exclusion list, dependency direction, execution boundaries, acceptance criteria, and open decisions. The overall three-layer architecture is unchanged; the supplement is a **draft**, not an approved implementation baseline.
