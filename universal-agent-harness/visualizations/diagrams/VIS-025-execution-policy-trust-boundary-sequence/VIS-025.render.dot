@@ -1,12 +1,13 @@
+// Styled Graphviz layout conversion; authoritative semantics: matching .mmd file.
 digraph G {
-graph [rankdir=LR, bgcolor="#FAFAF8", pad="0.40", nodesep="0.45", ranksep="0.65", fontname="DejaVu Sans", label="Execution policy trust-boundary sequence", labelloc=t, fontsize=22, fontcolor="#172233"];
-node [shape=box, style="rounded,filled", fillcolor="#EDF4FC", color="#A6C6EF", fontname="DejaVu Sans", fontsize=12, margin="0.20,0.14"];
-edge [color="#73869D", arrowsize=0.70, penwidth=1.3, fontname="DejaVu Sans", fontsize=9];
-"LLM" [label="LLM"];
-"Kernel" [label="Kernel"];
-"Policy" [label="Policy"];
-"Broker" [label="Broker"];
-"Tool" [label="Tool"];
+graph [rankdir=LR, bgcolor="#F8FAFC", pad="0.40", nodesep="0.55", ranksep="0.78", fontname="DejaVu Sans", label="Execution policy trust-boundary sequence", labelloc=t, fontsize=25, fontcolor="#18283A"];
+node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#CFD8E3", fontname="DejaVu Sans", fontsize=12, margin="0.25,0.18"];
+edge [color="#91A2B6", arrowsize=0.70, penwidth=1.3, fontname="DejaVu Sans", fontsize=9];
+"LLM" [label="LLM", fillcolor="#FFFFFF", color="#CFD8E3", penwidth=1.45, fontcolor="#18283A"];
+"Kernel" [label="Kernel", fillcolor="#E8F2FF", color="#79A8EB", penwidth=1.45, fontcolor="#18283A"];
+"Policy" [label="Policy", fillcolor="#FFF2D9", color="#E4B15C", penwidth=1.45, fontcolor="#18283A"];
+"Broker" [label="Broker", fillcolor="#FFFFFF", color="#CFD8E3", penwidth=1.45, fontcolor="#18283A"];
+"Tool" [label="Tool", fillcolor="#FFFFFF", color="#CFD8E3", penwidth=1.45, fontcolor="#18283A"];
 "LLM" -> "Kernel" [label="untrusted tool proposal"];
 "Kernel" -> "Kernel" [label="parse + schema validation"];
 "Kernel" -> "Policy" [label="principal + scopes + resource + effects"];

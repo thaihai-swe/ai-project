@@ -1,16 +1,17 @@
+// Styled Graphviz layout conversion; authoritative semantics: matching .mmd file.
 digraph G {
-graph [rankdir=TB, bgcolor="#FAFAF8", pad="0.40", nodesep="0.45", ranksep="0.65", fontname="DejaVu Sans", label="Versioning and migration matrix", labelloc=t, fontsize=22, fontcolor="#172233"];
-node [shape=box, style="rounded,filled", fillcolor="#EDF4FC", color="#A6C6EF", fontname="DejaVu Sans", fontsize=12, margin="0.20,0.14"];
-edge [color="#73869D", arrowsize=0.70, penwidth=1.3, fontname="DejaVu Sans", fontsize=9];
-"SDK" [label="SDK semantic version"];
-"API" [label="Public API contracts"];
-"EV" [label="Event schema version"];
-"READ" [label="Event replay decoders"];
-"MSG" [label="Message schema version"];
-"PROJ" [label="Context projection"];
-"J" [label="Journal schema version"];
-"MIG" [label="Migration runner"];
-"TEST" [label="Upgrade + rollback compatibility tests"];
+graph [rankdir=TB, bgcolor="#F8FAFC", pad="0.40", nodesep="0.55", ranksep="0.78", fontname="DejaVu Sans", label="Versioning and migration matrix", labelloc=t, fontsize=25, fontcolor="#18283A"];
+node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#CFD8E3", fontname="DejaVu Sans", fontsize=12, margin="0.25,0.18"];
+edge [color="#91A2B6", arrowsize=0.70, penwidth=1.3, fontname="DejaVu Sans", fontsize=9];
+"SDK" [label="SDK semantic version", fillcolor="#FFFFFF", color="#CFD8E3", penwidth=1.45, fontcolor="#18283A"];
+"API" [label="Public API contracts", fillcolor="#FFFFFF", color="#CFD8E3", penwidth=1.45, fontcolor="#18283A"];
+"EV" [label="Event schema version", fillcolor="#EEF5F8", color="#90B9CB", penwidth=1.45, fontcolor="#18283A"];
+"READ" [label="Event replay decoders", fillcolor="#EEF5F8", color="#90B9CB", penwidth=1.45, fontcolor="#18283A"];
+"MSG" [label="Message schema version", fillcolor="#FFFFFF", color="#CFD8E3", penwidth=1.45, fontcolor="#18283A"];
+"PROJ" [label="Context projection", fillcolor="#EEF5F8", color="#90B9CB", penwidth=1.45, fontcolor="#18283A"];
+"J" [label="Journal schema version", fillcolor="#EEF5F8", color="#90B9CB", penwidth=1.45, fontcolor="#18283A"];
+"MIG" [label="Migration runner", fillcolor="#E8F2FF", color="#79A8EB", penwidth=1.45, fontcolor="#18283A"];
+"TEST" [label="Upgrade + rollback compatibility tests", fillcolor="#E8F7EE", color="#7DB69A", penwidth=1.45, fontcolor="#18283A"];
 "SDK" -> "API";
 "EV" -> "READ";
 "MSG" -> "PROJ";
